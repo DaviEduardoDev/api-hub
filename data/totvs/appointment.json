@@ -1,0 +1,2727 @@
+{
+ "id": "totvs-appointment",
+ "sistema": "totvs",
+ "nome": "TOTVS Appointment API",
+ "versao": "2.000",
+ "fonte": "https://api.totvs.com.br/apidetails/Appointment_v2_000.json",
+ "origemDosDados": "https://raw.githubusercontent.com/totvs/ttalk-standard-message/master/jsonschema/apis/Appointment_v2_000.json",
+ "extraidoEm": "2026-12-28",
+ "urlBase": "{{host}}/api/hcg/v2",
+ "descricao": "<p>API de Agendamento</p>",
+ "autenticacao": {
+  "descricao": "<p>Header <code>Authorization</code> obrigatório, descrito na fonte como “Cabeçalho usado para autorização das requisições”. O esquema de autenticação não é informado na documentação.</p>"
+ },
+ "limitacoes": [
+  "A fonte define os campos por schema e não traz exemplos de requisição ou resposta. As estruturas mostram o tipo de cada campo no lugar do valor.",
+  "O endereço {{host}} é um marcador da própria fonte."
+ ],
+ "modulos": [
+  {
+   "nome": "appointments",
+   "endpoints": [
+    {
+     "id": "get-listagem-de-registros",
+     "nome": "Listagem de registros",
+     "metodo": "GET",
+     "url": "{{host}}/api/hcg/v2/appointments",
+     "descricao": "<p>Retorna uma lista de registros</p>",
+     "avisos": [
+      {
+       "tipo": "nota",
+       "texto": "Produto RM: disponível, versão mínima 12.1.32. Este verbo está disponível com todos os parâmetros."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "<Authorization>",
+       "obrigatorio": true,
+       "descricao": "<p>Cabeçalho usado para autorização das requisições</p>"
+      }
+     ],
+     "parametros": [
+      {
+       "nome": "order",
+       "local": "query",
+       "tipo": "array<string>",
+       "descricao": "<p>Ordenação da Coleção</p>",
+       "obrigatorio": false
+      },
+      {
+       "nome": "page",
+       "local": "query",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Paginação da Coleção</p>",
+       "detalhes": "Padrão: 1 · Mínimo: 1",
+       "obrigatorio": false
+      },
+      {
+       "nome": "pageSize",
+       "local": "query",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Quantidade de Itens por Página</p>",
+       "detalhes": "Padrão: 10",
+       "obrigatorio": false
+      },
+      {
+       "nome": "fields",
+       "local": "query",
+       "tipo": "string",
+       "descricao": "<p>Filtering records fields</p>",
+       "obrigatorio": false
+      }
+     ],
+     "respostas": [
+      {
+       "codigo": "200",
+       "titulo": "200",
+       "descricao": "Registros recuperados com sucesso",
+       "exemplo": {
+        "conteudo": "{\n  \"hasNext\": false,\n  \"items\": [\n    {\n      \"id\": \"<string>\",\n      \"CompanyId\": \"<integer (int16)>\",\n      \"AppointmentId\": \"<integer (int32)>\",\n      \"ScheduleId\": \"<integer (int32)>\",\n      \"ScheduleName\": \"<string>\",\n      \"ScheduleDate\": \"<string (date-time)>\",\n      \"StartTime\": \"<string>\",\n      \"EndTime\": \"<string>\",\n      \"PractitionerId\": \"<integer (int32)>\",\n      \"PractitionerIdName\": \"<string>\",\n      \"InsurancePlanId\": \"<string>\",\n      \"InsuranceCompanyId\": \"<integer (int32)>\",\n      \"InsuranceCompanyName\": \"<string>\",\n      \"InsurancePlanName\": \"<string>\",\n      \"InsuranceSubPlan\": \"<string>\",\n      \"ActivityId\": \"<integer (int32)>\",\n      \"SpecialtyId\": \"<string>\",\n      \"IsGroup\": \"<string>\",\n      \"TimeSlot\": \"<string>\",\n      \"PatientId\": \"<integer (int32)>\",\n      \"PatientName\": \"<string>\",\n      \"BirthDate\": \"<string (date-time)>\",\n      \"AppointmentType\": \"<string>\",\n      \"WorkPhone\": \"<string>\",\n      \"HomePhone\": \"<string>\",\n      \"CellPhone\": \"<string>\",\n      \"Email\": \"<string>\",\n      \"PostalCode\": \"<string>\",\n      \"Address\": \"<string>\",\n      \"AddressNumber\": \"<string>\",\n      \"Complement\": \"<string>\",\n      \"Neighborhood\": \"<string>\",\n      \"CovenantCard\": \"<string>\",\n      \"UnitId\": \"<integer (int32)>\",\n      \"UnitName\": \"<string>\",\n      \"ProcedureId\": \"<string>\",\n      \"ProcedureName\": \"<string>\",\n      \"SubsidiaryId\": \"<integer (int16)>\",\n      \"SubsidiaryName\": \"<string>\",\n      \"City\": \"<string>\",\n      \"Status\": \"<integer (int32)>\",\n      \"AppointmentCreateDate\": \"<string (date-time)>\",\n      \"OnlineConsultation\": \"<integer (int32)>\",\n      \"PractitionerCode\": \"<integer (int32)>\",\n      \"InsuranceCompanyCode\": \"<integer (int32)>\",\n      \"InsurancePlanCode\": \"<string>\",\n      \"unidatendId\": \"<integer (int32)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "hasNext",
+         "tipo": "boolean",
+         "exemplo": "false",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].id",
+         "tipo": "string",
+         "descricao": "<p>Identificador do registro</p>",
+         "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].CompanyId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código da coligada</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].AppointmentId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Sequencial do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].ScheduleId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do proprietário da agenda</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].ScheduleName",
+         "tipo": "string",
+         "descricao": "<p>Usuário da Agenda</p>",
+         "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].ScheduleDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data do Agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].StartTime",
+         "tipo": "string",
+         "descricao": "<p>Hora de início da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].EndTime",
+         "tipo": "string",
+         "descricao": "<p>Data prevista para o fim da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PractitionerId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código Geral</p>",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PractitionerIdName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsurancePlanId",
+         "tipo": "string",
+         "descricao": "<p>Código do plano do paciente</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsuranceCompanyId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Convênio</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsuranceCompanyName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsurancePlanName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do Plano</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsuranceSubPlan",
+         "tipo": "string",
+         "descricao": "<p>Código do subplano do plano</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].ActivityId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código da Atividade</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].SpecialtyId",
+         "tipo": "string",
+         "descricao": "<p>Especialidade do Agendamento</p>",
+         "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].IsGroup",
+         "tipo": "string",
+         "descricao": "<p>Agendamento de grupo</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].TimeSlot",
+         "tipo": "string",
+         "descricao": "<p>Horários marcados de encaixe</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PatientId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do Cliente</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PatientName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Cliente</p>",
+         "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].BirthDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data de Nascimento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].AppointmentType",
+         "tipo": "string",
+         "descricao": "<p>Retorno</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "items[].WorkPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone comercial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].HomePhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone residencial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].CellPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone celular</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].Email",
+         "tipo": "string",
+         "descricao": "<p>Email</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PostalCode",
+         "tipo": "string",
+         "descricao": "<p>CEP</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].Address",
+         "tipo": "string",
+         "descricao": "<p>Endereço</p>",
+         "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].AddressNumber",
+         "tipo": "string",
+         "descricao": "<p>Número</p>",
+         "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].Complement",
+         "tipo": "string",
+         "descricao": "<p>Complemento</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].Neighborhood",
+         "tipo": "string",
+         "descricao": "<p>Bairro</p>",
+         "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].CovenantCard",
+         "tipo": "string",
+         "descricao": "<p>Código do Beneficiário</p>",
+         "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].UnitId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador da unidade de atendimento</p>",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].UnitName",
+         "tipo": "string",
+         "descricao": "<p>Descrição</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].ProcedureId",
+         "tipo": "string",
+         "descricao": "<p>Código do procedimento</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].ProcedureName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do procedimento</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].SubsidiaryId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código Identificador da Filial</p>",
+         "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].SubsidiaryName",
+         "tipo": "string",
+         "descricao": "<p>Nome Fantasia da Filial</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].City",
+         "tipo": "string",
+         "descricao": "<p>Cidade</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].Status",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Status do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].AppointmentCreateDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data da Consulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].OnlineConsultation",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].PractitionerCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsuranceCompanyCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].InsurancePlanCode",
+         "tipo": "string",
+         "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "items[].unidatendId",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        }
+       ]
+      },
+      {
+       "codigo": "404",
+       "titulo": "404",
+       "descricao": "Erro no momento da recuperação dos registros.",
+       "exemplo": {
+        "conteudo": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"detailedMessage\": \"<string>\",\n  \"helpUrl\": \"<string (uri)>\",\n  \"details\": [\n    {\n      \"code\": \"<string>\",\n      \"message\": \"<string>\",\n      \"detailedMessage\": \"<string>\",\n      \"helpUrl\": \"<string (uri)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details[].code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        }
+       ]
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "descricao": "Registros recuperados com sucesso"
+      },
+      {
+       "codigo": "404",
+       "descricao": "Erro no momento da recuperação dos registros."
+      }
+     ]
+    },
+    {
+     "id": "post-insere-um-registro",
+     "nome": "Insere um registro",
+     "metodo": "POST",
+     "url": "{{host}}/api/hcg/v2/appointments",
+     "descricao": "<p>Insere um registro</p>",
+     "avisos": [
+      {
+       "tipo": "nota",
+       "texto": "Produto RM: disponível, versão mínima 12.1.32. Este verbo esta disponivel com todos parametros."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "<Authorization>",
+       "obrigatorio": true,
+       "descricao": "<p>Cabeçalho usado para autorização das requisições</p>"
+      },
+      {
+       "nome": "Content-Type",
+       "valor": "application/json"
+      }
+     ],
+     "parametros": [
+      {
+       "nome": "id",
+       "tipo": "string",
+       "descricao": "<p>Identificador do registro</p>",
+       "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CompanyId",
+       "tipo": "integer (int16)",
+       "descricao": "<p>Código da coligada</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Sequencial do agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código do proprietário da agenda</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleName",
+       "tipo": "string",
+       "descricao": "<p>Usuário da Agenda</p>",
+       "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data do Agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "StartTime",
+       "tipo": "string",
+       "descricao": "<p>Hora de início da consulta</p>",
+       "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "EndTime",
+       "tipo": "string",
+       "descricao": "<p>Data prevista para o fim da consulta</p>",
+       "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código Geral</p>",
+       "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerIdName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Médico</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanId",
+       "tipo": "string",
+       "descricao": "<p>Código do plano do paciente</p>",
+       "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Convênio</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Médico</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanName",
+       "tipo": "string",
+       "descricao": "<p>Descrição do Plano</p>",
+       "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceSubPlan",
+       "tipo": "string",
+       "descricao": "<p>Código do subplano do plano</p>",
+       "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ActivityId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código da Atividade</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SpecialtyId",
+       "tipo": "string",
+       "descricao": "<p>Especialidade do Agendamento</p>",
+       "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "IsGroup",
+       "tipo": "string",
+       "descricao": "<p>Agendamento de grupo</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "TimeSlot",
+       "tipo": "string",
+       "descricao": "<p>Horários marcados de encaixe</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PatientId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código do Cliente</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PatientName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Cliente</p>",
+       "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "BirthDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data de Nascimento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentType",
+       "tipo": "string",
+       "descricao": "<p>Retorno</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "WorkPhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone comercial</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "HomePhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone residencial</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CellPhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone celular</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Email",
+       "tipo": "string",
+       "descricao": "<p>Email</p>",
+       "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PostalCode",
+       "tipo": "string",
+       "descricao": "<p>CEP</p>",
+       "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Address",
+       "tipo": "string",
+       "descricao": "<p>Endereço</p>",
+       "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AddressNumber",
+       "tipo": "string",
+       "descricao": "<p>Número</p>",
+       "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Complement",
+       "tipo": "string",
+       "descricao": "<p>Complemento</p>",
+       "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Neighborhood",
+       "tipo": "string",
+       "descricao": "<p>Bairro</p>",
+       "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CovenantCard",
+       "tipo": "string",
+       "descricao": "<p>Código do Beneficiário</p>",
+       "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "UnitId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Identificador da unidade de atendimento</p>",
+       "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "UnitName",
+       "tipo": "string",
+       "descricao": "<p>Descrição</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ProcedureId",
+       "tipo": "string",
+       "descricao": "<p>Código do procedimento</p>",
+       "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ProcedureName",
+       "tipo": "string",
+       "descricao": "<p>Descrição do procedimento</p>",
+       "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SubsidiaryId",
+       "tipo": "integer (int16)",
+       "descricao": "<p>Código Identificador da Filial</p>",
+       "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SubsidiaryName",
+       "tipo": "string",
+       "descricao": "<p>Nome Fantasia da Filial</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "City",
+       "tipo": "string",
+       "descricao": "<p>Cidade</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Status",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Status do agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentCreateDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data da Consulta</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "OnlineConsultation",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+       "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerCode",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyCode",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanCode",
+       "tipo": "string",
+       "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "unidatendId",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Objeto para inserir um registro",
+       "exemplo": {
+        "conteudo": "{\n  \"id\": \"<string>\",\n  \"CompanyId\": \"<integer (int16)>\",\n  \"AppointmentId\": \"<integer (int32)>\",\n  \"ScheduleId\": \"<integer (int32)>\",\n  \"ScheduleName\": \"<string>\",\n  \"ScheduleDate\": \"<string (date-time)>\",\n  \"StartTime\": \"<string>\",\n  \"EndTime\": \"<string>\",\n  \"PractitionerId\": \"<integer (int32)>\",\n  \"PractitionerIdName\": \"<string>\",\n  \"InsurancePlanId\": \"<string>\",\n  \"InsuranceCompanyId\": \"<integer (int32)>\",\n  \"InsuranceCompanyName\": \"<string>\",\n  \"InsurancePlanName\": \"<string>\",\n  \"InsuranceSubPlan\": \"<string>\",\n  \"ActivityId\": \"<integer (int32)>\",\n  \"SpecialtyId\": \"<string>\",\n  \"IsGroup\": \"<string>\",\n  \"TimeSlot\": \"<string>\",\n  \"PatientId\": \"<integer (int32)>\",\n  \"PatientName\": \"<string>\",\n  \"BirthDate\": \"<string (date-time)>\",\n  \"AppointmentType\": \"<string>\",\n  \"WorkPhone\": \"<string>\",\n  \"HomePhone\": \"<string>\",\n  \"CellPhone\": \"<string>\",\n  \"Email\": \"<string>\",\n  \"PostalCode\": \"<string>\",\n  \"Address\": \"<string>\",\n  \"AddressNumber\": \"<string>\",\n  \"Complement\": \"<string>\",\n  \"Neighborhood\": \"<string>\",\n  \"CovenantCard\": \"<string>\",\n  \"UnitId\": \"<integer (int32)>\",\n  \"UnitName\": \"<string>\",\n  \"ProcedureId\": \"<string>\",\n  \"ProcedureName\": \"<string>\",\n  \"SubsidiaryId\": \"<integer (int16)>\",\n  \"SubsidiaryName\": \"<string>\",\n  \"City\": \"<string>\",\n  \"Status\": \"<integer (int32)>\",\n  \"AppointmentCreateDate\": \"<string (date-time)>\",\n  \"OnlineConsultation\": \"<integer (int32)>\",\n  \"PractitionerCode\": \"<integer (int32)>\",\n  \"InsuranceCompanyCode\": \"<integer (int32)>\",\n  \"InsurancePlanCode\": \"<string>\",\n  \"unidatendId\": \"<integer (int32)>\"\n}",
+        "linguagem": "json",
+        "doSchema": true
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "codigo": "200",
+       "titulo": "200",
+       "descricao": "Registro inserido com sucesso",
+       "exemplo": {
+        "conteudo": "{\n  \"id\": \"<string>\",\n  \"CompanyId\": \"<integer (int16)>\",\n  \"AppointmentId\": \"<integer (int32)>\",\n  \"ScheduleId\": \"<integer (int32)>\",\n  \"ScheduleName\": \"<string>\",\n  \"ScheduleDate\": \"<string (date-time)>\",\n  \"StartTime\": \"<string>\",\n  \"EndTime\": \"<string>\",\n  \"PractitionerId\": \"<integer (int32)>\",\n  \"PractitionerIdName\": \"<string>\",\n  \"InsurancePlanId\": \"<string>\",\n  \"InsuranceCompanyId\": \"<integer (int32)>\",\n  \"InsuranceCompanyName\": \"<string>\",\n  \"InsurancePlanName\": \"<string>\",\n  \"InsuranceSubPlan\": \"<string>\",\n  \"ActivityId\": \"<integer (int32)>\",\n  \"SpecialtyId\": \"<string>\",\n  \"IsGroup\": \"<string>\",\n  \"TimeSlot\": \"<string>\",\n  \"PatientId\": \"<integer (int32)>\",\n  \"PatientName\": \"<string>\",\n  \"BirthDate\": \"<string (date-time)>\",\n  \"AppointmentType\": \"<string>\",\n  \"WorkPhone\": \"<string>\",\n  \"HomePhone\": \"<string>\",\n  \"CellPhone\": \"<string>\",\n  \"Email\": \"<string>\",\n  \"PostalCode\": \"<string>\",\n  \"Address\": \"<string>\",\n  \"AddressNumber\": \"<string>\",\n  \"Complement\": \"<string>\",\n  \"Neighborhood\": \"<string>\",\n  \"CovenantCard\": \"<string>\",\n  \"UnitId\": \"<integer (int32)>\",\n  \"UnitName\": \"<string>\",\n  \"ProcedureId\": \"<string>\",\n  \"ProcedureName\": \"<string>\",\n  \"SubsidiaryId\": \"<integer (int16)>\",\n  \"SubsidiaryName\": \"<string>\",\n  \"City\": \"<string>\",\n  \"Status\": \"<integer (int32)>\",\n  \"AppointmentCreateDate\": \"<string (date-time)>\",\n  \"OnlineConsultation\": \"<integer (int32)>\",\n  \"PractitionerCode\": \"<integer (int32)>\",\n  \"InsuranceCompanyCode\": \"<integer (int32)>\",\n  \"InsurancePlanCode\": \"<string>\",\n  \"unidatendId\": \"<integer (int32)>\"\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "id",
+         "tipo": "string",
+         "descricao": "<p>Identificador do registro</p>",
+         "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CompanyId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código da coligada</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "AppointmentId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Sequencial do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do proprietário da agenda</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleName",
+         "tipo": "string",
+         "descricao": "<p>Usuário da Agenda</p>",
+         "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data do Agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "StartTime",
+         "tipo": "string",
+         "descricao": "<p>Hora de início da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "EndTime",
+         "tipo": "string",
+         "descricao": "<p>Data prevista para o fim da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código Geral</p>",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerIdName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanId",
+         "tipo": "string",
+         "descricao": "<p>Código do plano do paciente</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Convênio</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do Plano</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceSubPlan",
+         "tipo": "string",
+         "descricao": "<p>Código do subplano do plano</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ActivityId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código da Atividade</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SpecialtyId",
+         "tipo": "string",
+         "descricao": "<p>Especialidade do Agendamento</p>",
+         "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "IsGroup",
+         "tipo": "string",
+         "descricao": "<p>Agendamento de grupo</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "TimeSlot",
+         "tipo": "string",
+         "descricao": "<p>Horários marcados de encaixe</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do Cliente</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Cliente</p>",
+         "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "BirthDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data de Nascimento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentType",
+         "tipo": "string",
+         "descricao": "<p>Retorno</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "WorkPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone comercial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "HomePhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone residencial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CellPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone celular</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Email",
+         "tipo": "string",
+         "descricao": "<p>Email</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PostalCode",
+         "tipo": "string",
+         "descricao": "<p>CEP</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Address",
+         "tipo": "string",
+         "descricao": "<p>Endereço</p>",
+         "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AddressNumber",
+         "tipo": "string",
+         "descricao": "<p>Número</p>",
+         "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Complement",
+         "tipo": "string",
+         "descricao": "<p>Complemento</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Neighborhood",
+         "tipo": "string",
+         "descricao": "<p>Bairro</p>",
+         "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CovenantCard",
+         "tipo": "string",
+         "descricao": "<p>Código do Beneficiário</p>",
+         "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador da unidade de atendimento</p>",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitName",
+         "tipo": "string",
+         "descricao": "<p>Descrição</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureId",
+         "tipo": "string",
+         "descricao": "<p>Código do procedimento</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do procedimento</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código Identificador da Filial</p>",
+         "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryName",
+         "tipo": "string",
+         "descricao": "<p>Nome Fantasia da Filial</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "City",
+         "tipo": "string",
+         "descricao": "<p>Cidade</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Status",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Status do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentCreateDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data da Consulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "OnlineConsultation",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanCode",
+         "tipo": "string",
+         "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "unidatendId",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        }
+       ]
+      },
+      {
+       "codigo": "400",
+       "titulo": "400",
+       "descricao": "Erro no momento da alteração",
+       "exemplo": {
+        "conteudo": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"detailedMessage\": \"<string>\",\n  \"helpUrl\": \"<string (uri)>\",\n  \"details\": [\n    {\n      \"code\": \"<string>\",\n      \"message\": \"<string>\",\n      \"detailedMessage\": \"<string>\",\n      \"helpUrl\": \"<string (uri)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details[].code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        }
+       ]
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "descricao": "Registro inserido com sucesso"
+      },
+      {
+       "codigo": "400",
+       "descricao": "Erro no momento da alteração"
+      }
+     ]
+    },
+    {
+     "id": "get-recupera-um-registro",
+     "nome": "Recupera um registro",
+     "metodo": "GET",
+     "url": "{{host}}/api/hcg/v2/appointments/{id}",
+     "descricao": "<p>Recupera um registro</p>",
+     "avisos": [
+      {
+       "tipo": "nota",
+       "texto": "Produto RM: disponível, versão mínima 12.1.32. Este verbo está disponível com todos os parâmetros."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "<Authorization>",
+       "obrigatorio": true,
+       "descricao": "<p>Cabeçalho usado para autorização das requisições</p>"
+      }
+     ],
+     "parametros": [
+      {
+       "nome": "expand",
+       "local": "query",
+       "tipo": "string",
+       "descricao": "<p>Expandable fields selected</p>",
+       "obrigatorio": false
+      },
+      {
+       "nome": "fields",
+       "local": "query",
+       "tipo": "string",
+       "descricao": "<p>Filtering records fields</p>",
+       "obrigatorio": false
+      },
+      {
+       "nome": "id",
+       "local": "path",
+       "tipo": "string",
+       "descricao": "<p>Código da coligada, Sequencial do agendamento</p>",
+       "obrigatorio": true
+      }
+     ],
+     "respostas": [
+      {
+       "codigo": "200",
+       "titulo": "200",
+       "descricao": "Registro recuperado com sucesso",
+       "exemplo": {
+        "conteudo": "{\n  \"id\": \"<string>\",\n  \"CompanyId\": \"<integer (int16)>\",\n  \"AppointmentId\": \"<integer (int32)>\",\n  \"ScheduleId\": \"<integer (int32)>\",\n  \"ScheduleName\": \"<string>\",\n  \"ScheduleDate\": \"<string (date-time)>\",\n  \"StartTime\": \"<string>\",\n  \"EndTime\": \"<string>\",\n  \"PractitionerId\": \"<integer (int32)>\",\n  \"PractitionerIdName\": \"<string>\",\n  \"InsurancePlanId\": \"<string>\",\n  \"InsuranceCompanyId\": \"<integer (int32)>\",\n  \"InsuranceCompanyName\": \"<string>\",\n  \"InsurancePlanName\": \"<string>\",\n  \"InsuranceSubPlan\": \"<string>\",\n  \"ActivityId\": \"<integer (int32)>\",\n  \"SpecialtyId\": \"<string>\",\n  \"IsGroup\": \"<string>\",\n  \"TimeSlot\": \"<string>\",\n  \"PatientId\": \"<integer (int32)>\",\n  \"PatientName\": \"<string>\",\n  \"BirthDate\": \"<string (date-time)>\",\n  \"AppointmentType\": \"<string>\",\n  \"WorkPhone\": \"<string>\",\n  \"HomePhone\": \"<string>\",\n  \"CellPhone\": \"<string>\",\n  \"Email\": \"<string>\",\n  \"PostalCode\": \"<string>\",\n  \"Address\": \"<string>\",\n  \"AddressNumber\": \"<string>\",\n  \"Complement\": \"<string>\",\n  \"Neighborhood\": \"<string>\",\n  \"CovenantCard\": \"<string>\",\n  \"UnitId\": \"<integer (int32)>\",\n  \"UnitName\": \"<string>\",\n  \"ProcedureId\": \"<string>\",\n  \"ProcedureName\": \"<string>\",\n  \"SubsidiaryId\": \"<integer (int16)>\",\n  \"SubsidiaryName\": \"<string>\",\n  \"City\": \"<string>\",\n  \"Status\": \"<integer (int32)>\",\n  \"AppointmentCreateDate\": \"<string (date-time)>\",\n  \"OnlineConsultation\": \"<integer (int32)>\",\n  \"PractitionerCode\": \"<integer (int32)>\",\n  \"InsuranceCompanyCode\": \"<integer (int32)>\",\n  \"InsurancePlanCode\": \"<string>\",\n  \"unidatendId\": \"<integer (int32)>\"\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "id",
+         "tipo": "string",
+         "descricao": "<p>Identificador do registro</p>",
+         "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CompanyId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código da coligada</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "AppointmentId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Sequencial do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do proprietário da agenda</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleName",
+         "tipo": "string",
+         "descricao": "<p>Usuário da Agenda</p>",
+         "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data do Agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "StartTime",
+         "tipo": "string",
+         "descricao": "<p>Hora de início da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "EndTime",
+         "tipo": "string",
+         "descricao": "<p>Data prevista para o fim da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código Geral</p>",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerIdName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanId",
+         "tipo": "string",
+         "descricao": "<p>Código do plano do paciente</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Convênio</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do Plano</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceSubPlan",
+         "tipo": "string",
+         "descricao": "<p>Código do subplano do plano</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ActivityId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código da Atividade</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SpecialtyId",
+         "tipo": "string",
+         "descricao": "<p>Especialidade do Agendamento</p>",
+         "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "IsGroup",
+         "tipo": "string",
+         "descricao": "<p>Agendamento de grupo</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "TimeSlot",
+         "tipo": "string",
+         "descricao": "<p>Horários marcados de encaixe</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do Cliente</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Cliente</p>",
+         "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "BirthDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data de Nascimento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentType",
+         "tipo": "string",
+         "descricao": "<p>Retorno</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "WorkPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone comercial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "HomePhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone residencial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CellPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone celular</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Email",
+         "tipo": "string",
+         "descricao": "<p>Email</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PostalCode",
+         "tipo": "string",
+         "descricao": "<p>CEP</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Address",
+         "tipo": "string",
+         "descricao": "<p>Endereço</p>",
+         "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AddressNumber",
+         "tipo": "string",
+         "descricao": "<p>Número</p>",
+         "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Complement",
+         "tipo": "string",
+         "descricao": "<p>Complemento</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Neighborhood",
+         "tipo": "string",
+         "descricao": "<p>Bairro</p>",
+         "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CovenantCard",
+         "tipo": "string",
+         "descricao": "<p>Código do Beneficiário</p>",
+         "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador da unidade de atendimento</p>",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitName",
+         "tipo": "string",
+         "descricao": "<p>Descrição</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureId",
+         "tipo": "string",
+         "descricao": "<p>Código do procedimento</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do procedimento</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código Identificador da Filial</p>",
+         "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryName",
+         "tipo": "string",
+         "descricao": "<p>Nome Fantasia da Filial</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "City",
+         "tipo": "string",
+         "descricao": "<p>Cidade</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Status",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Status do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentCreateDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data da Consulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "OnlineConsultation",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanCode",
+         "tipo": "string",
+         "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "unidatendId",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        }
+       ]
+      },
+      {
+       "codigo": "404",
+       "titulo": "404",
+       "descricao": "Erro no momento da recuperação do registro.",
+       "exemplo": {
+        "conteudo": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"detailedMessage\": \"<string>\",\n  \"helpUrl\": \"<string (uri)>\",\n  \"details\": [\n    {\n      \"code\": \"<string>\",\n      \"message\": \"<string>\",\n      \"detailedMessage\": \"<string>\",\n      \"helpUrl\": \"<string (uri)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details[].code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        }
+       ]
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "descricao": "Registro recuperado com sucesso"
+      },
+      {
+       "codigo": "404",
+       "descricao": "Erro no momento da recuperação do registro."
+      }
+     ]
+    },
+    {
+     "id": "put-atualiza-um-registro",
+     "nome": "Atualiza um registro",
+     "metodo": "PUT",
+     "url": "{{host}}/api/hcg/v2/appointments/{id}",
+     "descricao": "<p>Atualiza um registro</p>",
+     "avisos": [
+      {
+       "tipo": "nota",
+       "texto": "Produto RM: disponível, versão mínima 12.1.32. Este verbo esta disponivel com todos parametros."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "<Authorization>",
+       "obrigatorio": true,
+       "descricao": "<p>Cabeçalho usado para autorização das requisições</p>"
+      },
+      {
+       "nome": "Content-Type",
+       "valor": "application/json"
+      }
+     ],
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "tipo": "string",
+       "descricao": "<p>Código da coligada, Sequencial do agendamento</p>",
+       "obrigatorio": true
+      },
+      {
+       "nome": "id",
+       "tipo": "string",
+       "descricao": "<p>Identificador do registro</p>",
+       "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CompanyId",
+       "tipo": "integer (int16)",
+       "descricao": "<p>Código da coligada</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Sequencial do agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código do proprietário da agenda</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleName",
+       "tipo": "string",
+       "descricao": "<p>Usuário da Agenda</p>",
+       "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "ScheduleDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data do Agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "StartTime",
+       "tipo": "string",
+       "descricao": "<p>Hora de início da consulta</p>",
+       "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "EndTime",
+       "tipo": "string",
+       "descricao": "<p>Data prevista para o fim da consulta</p>",
+       "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código Geral</p>",
+       "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerIdName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Médico</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanId",
+       "tipo": "string",
+       "descricao": "<p>Código do plano do paciente</p>",
+       "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Convênio</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Médico</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanName",
+       "tipo": "string",
+       "descricao": "<p>Descrição do Plano</p>",
+       "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceSubPlan",
+       "tipo": "string",
+       "descricao": "<p>Código do subplano do plano</p>",
+       "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ActivityId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código da Atividade</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SpecialtyId",
+       "tipo": "string",
+       "descricao": "<p>Especialidade do Agendamento</p>",
+       "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "IsGroup",
+       "tipo": "string",
+       "descricao": "<p>Agendamento de grupo</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "TimeSlot",
+       "tipo": "string",
+       "descricao": "<p>Horários marcados de encaixe</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PatientId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Código do Cliente</p>",
+       "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PatientName",
+       "tipo": "string",
+       "descricao": "<p>Nome do Cliente</p>",
+       "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "BirthDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data de Nascimento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentType",
+       "tipo": "string",
+       "descricao": "<p>Retorno</p>",
+       "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+       "obrigatorio": true,
+       "local": "body"
+      },
+      {
+       "nome": "WorkPhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone comercial</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "HomePhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone residencial</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CellPhone",
+       "tipo": "string",
+       "descricao": "<p>Telefone celular</p>",
+       "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Email",
+       "tipo": "string",
+       "descricao": "<p>Email</p>",
+       "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PostalCode",
+       "tipo": "string",
+       "descricao": "<p>CEP</p>",
+       "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Address",
+       "tipo": "string",
+       "descricao": "<p>Endereço</p>",
+       "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AddressNumber",
+       "tipo": "string",
+       "descricao": "<p>Número</p>",
+       "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Complement",
+       "tipo": "string",
+       "descricao": "<p>Complemento</p>",
+       "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Neighborhood",
+       "tipo": "string",
+       "descricao": "<p>Bairro</p>",
+       "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "CovenantCard",
+       "tipo": "string",
+       "descricao": "<p>Código do Beneficiário</p>",
+       "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "UnitId",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Identificador da unidade de atendimento</p>",
+       "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "UnitName",
+       "tipo": "string",
+       "descricao": "<p>Descrição</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ProcedureId",
+       "tipo": "string",
+       "descricao": "<p>Código do procedimento</p>",
+       "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "ProcedureName",
+       "tipo": "string",
+       "descricao": "<p>Descrição do procedimento</p>",
+       "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SubsidiaryId",
+       "tipo": "integer (int16)",
+       "descricao": "<p>Código Identificador da Filial</p>",
+       "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "SubsidiaryName",
+       "tipo": "string",
+       "descricao": "<p>Nome Fantasia da Filial</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "City",
+       "tipo": "string",
+       "descricao": "<p>Cidade</p>",
+       "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "Status",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Status do agendamento</p>",
+       "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "AppointmentCreateDate",
+       "tipo": "string (date-time)",
+       "descricao": "<p>Data da Consulta</p>",
+       "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "OnlineConsultation",
+       "tipo": "integer (int32)",
+       "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+       "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "PractitionerCode",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsuranceCompanyCode",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "InsurancePlanCode",
+       "tipo": "string",
+       "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      },
+      {
+       "nome": "unidatendId",
+       "tipo": "integer (int32)",
+       "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+       "obrigatorio": false,
+       "local": "body"
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Objeto para atualizar registro",
+       "exemplo": {
+        "conteudo": "{\n  \"id\": \"<string>\",\n  \"CompanyId\": \"<integer (int16)>\",\n  \"AppointmentId\": \"<integer (int32)>\",\n  \"ScheduleId\": \"<integer (int32)>\",\n  \"ScheduleName\": \"<string>\",\n  \"ScheduleDate\": \"<string (date-time)>\",\n  \"StartTime\": \"<string>\",\n  \"EndTime\": \"<string>\",\n  \"PractitionerId\": \"<integer (int32)>\",\n  \"PractitionerIdName\": \"<string>\",\n  \"InsurancePlanId\": \"<string>\",\n  \"InsuranceCompanyId\": \"<integer (int32)>\",\n  \"InsuranceCompanyName\": \"<string>\",\n  \"InsurancePlanName\": \"<string>\",\n  \"InsuranceSubPlan\": \"<string>\",\n  \"ActivityId\": \"<integer (int32)>\",\n  \"SpecialtyId\": \"<string>\",\n  \"IsGroup\": \"<string>\",\n  \"TimeSlot\": \"<string>\",\n  \"PatientId\": \"<integer (int32)>\",\n  \"PatientName\": \"<string>\",\n  \"BirthDate\": \"<string (date-time)>\",\n  \"AppointmentType\": \"<string>\",\n  \"WorkPhone\": \"<string>\",\n  \"HomePhone\": \"<string>\",\n  \"CellPhone\": \"<string>\",\n  \"Email\": \"<string>\",\n  \"PostalCode\": \"<string>\",\n  \"Address\": \"<string>\",\n  \"AddressNumber\": \"<string>\",\n  \"Complement\": \"<string>\",\n  \"Neighborhood\": \"<string>\",\n  \"CovenantCard\": \"<string>\",\n  \"UnitId\": \"<integer (int32)>\",\n  \"UnitName\": \"<string>\",\n  \"ProcedureId\": \"<string>\",\n  \"ProcedureName\": \"<string>\",\n  \"SubsidiaryId\": \"<integer (int16)>\",\n  \"SubsidiaryName\": \"<string>\",\n  \"City\": \"<string>\",\n  \"Status\": \"<integer (int32)>\",\n  \"AppointmentCreateDate\": \"<string (date-time)>\",\n  \"OnlineConsultation\": \"<integer (int32)>\",\n  \"PractitionerCode\": \"<integer (int32)>\",\n  \"InsuranceCompanyCode\": \"<integer (int32)>\",\n  \"InsurancePlanCode\": \"<string>\",\n  \"unidatendId\": \"<integer (int32)>\"\n}",
+        "linguagem": "json",
+        "doSchema": true
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "codigo": "200",
+       "titulo": "200",
+       "descricao": "Registro atualizado com sucesso",
+       "exemplo": {
+        "conteudo": "{\n  \"id\": \"<string>\",\n  \"CompanyId\": \"<integer (int16)>\",\n  \"AppointmentId\": \"<integer (int32)>\",\n  \"ScheduleId\": \"<integer (int32)>\",\n  \"ScheduleName\": \"<string>\",\n  \"ScheduleDate\": \"<string (date-time)>\",\n  \"StartTime\": \"<string>\",\n  \"EndTime\": \"<string>\",\n  \"PractitionerId\": \"<integer (int32)>\",\n  \"PractitionerIdName\": \"<string>\",\n  \"InsurancePlanId\": \"<string>\",\n  \"InsuranceCompanyId\": \"<integer (int32)>\",\n  \"InsuranceCompanyName\": \"<string>\",\n  \"InsurancePlanName\": \"<string>\",\n  \"InsuranceSubPlan\": \"<string>\",\n  \"ActivityId\": \"<integer (int32)>\",\n  \"SpecialtyId\": \"<string>\",\n  \"IsGroup\": \"<string>\",\n  \"TimeSlot\": \"<string>\",\n  \"PatientId\": \"<integer (int32)>\",\n  \"PatientName\": \"<string>\",\n  \"BirthDate\": \"<string (date-time)>\",\n  \"AppointmentType\": \"<string>\",\n  \"WorkPhone\": \"<string>\",\n  \"HomePhone\": \"<string>\",\n  \"CellPhone\": \"<string>\",\n  \"Email\": \"<string>\",\n  \"PostalCode\": \"<string>\",\n  \"Address\": \"<string>\",\n  \"AddressNumber\": \"<string>\",\n  \"Complement\": \"<string>\",\n  \"Neighborhood\": \"<string>\",\n  \"CovenantCard\": \"<string>\",\n  \"UnitId\": \"<integer (int32)>\",\n  \"UnitName\": \"<string>\",\n  \"ProcedureId\": \"<string>\",\n  \"ProcedureName\": \"<string>\",\n  \"SubsidiaryId\": \"<integer (int16)>\",\n  \"SubsidiaryName\": \"<string>\",\n  \"City\": \"<string>\",\n  \"Status\": \"<integer (int32)>\",\n  \"AppointmentCreateDate\": \"<string (date-time)>\",\n  \"OnlineConsultation\": \"<integer (int32)>\",\n  \"PractitionerCode\": \"<integer (int32)>\",\n  \"InsuranceCompanyCode\": \"<integer (int32)>\",\n  \"InsurancePlanCode\": \"<string>\",\n  \"unidatendId\": \"<integer (int32)>\"\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "id",
+         "tipo": "string",
+         "descricao": "<p>Identificador do registro</p>",
+         "detalhes": "RM: [SZAGENDAMENTO.CODCOLIGADA,SZAGENDAMENTO.SEQAGENDAMENTO] (não atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CompanyId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código da coligada</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCOLIGADA (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "AppointmentId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Sequencial do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.SEQAGENDAMENTO (não atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do proprietário da agenda</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODIGOPROPRIETARIO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleName",
+         "tipo": "string",
+         "descricao": "<p>Usuário da Agenda</p>",
+         "detalhes": "Tamanho máximo: 50 · RM: SZAGENDA.NOME (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "ScheduleDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data do Agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATA (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "StartTime",
+         "tipo": "string",
+         "descricao": "<p>Hora de início da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.HORAINI (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "EndTime",
+         "tipo": "string",
+         "descricao": "<p>Data prevista para o fim da consulta</p>",
+         "detalhes": "Tamanho máximo: 5 · RM: SZAGENDAMENTO.PREVHORAFIM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código Geral</p>",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerIdName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanId",
+         "tipo": "string",
+         "descricao": "<p>Código do plano do paciente</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Convênio</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CONVENIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Médico</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZCADGERAL.RAZAOSOCIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do Plano</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZPLANOSCONVENIO.DESCPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceSubPlan",
+         "tipo": "string",
+         "descricao": "<p>Código do subplano do plano</p>",
+         "detalhes": "Tamanho máximo: 3 · RM: SZAGENDAMENTO.CODSUBPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ActivityId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código da Atividade</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODATIVIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SpecialtyId",
+         "tipo": "string",
+         "descricao": "<p>Especialidade do Agendamento</p>",
+         "detalhes": "Tamanho máximo: 4 · RM: SZAGENDAMENTO.ESPECIALIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "IsGroup",
+         "tipo": "string",
+         "descricao": "<p>Agendamento de grupo</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ISGRUPO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "TimeSlot",
+         "tipo": "string",
+         "descricao": "<p>Horários marcados de encaixe</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.ENCAIXE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Código do Cliente</p>",
+         "detalhes": "RM: SZAGENDAMENTO.CODCLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PatientName",
+         "tipo": "string",
+         "descricao": "<p>Nome do Cliente</p>",
+         "detalhes": "Tamanho máximo: 70 · RM: SZAGENDAMENTO.NOMECLIENTE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "BirthDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data de Nascimento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DATANASC (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentType",
+         "tipo": "string",
+         "descricao": "<p>Retorno</p>",
+         "detalhes": "Tamanho máximo: 1 · RM: SZAGENDAMENTO.RETORNO (atualizável)",
+         "obrigatorio": true
+        },
+        {
+         "nome": "WorkPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone comercial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECOM (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "HomePhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone residencial</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONERES (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CellPhone",
+         "tipo": "string",
+         "descricao": "<p>Telefone celular</p>",
+         "detalhes": "Tamanho máximo: 15 · RM: SZAGENDAMENTO.TELEFONECEL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Email",
+         "tipo": "string",
+         "descricao": "<p>Email</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.EMAIL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PostalCode",
+         "tipo": "string",
+         "descricao": "<p>CEP</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CEP (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Address",
+         "tipo": "string",
+         "descricao": "<p>Endereço</p>",
+         "detalhes": "Tamanho máximo: 40 · RM: SZAGENDAMENTO.ENDERECO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AddressNumber",
+         "tipo": "string",
+         "descricao": "<p>Número</p>",
+         "detalhes": "Tamanho máximo: 10 · RM: SZAGENDAMENTO.NUMERO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Complement",
+         "tipo": "string",
+         "descricao": "<p>Complemento</p>",
+         "detalhes": "Tamanho máximo: 60 · RM: SZAGENDAMENTO.COMPLEMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Neighborhood",
+         "tipo": "string",
+         "descricao": "<p>Bairro</p>",
+         "detalhes": "Tamanho máximo: 80 · RM: SZAGENDAMENTO.BAIRRO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "CovenantCard",
+         "tipo": "string",
+         "descricao": "<p>Código do Beneficiário</p>",
+         "detalhes": "Tamanho máximo: 20 · RM: SZAGENDAMENTO.CODIGOUSUARIO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitId",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador da unidade de atendimento</p>",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "UnitName",
+         "tipo": "string",
+         "descricao": "<p>Descrição</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZUNIDATEND.DESCRICAO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureId",
+         "tipo": "string",
+         "descricao": "<p>Código do procedimento</p>",
+         "detalhes": "Tamanho máximo: 8 · RM: SZAGENDAMENTO.CODPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "ProcedureName",
+         "tipo": "string",
+         "descricao": "<p>Descrição do procedimento</p>",
+         "detalhes": "Tamanho máximo: 255 · RM: SZAGENDAMENTO.DESCPROCEDIMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryId",
+         "tipo": "integer (int16)",
+         "descricao": "<p>Código Identificador da Filial</p>",
+         "detalhes": "RM: GFILIAL.CODFILIAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "SubsidiaryName",
+         "tipo": "string",
+         "descricao": "<p>Nome Fantasia da Filial</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: GFILIAL.NOMEFANTASIA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "City",
+         "tipo": "string",
+         "descricao": "<p>Cidade</p>",
+         "detalhes": "Tamanho máximo: 100 · RM: SZAGENDAMENTO.CIDADE (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "Status",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Status do agendamento</p>",
+         "detalhes": "RM: SZAGENDAMENTO.STATUS (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "AppointmentCreateDate",
+         "tipo": "string (date-time)",
+         "descricao": "<p>Data da Consulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.DTAGENDAMENTO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "OnlineConsultation",
+         "tipo": "integer (int32)",
+         "descricao": "<p>Identificador de agendamento teleconsulta</p>",
+         "detalhes": "RM: SZAGENDAMENTO.TELECONSULTA (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "PractitionerCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZCADGERAL.CODGERAL (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsuranceCompanyCode",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZPLANOSCONVENIO.CODCOMPRADOR (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "InsurancePlanCode",
+         "tipo": "string",
+         "detalhes": "Tamanho máximo: 3 · RM: SZPLANOSCONVENIO.CODPLANO (atualizável)",
+         "obrigatorio": false
+        },
+        {
+         "nome": "unidatendId",
+         "tipo": "integer (int32)",
+         "detalhes": "RM: SZUNIDATEND.IDUNIDATEND (atualizável)",
+         "obrigatorio": false
+        }
+       ]
+      },
+      {
+       "codigo": "400",
+       "titulo": "400",
+       "descricao": "Erro no momento da alteração",
+       "exemplo": {
+        "conteudo": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"detailedMessage\": \"<string>\",\n  \"helpUrl\": \"<string (uri)>\",\n  \"details\": [\n    {\n      \"code\": \"<string>\",\n      \"message\": \"<string>\",\n      \"detailedMessage\": \"<string>\",\n      \"helpUrl\": \"<string (uri)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details[].code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        }
+       ]
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "descricao": "Registro atualizado com sucesso"
+      },
+      {
+       "codigo": "400",
+       "descricao": "Erro no momento da alteração"
+      }
+     ]
+    },
+    {
+     "id": "delete-exclui-um-registro",
+     "nome": "Exclui um registro",
+     "metodo": "DELETE",
+     "url": "{{host}}/api/hcg/v2/appointments/{id}",
+     "descricao": "<p>Exclui um registro</p>",
+     "avisos": [
+      {
+       "tipo": "nota",
+       "texto": "Produto RM: disponível, versão mínima 12.1.32. Este verbo esta disponivel com todos parametros."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "<Authorization>",
+       "obrigatorio": true,
+       "descricao": "<p>Cabeçalho usado para autorização das requisições</p>"
+      }
+     ],
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "tipo": "string",
+       "descricao": "<p>Código da coligada, Sequencial do agendamento</p>",
+       "obrigatorio": true
+      }
+     ],
+     "respostas": [
+      {
+       "codigo": "200",
+       "titulo": "200",
+       "descricao": "Registro excluído com sucesso"
+      },
+      {
+       "codigo": "400",
+       "titulo": "400",
+       "descricao": "Erro no momento da exclusão do registro.",
+       "exemplo": {
+        "conteudo": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"detailedMessage\": \"<string>\",\n  \"helpUrl\": \"<string (uri)>\",\n  \"details\": [\n    {\n      \"code\": \"<string>\",\n      \"message\": \"<string>\",\n      \"detailedMessage\": \"<string>\",\n      \"helpUrl\": \"<string (uri)>\"\n    }\n  ]\n}",
+        "linguagem": "json",
+        "doSchema": true
+       },
+       "campos": [
+        {
+         "nome": "code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details",
+         "tipo": "array<object>",
+         "obrigatorio": false
+        },
+        {
+         "nome": "details[].code",
+         "tipo": "string",
+         "descricao": "<p>Código identificador do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].message",
+         "tipo": "string",
+         "descricao": "<p>Literal no idioma da requisição descrevendo o erro para o usuário.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].detailedMessage",
+         "tipo": "string",
+         "descricao": "<p>Mensagem técnica e mais detalhada do erro.</p>",
+         "obrigatorio": true
+        },
+        {
+         "nome": "details[].helpUrl",
+         "tipo": "string (uri)",
+         "descricao": "<p>URI para documentação do erro.</p>",
+         "obrigatorio": false
+        }
+       ]
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "descricao": "Registro excluído com sucesso"
+      },
+      {
+       "codigo": "400",
+       "descricao": "Erro no momento da exclusão do registro."
+      }
+     ]
+    }
+   ],
+   "id": "appointments"
+  }
+ ]
+}

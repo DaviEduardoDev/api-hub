@@ -1,0 +1,72 @@
+/* Tablet e celular. */
+@media (max-width: 1320px) {
+  .doc-grade { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+  .marca { width: auto; }
+}
+@media (max-width: 1400px) {
+  .ep-grade { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 1080px) {
+  .doc-grade { grid-template-columns: minmax(0, 1fr); }
+  .ficha { order: -1; }
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .numeros { display: flex; gap: 32px; }
+  .numeros div { flex: 1; flex-direction: column-reverse; gap: 6px; }
+}
+
+@media (max-width: 960px) {
+  .quadro { display: block; }
+  .topo-menu { display: grid; }
+  .topo { gap: 14px; padding: 0 16px; }
+  .marca small, .busca kbd { display: none; }
+  .lateral { position: fixed; z-index: 15; left: 0; width: min(330px, 88vw); transform: translateX(-102%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .lateral.aberta { transform: none; visibility: visible; }
+  .veu { position: fixed; inset: var(--topo) 0 0; z-index: 14; background: rgb(11 24 56 / .5); }
+  .menu-aberto { overflow: hidden; }
+  .seta { width: 40px; height: 42px; }
+  .ramo a { padding-block: 10px; }
+  .n4 a { padding-block: 10px; }
+  .pagina { padding: 20px 20px 64px; }
+  .abertura { padding: 40px 24px; }
+  .faixa { padding: 32px 24px 0; }
+}
+
+@media (max-width: 700px) {
+  :root { --topo: 112px; }
+  .topo { flex-wrap: wrap; align-content: center; gap: 4px 8px; }
+  .marca { font-size: 17px; }
+  .topo-nav a { padding: 9px 8px; font-size: 14px; }
+  .topo-nav a[data-rota=inicio] { display: none; }
+  .busca { order: 5; flex: 1 1 100%; max-width: none; }
+  .busca input { font-size: 16px; }
+  h1 { font-size: 25px; }
+  .pagina { padding: 16px 16px 56px; }
+  .abertura { padding: 32px 16px; }
+  .abertura form { flex-direction: column; }
+  .abertura .campo { flex: none; }
+  .numeros { gap: 14px; }
+  .numeros div { flex: 1 1 auto; }
+  .numeros dt { font-size: 15px; }
+  .numeros dd { font-size: 28px; }
+  .faixa { padding: 28px 16px 0; }
+  .recentes a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .recentes span { grid-row: 2; font-size: 14px; }
+  .filtro { flex-direction: column; }
+  .filtro .campo { flex: none; }
+  .url { flex-wrap: wrap; }
+  .url code { flex-basis: 100%; order: 3; padding-bottom: 6px; }
+  .url .copiar { margin-left: auto; }
+  .secao-corpo { padding: 0 12px 14px; }
+  .historico > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+  /* Cada linha da tabela vira um bloco com o nome da coluna ao lado. */
+  .tabela thead { display: none; }
+  .tabela tr { display: block; padding: 10px 12px; }
+  .tabela td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 3px 0; }
+  .tabela td::before { content: attr(data-t); color: var(--suave); font-size: 13px; padding-top: 1px; }
+  .tabela td > * { grid-column: 2; }
+  .tabela td:first-child { display: block; padding-bottom: 5px; }
+  .tabela td:first-child::before { display: none; }
+  td code { overflow-wrap: anywhere; }
+  .tabela td { min-width: 0; }
+}

@@ -1,0 +1,3534 @@
+{
+ "id": "feegow-api-oficial",
+ "sistema": "feegow",
+ "nome": "Feegow API Oficial",
+ "versao": null,
+ "fonte": "https://documenter.getpostman.com/view/15364482/TzK2auKQ#intro",
+ "origemDosDados": "https://documenter.getpostman.com/api/collections/15364482/TzK2auKQ?segregateAuth=true&versionTag=latest",
+ "extraidoEm": "2026-12-28",
+ "urlBase": "https://api.feegow.com/v1/api",
+ "descricao": "<p>Para realizar qualquer tipo de requisição (GET, POST) nos endpoints da API você precisa de uma chave de autorização. Chamamos essa chave de <strong>Token</strong>.</p> <p>Para utilizar o Token nas requisições basta adicioná-lo ao header com a chave <strong>x-access-token</strong>.</p> <p>Em caso de dúvidas entre em contato com nosso suporte.</p> <p><strong>Principais alterações em relação a API de uso Geral:</strong></p> <ul> <li>Sem limitação no retorno das requisições.</li> <li>Algumas requisições não necessitam de parâmetros.</li> </ul> <p><strong>Prefixos das URLs dos Endpoints:</strong><br><a href=\"http://api.feegow.com/v1/api/\" target=\"_blank\" rel=\"noopener noreferrer\">http://api.feegow.com/v1/api/</a></p>",
+ "autenticacao": {
+  "descricao": "<p>É preciso uma chave de autorização, chamada de <strong>token</strong>, enviada no header <code>x-access-token</code>.</p>",
+  "exemplo": "x-access-token: <token>"
+ },
+ "limitacoes": [
+  "A fonte não informa quais parâmetros são obrigatórios.",
+  "Alguns exemplos da fonte trazem dados de pessoas e tokens de acesso. Esses valores foram mascarados; os nomes dos campos e a estrutura são os originais.",
+  "Respostas muito extensas foram reduzidas aos primeiros itens de cada lista. O tamanho original aparece em cada exemplo.",
+  "Rascunho vazio da coleção não importado: \"New Request\"."
+ ],
+ "modulos": [
+  {
+   "nome": "Agendamentos",
+   "endpoints": [
+    {
+     "id": "get-tipos-de-status",
+     "nome": "Tipos de status",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/status",
+     "descricao": "<p>Listar todos os tipos de status para o agendamento.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Tipos de status",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 4,\n      \"status\": \"Aguardando\"\n    },\n    {\n      \"id\": 3,\n      \"status\": \"Atendido\"\n    },\n    {\n      \"id\": 5,\n      \"status\": \"Chamando\"\n    },\n    {\n      \"id\": 11,\n      \"status\": \"Desmarcado pelo paciente\"\n    },\n    {\n      \"id\": 2,\n      \"status\": \"Em atendimento\"\n    },\n    {\n      \"id\": 33,\n      \"status\": \"Em espera\"\n    },\n    {\n      \"id\": 7,\n      \"status\": \"Marcado - confirmado\"\n    },\n    {\n      \"id\": 1,\n      \"status\": \"Marcado - não confirmado\"\n    },\n    {\n      \"id\": 6,\n      \"status\": \"Não compareceu\"\n    },\n    {\n      \"id\": 15,\n      \"status\": \"Remarcado\"\n    }\n  ],\n  \"total\": 10\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-atualizar-status",
+     "nome": "Atualizar status",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/appoints/statusUpdate",
+     "descricao": "<p>Atualizar o status do agendamento e inserir uma nota na agenda.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "AgendamentoID",
+       "tipo": "numeric",
+       "descricao": "Identificação do agendamento",
+       "local": "body",
+       "exemplo": "6"
+      },
+      {
+       "nome": "StatusID",
+       "tipo": "numeric",
+       "descricao": "Identificação do status",
+       "local": "body",
+       "exemplo": "7"
+      },
+      {
+       "nome": "Obs",
+       "tipo": "string",
+       "descricao": "Texto de observações",
+       "local": "body",
+       "exemplo": "Paciente confirmou o comparecimento."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"AgendamentoID\": 6,\n  \"StatusID\": \"7\",\n  \"Obs\": \"Paciente confirmou o comparecimento.\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Status atualizado",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"msg\": \"Agendamento alterado com sucesso\"\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-motivos",
+     "nome": "Listar motivos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/motives",
+     "descricao": "<p>Listar todos os motivos para reagendamento ou cancelamento.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de motivos",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"motivo\": \"Solicitado pelo Paciente\"\n    },\n    {\n      \"id\": 2,\n      \"motivo\": \"Solicitado pelo Profissional\"\n    },\n    {\n      \"id\": 3,\n      \"motivo\": \"Solicitado pela Clínica\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-canais",
+     "nome": "Listar canais",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/list-channel",
+     "descricao": "<p>Listar todos canais de agendamento disponíveis.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de canais",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"canal\": \"Agendamento Online\"\n    },\n    {\n      \"id\": 2,\n      \"canal\": \"Clínica\"\n    },\n    {\n      \"id\": 10,\n      \"canal\": \"WhatsApp\"\n    },\n    {\n      \"id\": 11,\n      \"canal\": \"Telefone\"\n    },\n    {\n      \"id\": 12,\n      \"canal\": \"E-mail\"\n    },\n    {\n      \"id\": 13,\n      \"canal\": \"Chat\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-gerar-posicao-na-fila-de-atendimento",
+     "nome": "Gerar Posição na fila de atendimento",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/queue-position",
+     "urlExemplo": "https://api.feegow.com/v1/api/appoints/queue-position?unidade_id=1&tipo_senha=1",
+     "descricao": "<p>Listar todos canais de agendamento disponíveis.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "unidade_id",
+       "local": "query",
+       "exemplo": "1"
+      },
+      {
+       "nome": "tipo_senha",
+       "local": "query",
+       "exemplo": "1"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de canais",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"canal\": \"Agendamento Online\"\n    },\n    {\n      \"id\": 2,\n      \"canal\": \"Clínica\"\n    },\n    {\n      \"id\": 10,\n      \"canal\": \"WhatsApp\"\n    },\n    {\n      \"id\": 11,\n      \"canal\": \"Telefone\"\n    },\n    {\n      \"id\": 12,\n      \"canal\": \"E-mail\"\n    },\n    {\n      \"id\": 13,\n      \"canal\": \"Chat\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-agendamentos",
+     "nome": "Listar agendamentos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/search",
+     "urlExemplo": "https://api.feegow.com/v1/api/appoints/search?data_start=2024-05-06&data_end=2024-06-05&profissional_id=1525&unidade_id=21",
+     "descricao": "<p>Listar todos os agendamentos.</p> <p><strong>Alteração efetuada: Listar todos os agendamentos sem necessidade de parâmetro.</strong></p>",
+     "parametros": [
+      {
+       "nome": "data_start",
+       "tipo": "date",
+       "descricao": "Listar agendamentos a partir desta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "2024-05-06"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "date",
+       "descricao": "Limitar busca nesta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "2024-06-05"
+      },
+      {
+       "nome": "profissional_id",
+       "local": "query",
+       "exemplo": "1525"
+      },
+      {
+       "nome": "unidade_id",
+       "local": "query",
+       "exemplo": "21"
+      },
+      {
+       "nome": "agendamento_id",
+       "local": "query",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "paciente_id",
+       "local": "query",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar agendamentos por profissional e data",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"agendamento_id\": 3,\n      \"data\": \"20-07-2020\",\n      \"horario\": \"08:30:00\",\n      \"paciente_id\": 6171538,\n      \"procedimento_id\": 5018,\n      \"status_id\": 3,\n      \"local_id\": 19782,\n      \"profissional_id\": 64107,\n      \"agendado_por\": \"*********\",\n      \"agendado_em\": \"2020-07-20 08:58:34\",\n      \"plano_id\": 0,\n      \"canal_id\": null,\n      \"convenio_id\": null,\n      \"unidade_id\": 19771,\n      \"tabela_id\": 20486,\n      \"nome_fantasia\": \"*******\",\n      \"retorno_id\": null,\n      \"especialidade_id\": 188,\n      \"dias_limite_retorno\": null,\n      \"permite_retorno\": 0,\n      \"retorno_existe\": 0\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar agendamentos pelo id do agendamento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"agendamento_id\": 6,\n      \"data\": \"20-07-2020\",\n      \"horario\": \"09:00:00\",\n      \"paciente_id\": 6171541,\n      \"procedimento_id\": 5018,\n      \"status_id\": 3,\n      \"local_id\": 19782,\n      \"profissional_id\": 64107,\n      \"agendado_por\": \"*********\",\n      \"agendado_em\": \"2020-07-20 09:33:13\",\n      \"plano_id\": 0,\n      \"canal_id\": null,\n      \"convenio_id\": null,\n      \"unidade_id\": 19771,\n      \"tabela_id\": 20486,\n      \"nome_fantasia\": \"*******\",\n      \"retorno_id\": null,\n      \"especialidade_id\": 188,\n      \"dias_limite_retorno\": null,\n      \"permite_retorno\": 0,\n      \"retorno_existe\": 0\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar agendamentos por grupo de procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"agendamento_id\": 1,\n      \"data\": \"07-07-2021\",\n      \"horario\": null,\n      \"paciente_id\": 1,\n      \"procedimento_id\": 1,\n      \"status_id\": 1,\n      \"local_id\": null,\n      \"profissional_id\": 3,\n      \"agendado_por\": null,\n      \"agendado_em\": \"2021-07-07 15:12:15\",\n      \"plano_id\": null,\n      \"canal_id\": null,\n      \"convenio_id\": null,\n      \"unidade_id\": 0,\n      \"tabela_id\": null,\n      \"nome_fantasia\": null,\n      \"retorno_id\": null,\n      \"especialidade_id\": 1,\n      \"dias_limite_retorno\": null,\n      \"permite_retorno\": 0,\n      \"retorno_existe\": 0,\n      \"grupo_procedimento\": 1\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar agendamentos por status",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"agendamento_id\": 2,\n      \"data\": \"17-07-2021\",\n      \"horario\": null,\n      \"paciente_id\": 2,\n      \"procedimento_id\": 2,\n      \"status_id\": 2,\n      \"local_id\": null,\n      \"profissional_id\": 4,\n      \"agendado_por\": null,\n      \"agendado_em\": \"2021-07-07 15:12:15\",\n      \"plano_id\": null,\n      \"canal_id\": null,\n      \"convenio_id\": null,\n      \"unidade_id\": 0,\n      \"tabela_id\": null,\n      \"nome_fantasia\": null,\n      \"retorno_id\": null,\n      \"especialidade_id\": 2,\n      \"dias_limite_retorno\": null,\n      \"permite_retorno\": 0,\n      \"retorno_existe\": 0,\n      \"grupo_procedimento\": 2\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar agendamentos por grupo de procedimentos e status",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"agendamento_id\": 2,\n      \"data\": \"17-07-2021\",\n      \"horario\": null,\n      \"paciente_id\": 2,\n      \"procedimento_id\": 2,\n      \"status_id\": 2,\n      \"local_id\": null,\n      \"profissional_id\": 4,\n      \"agendado_por\": null,\n      \"agendado_em\": \"2021-07-07 15:12:15\",\n      \"plano_id\": null,\n      \"canal_id\": null,\n      \"convenio_id\": null,\n      \"unidade_id\": 0,\n      \"tabela_id\": null,\n      \"nome_fantasia\": null,\n      \"retorno_id\": null,\n      \"especialidade_id\": 2,\n      \"dias_limite_retorno\": null,\n      \"permite_retorno\": 0,\n      \"retorno_existe\": 0,\n      \"grupo_procedimento\": 2\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-horarios-disponiveis",
+     "nome": "Listar horários disponíveis",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/available-schedule",
+     "urlExemplo": "https://api.feegow.com/v1/api/appoints/available-schedule?tipo=E&data_start=02-11-2024&data_end=02-11-2024&especialidade_id=5&profissional_id=604",
+     "descricao": "<p>Listar todos os horários disponíveis para uma especialidade ou procedimento.<br>Possui um período de data específico para pesquisa.</p> <p><strong>Alteração efetuada: Não necessitar dos parâmetros especialidade_id.</strong> </p>",
+     "parametros": [
+      {
+       "nome": "Tipo",
+       "tipo": "numeric",
+       "descricao": "E = Especialidade",
+       "local": "query",
+       "exemplo": "E"
+      },
+      {
+       "nome": "data_start",
+       "tipo": "date",
+       "descricao": "Listar os horários disponíveis a partir desta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "02-11-2024"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "date",
+       "descricao": "Limitar a busca nesta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "02-11-2024"
+      },
+      {
+       "nome": "especialidade_id",
+       "local": "query",
+       "exemplo": "5"
+      },
+      {
+       "nome": "profissional_id",
+       "local": "query",
+       "exemplo": "604"
+      },
+      {
+       "nome": "data_fim",
+       "local": "body",
+       "exemplo": "20-04-2024"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"tipo\": \"P\",\n  \"data_start\": \"19-03-2024\",\n  \"data_fim\": \"20-04-2024\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de horários disponíveis",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"profissional_id\": {\n      \"64100\": {\n        \"local_id\": {\n          \"19782\": {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\",\n              \"17:10:00\",\n              \"17:20:00\",\n              \"17:30:00\",\n              \"17:40:00\",\n              \"17:50:00\",\n              \"18:00:00\"\n            ]\n          }\n        }\n      },\n      \"127806\": {\n        \"local_id\": {\n          \"19928\": {\n            \"2021-05-04\": [\n              \"07:00:00\",\n              \"07:10:00\",\n              \"07:20:00\",\n              \"07:30:00\",\n              \"07:40:00\",\n              \"07:50:00\",\n              \"08:00:00\",\n              \"08:10:00\",\n              \"08:20:00\",\n              \"08:30:00\",\n              \"08:40:00\",\n              \"08:50:00\"\n            ]\n          }\n        }\n      },\n      \"128156\": {\n        \"local_id\": {\n          \"19822\": {\n            \"2021-05-04\": [\n              \"07:00:00\",\n              \"07:10:00\",\n              \"07:20:00\",\n              \"07:30:00\",\n              \"07:40:00\",\n              \"07:50:00\",\n              \"08:00:00\",\n              \"08:10:00\",\n              \"08:20:00\",\n              \"08:30:00\",\n              \"08:40:00\",\n              \"08:50:00\",\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\"\n            ]\n          }\n        }\n      },\n      \"128158\": {\n        \"local_id\": {\n          \"19825\": {\n            \"2021-05-04\": [\n              \"07:00:00\",\n              \"07:10:00\",\n              \"07:20:00\",\n              \"07:30:00\",\n              \"07:40:00\",\n              \"07:50:00\",\n              \"08:00:00\",\n              \"08:10:00\",\n              \"08:20:00\",\n              \"08:30:00\",\n              \"08:40:00\",\n              \"08:50:00\",\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\"\n            ]\n          }\n        }\n      },\n      \"128159\": {\n        \"local_id\": {\n          \"19819\": {\n            \"2021-05-04\": [\n              \"07:15:00\",\n              \"07:20:00\",\n              \"07:25:00\",\n              \"07:30:00\",\n              \"07:35:00\",\n              \"07:40:00\",\n              \"07:45:00\",\n              \"07:50:00\",\n              \"07:55:00\",\n              \"08:00:00\",\n              \"08:05:00\",\n              \"08:10:00\",\n              \"08:15:00\",\n              \"08:20:00\",\n              \"08:25:00\",\n              \"08:30:00\",\n              \"08:35:00\",\n              \"08:40:00\",\n              \"08:45:00\",\n              \"08:50:00\",\n              \"08:55:00\",\n              \"09:00:00\",\n              \"09:05:00\",\n              \"09:10:00\",\n              \"09:15:00\"\n            ]\n          }\n        }\n      },\n      \"128957\": {\n        \"local_id\": {\n          \"19910\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:10:00\",\n              \"08:20:00\",\n              \"08:30:00\",\n              \"08:40:00\",\n              \"08:50:00\",\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\",\n              \"13:30:00\",\n              \"13:40:00\",\n              \"13:50:00\",\n              \"14:00:00\",\n              \"14:10:00\",\n              \"14:20:00\",\n              \"14:30:00\",\n              \"14:40:00\",\n              \"14:50:00\",\n              \"15:00:00\",\n              \"15:10:00\",\n              \"15:20:00\",\n              \"15:30:00\",\n              \"15:40:00\",\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\",\n              \"17:10:00\",\n              \"17:20:00\",\n              \"17:30:00\",\n              \"17:40:00\",\n              \"17:50:00\",\n              \"18:00:00\",\n              \"18:10:00\",\n              \"18:20:00\",\n              \"18:30:00\",\n              \"18:40:00\",\n              \"18:50:00\",\n              \"19:00:00\"\n            ]\n          }\n        }\n      },\n      \"131362\": {\n        \"local_id\": [\n          {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:30:00\",\n              \"09:00:00\",\n              \"09:30:00\",\n              \"10:00:00\",\n              \"10:30:00\",\n              \"11:00:00\",\n              \"11:30:00\",\n              \"12:00:00\",\n              \"12:30:00\",\n              \"13:00:00\",\n              \"13:30:00\",\n              \"14:00:00\",\n              \"14:30:00\",\n              \"15:00:00\",\n              \"15:30:00\",\n              \"16:00:00\",\n              \"16:30:00\",\n              \"17:00:00\"\n            ]\n          }\n        ]\n      },\n      \"132555\": {\n        \"local_id\": {\n          \"19820\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:30:00\",\n              \"09:00:00\",\n              \"09:30:00\",\n              \"10:00:00\",\n              \"10:30:00\",\n              \"11:00:00\",\n              \"11:30:00\",\n              \"14:00:00\",\n              \"14:30:00\",\n              \"15:00:00\",\n              \"15:30:00\",\n              \"16:00:00\",\n              \"16:30:00\",\n              \"17:00:00\",\n              \"17:30:00\"\n            ]\n          }\n        }\n      },\n      \"134641\": {\n        \"local_id\": {\n          \"19835\": {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"15:55:00\",\n              \"16:00:00\"\n            ],\n            \"2021-05-04\": [\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"12:30:00\",\n              \"12:35:00\",\n              \"12:40:00\",\n              \"12:45:00\",\n              \"12:50:00\",\n              \"12:55:00\",\n              \"13:00:00\",\n              \"13:05:00\",\n              \"13:10:00\",\n              \"13:15:00\",\n              \"13:20:00\",\n              \"13:25:00\",\n              \"13:30:00\",\n              \"13:35:00\",\n              \"13:40:00\",\n              \"13:45:00\",\n              \"13:50:00\",\n              \"13:55:00\",\n              \"14:00:00\",\n              \"14:05:00\",\n              \"14:10:00\",\n              \"14:15:00\",\n              \"14:20:00\",\n              \"14:25:00\",\n              \"14:30:00\",\n              \"14:35:00\",\n              \"14:40:00\",\n              \"14:45:00\",\n              \"14:50:00\",\n              \"14:55:00\",\n              \"15:00:00\",\n              \"15:05:00\",\n              \"15:10:00\",\n              \"15:15:00\",\n              \"15:20:00\",\n              \"15:25:00\",\n              \"15:30:00\",\n              \"15:35:00\",\n              \"15:40:00\",\n              \"15:45:00\",\n              \"15:50:00\",\n              \"15:55:00\",\n              \"16:00:00\"\n            ]\n          }\n        }\n      },\n      \"135223\": {\n        \"local_id\": {\n          \"19868\": {\n            \"2021-05-04\": [\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\"\n            ]\n          }\n        }\n      },\n      \"151183\": {\n        \"local_id\": {\n          \"19856\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:30:00\",\n              \"09:00:00\",\n              \"09:30:00\",\n              \"10:00:00\",\n              \"10:30:00\",\n              \"11:00:00\",\n              \"11:30:00\",\n              \"12:00:00\",\n              \"12:30:00\",\n              \"13:00:00\",\n              \"13:30:00\",\n              \"14:00:00\",\n              \"14:30:00\",\n              \"15:00:00\"\n            ]\n          }\n        }\n      },\n      \"152121\": {\n        \"local_id\": {\n          \"19883\": {\n            \"2021-05-03\": [\n              \"15:52:00\",\n              \"15:59:00\",\n              \"16:06:00\",\n              \"16:13:00\",\n              \"16:20:00\",\n              \"16:27:00\",\n              \"16:34:00\",\n              \"16:41:00\",\n              \"16:48:00\",\n              \"16:55:00\"\n            ]\n          }\n        }\n      },\n      \"152287\": {\n        \"local_id\": {\n          \"19883\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:30:00\",\n              \"09:00:00\",\n              \"09:30:00\",\n              \"10:00:00\",\n              \"10:30:00\",\n              \"11:00:00\"\n            ]\n          }\n        }\n      },\n      \"152649\": {\n        \"local_id\": {\n          \"19884\": {\n            \"2021-05-03\": [\n              \"16:00:00\",\n              \"16:15:00\",\n              \"16:30:00\",\n              \"16:45:00\",\n              \"17:00:00\",\n              \"17:15:00\",\n              \"17:30:00\",\n              \"17:45:00\",\n              \"18:00:00\",\n              \"18:15:00\",\n              \"18:30:00\",\n              \"18:45:00\",\n              \"19:00:00\",\n              \"19:15:00\",\n              \"19:30:00\",\n              \"19:45:00\",\n              \"20:00:00\"\n            ]\n          }\n        }\n      },\n      \"155156\": {\n        \"local_id\": {\n          \"19881\": {\n            \"2021-05-03\": [\n              \"16:00:00\",\n              \"16:30:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"156225\": {\n        \"local_id\": {\n          \"19884\": {\n            \"2021-05-04\": [\n              \"07:30:00\",\n              \"07:45:00\",\n              \"08:00:00\",\n              \"08:15:00\",\n              \"08:30:00\",\n              \"08:45:00\",\n              \"09:00:00\",\n              \"09:15:00\",\n              \"09:30:00\",\n              \"09:45:00\",\n              \"10:00:00\",\n              \"10:15:00\",\n              \"10:30:00\",\n              \"10:45:00\",\n              \"11:00:00\"\n            ]\n          }\n        }\n      },\n      \"156664\": {\n        \"local_id\": {\n          \"19827\": {\n            \"2021-05-04\": [\n              \"07:00:00\",\n              \"08:00:00\",\n              \"09:00:00\",\n              \"10:00:00\",\n              \"13:00:00\",\n              \"14:00:00\",\n              \"15:00:00\",\n              \"16:00:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"159752\": {\n        \"local_id\": {\n          \"19827\": {\n            \"2021-05-03\": [\n              \"16:00:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"160138\": {\n        \"local_id\": {\n          \"19881\": {\n            \"2021-05-04\": [\n              \"07:30:00\",\n              \"07:37:00\",\n              \"07:44:00\",\n              \"07:51:00\",\n              \"07:58:00\",\n              \"08:05:00\",\n              \"08:12:00\",\n              \"08:19:00\",\n              \"08:26:00\",\n              \"08:33:00\",\n              \"08:40:00\",\n              \"08:47:00\",\n              \"08:54:00\",\n              \"09:01:00\",\n              \"09:08:00\",\n              \"09:15:00\",\n              \"09:22:00\",\n              \"09:29:00\",\n              \"09:36:00\",\n              \"09:43:00\",\n              \"09:50:00\",\n              \"09:57:00\",\n              \"10:04:00\",\n              \"10:11:00\",\n              \"10:18:00\",\n              \"10:25:00\",\n              \"10:32:00\",\n              \"10:39:00\",\n              \"10:46:00\",\n              \"10:53:00\",\n              \"11:00:00\"\n            ]\n          }\n        }\n      },\n      \"160257\": {\n        \"local_id\": {\n          \"19882\": {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\",\n              \"17:10:00\",\n              \"17:20:00\",\n              \"17:30:00\",\n              \"17:40:00\",\n              \"17:50:00\",\n              \"18:00:00\"\n            ]\n          }\n        }\n      },\n      \"160981\": {\n        \"local_id\": {\n          \"19883\": {\n            \"2021-05-04\": [\n              \"13:00:00\",\n              \"13:30:00\",\n              \"14:00:00\",\n              \"14:30:00\",\n              \"15:00:00\",\n              \"15:30:00\",\n              \"16:00:00\",\n              \"16:30:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"162216\": {\n        \"local_id\": {\n          \"19819\": {\n            \"2021-05-04\": [\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\",\n              \"12:10:00\",\n              \"12:20:00\",\n              \"12:30:00\",\n              \"12:40:00\",\n              \"12:50:00\",\n              \"13:00:00\",\n              \"13:10:00\",\n              \"13:20:00\"\n            ]\n          }\n        }\n      },\n      \"162767\": {\n        \"local_id\": {\n          \"19895\": {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\",\n              \"17:10:00\",\n              \"17:20:00\",\n              \"17:30:00\"\n            ],\n            \"2021-05-04\": [\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\",\n              \"12:10:00\",\n              \"12:20:00\",\n              \"12:30:00\",\n              \"12:40:00\",\n              \"12:50:00\",\n              \"13:00:00\",\n              \"13:10:00\",\n              \"13:20:00\",\n              \"13:30:00\",\n              \"13:40:00\",\n              \"13:50:00\",\n              \"14:00:00\",\n              \"14:10:00\",\n              \"14:20:00\",\n              \"14:30:00\",\n              \"14:40:00\",\n              \"14:50:00\",\n              \"15:00:00\",\n              \"15:10:00\",\n              \"15:20:00\",\n              \"15:30:00\",\n              \"15:40:00\",\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"162769\": {\n        \"local_id\": {\n          \"19891\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:40:00\",\n              \"09:20:00\",\n              \"10:00:00\",\n              \"10:40:00\",\n              \"11:20:00\",\n              \"12:00:00\",\n              \"12:40:00\",\n              \"13:20:00\",\n              \"14:00:00\",\n              \"14:40:00\",\n              \"15:20:00\",\n              \"16:00:00\",\n              \"16:40:00\"\n            ]\n          }\n        }\n      },\n      \"163556\": {\n        \"local_id\": {\n          \"19838\": {\n            \"2021-05-04\": [\n              \"08:40:00\",\n              \"08:50:00\",\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\",\n              \"12:10:00\",\n              \"12:20:00\",\n              \"12:30:00\"\n            ]\n          }\n        }\n      },\n      \"163797\": {\n        \"local_id\": {\n          \"19893\": {\n            \"2021-05-04\": [\n              \"08:00:00\",\n              \"08:10:00\",\n              \"08:20:00\",\n              \"08:30:00\",\n              \"08:40:00\",\n              \"08:50:00\",\n              \"09:00:00\",\n              \"09:10:00\",\n              \"09:20:00\",\n              \"09:30:00\",\n              \"09:40:00\",\n              \"09:50:00\",\n              \"10:00:00\",\n              \"10:10:00\",\n              \"10:20:00\",\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\",\n              \"12:10:00\",\n              \"12:20:00\",\n              \"12:30:00\",\n              \"12:40:00\",\n              \"12:50:00\",\n              \"13:00:00\",\n              \"13:10:00\",\n              \"13:20:00\",\n              \"13:30:00\",\n              \"13:40:00\",\n              \"13:50:00\",\n              \"14:00:00\",\n              \"14:10:00\",\n              \"14:20:00\",\n              \"14:30:00\",\n              \"14:40:00\",\n              \"14:50:00\",\n              \"15:00:00\",\n              \"15:10:00\",\n              \"15:20:00\",\n              \"15:30:00\",\n              \"15:40:00\",\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"164103\": {\n        \"local_id\": [\n          {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"15:55:00\",\n              \"16:00:00\",\n              \"16:05:00\",\n              \"16:10:00\",\n              \"16:15:00\",\n              \"16:20:00\",\n              \"16:25:00\",\n              \"16:30:00\",\n              \"16:35:00\",\n              \"16:40:00\",\n              \"16:45:00\",\n              \"16:50:00\",\n              \"16:55:00\",\n              \"17:00:00\",\n              \"17:05:00\",\n              \"17:10:00\",\n              \"17:15:00\",\n              \"17:20:00\",\n              \"17:25:00\",\n              \"17:30:00\",\n              \"15:50:00\",\n              \"15:55:00\",\n              \"16:00:00\",\n              \"16:05:00\",\n              \"16:10:00\",\n              \"16:15:00\",\n              \"16:20:00\",\n              \"16:25:00\",\n              \"16:30:00\",\n              \"16:35:00\",\n              \"16:40:00\",\n              \"16:45:00\",\n              \"16:50:00\",\n              \"16:55:00\",\n              \"17:00:00\",\n              \"17:05:00\",\n              \"17:10:00\",\n              \"17:15:00\",\n              \"17:20:00\",\n              \"17:25:00\",\n              \"17:30:00\"\n            ]\n          }\n        ]\n      },\n      \"164720\": {\n        \"local_id\": {\n          \"19883\": {\n            \"2021-05-04\": [\n              \"15:00:00\",\n              \"15:10:00\",\n              \"15:20:00\",\n              \"15:30:00\",\n              \"15:40:00\",\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\",\n              \"17:10:00\",\n              \"17:20:00\",\n              \"17:30:00\",\n              \"17:40:00\",\n              \"17:50:00\",\n              \"18:00:00\"\n            ]\n          }\n        }\n      },\n      \"164800\": {\n        \"local_id\": {\n          \"19890\": {\n            \"2021-05-04\": [\n              \"12:30:00\",\n              \"12:40:00\",\n              \"12:50:00\",\n              \"13:00:00\",\n              \"13:10:00\",\n              \"13:20:00\",\n              \"13:30:00\",\n              \"13:40:00\",\n              \"13:50:00\",\n              \"14:00:00\",\n              \"14:10:00\",\n              \"14:20:00\",\n              \"14:30:00\",\n              \"14:40:00\",\n              \"14:50:00\",\n              \"15:00:00\",\n              \"15:10:00\",\n              \"15:20:00\",\n              \"15:30:00\",\n              \"15:40:00\",\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"166924\": {\n        \"local_id\": {\n          \"19892\": {\n            \"2021-05-03\": [\n              \"15:50:00\",\n              \"16:00:00\",\n              \"16:10:00\",\n              \"16:20:00\",\n              \"16:30:00\",\n              \"16:40:00\",\n              \"16:50:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"166932\": {\n        \"local_id\": {\n          \"19819\": {\n            \"2021-05-03\": [\n              \"16:00:00\",\n              \"16:15:00\",\n              \"16:30:00\",\n              \"16:45:00\"\n            ]\n          }\n        }\n      },\n      \"166949\": {\n        \"local_id\": {\n          \"19938\": {\n            \"2021-05-04\": [\n              \"10:30:00\",\n              \"10:40:00\",\n              \"10:50:00\",\n              \"11:00:00\",\n              \"11:10:00\",\n              \"11:20:00\",\n              \"11:30:00\",\n              \"11:40:00\",\n              \"11:50:00\",\n              \"12:00:00\"\n            ]\n          }\n        }\n      },\n      \"166966\": {\n        \"local_id\": {\n          \"19827\": {\n            \"2021-05-03\": [\n              \"16:00:00\",\n              \"17:00:00\"\n            ]\n          }\n        }\n      },\n      \"166972\": {\n        \"local_id\": [\n          {\n            \"2021-05-04\": [\n              \"07:00:00\",\n              \"07:14:00\",\n              \"07:28:00\",\n              \"07:42:00\",\n              \"07:56:00\",\n              \"08:10:00\",\n              \"08:24:00\",\n              \"08:38:00\",\n              \"08:52:00\",\n              \"09:06:00\",\n              \"09:20:00\",\n              \"09:34:00\",\n              \"09:48:00\",\n              \"10:02:00\",\n              \"10:16:00\",\n              \"10:30:00\",\n              \"10:44:00\",\n              \"10:58:00\",\n              \"11:12:00\",\n              \"11:26:00\",\n              \"11:40:00\",\n              \"11:54:00\",\n              \"07:00:00\",\n              \"07:14:00\",\n              \"07:28:00\",\n              \"07:42:00\",\n              \"07:56:00\",\n              \"08:10:00\",\n              \"08:24:00\",\n              \"08:38:00\",\n              \"08:52:00\",\n              \"09:06:00\",\n              \"09:20:00\",\n              \"09:34:00\",\n              \"09:48:00\",\n              \"10:02:00\",\n              \"10:16:00\",\n              \"10:30:00\",\n              \"10:44:00\",\n              \"10:58:00\",\n              \"11:12:00\",\n              \"11:26:00\",\n              \"11:40:00\",\n              \"11:54:00\",\n              \"07:00:00\",\n              \"07:14:00\",\n              \"07:28:00\",\n              \"07:42:00\",\n              \"07:56:00\",\n              \"08:10:00\",\n              \"08:24:00\",\n              \"08:38:00\",\n              \"08:52:00\",\n              \"09:06:00\",\n              \"09:20:00\",\n              \"09:34:00\",\n              \"09:48:00\",\n              \"10:02:00\",\n              \"10:16:00\",\n              \"10:30:00\",\n              \"10:44:00\",\n              \"10:58:00\"\n            ]\n          }\n        ]\n      }\n    }\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-horarios-disponiveis-v2",
+     "nome": "Listar horários disponíveis V2",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/v2/appoints/available-schedule",
+     "urlExemplo": "https://api.feegow.com/v1/api/v2/appoints/available-schedule?tipo=E&data_start=01-01-2024&data_end=01-01-2024&profissional_id=2&procedimento_id=65&especialidade_id=150",
+     "descricao": "<p>Listar todos os horários disponíveis para uma especialidade ou procedimento. Possui um período de data específico para pesquisa.</p> <p><strong>Alteração efetuada: Não necessitar dos parâmetros especialidade_id e procedimento_id.</strong></p>",
+     "parametros": [
+      {
+       "nome": "Tipo",
+       "tipo": "numeric",
+       "descricao": "E = Especialidade e P = Procedimento",
+       "local": "query",
+       "exemplo": "E"
+      },
+      {
+       "nome": "data_start",
+       "tipo": "date",
+       "descricao": "Listar os horários disponíveis a partir desta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "01-01-2024"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "date",
+       "descricao": "Limitar a busca nesta data (Formato: yyyy-mm-dd)",
+       "local": "query",
+       "exemplo": "01-01-2024"
+      },
+      {
+       "nome": "profissional_id",
+       "local": "query",
+       "exemplo": "2"
+      },
+      {
+       "nome": "procedimento_id",
+       "local": "query",
+       "exemplo": "65"
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "11",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "especialidade_id",
+       "local": "query",
+       "exemplo": "150"
+      },
+      {
+       "nome": "plano_id",
+       "local": "query",
+       "exemplo": "1",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Data de início inválida",
+       "codigo": "422",
+       "descricao": "Unprocessable Entity",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"data_start\": [\n    \"A data de início deve ser maior ou igual a data de hoje\"\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-criar-novo-agendamento",
+     "nome": "Criar novo agendamento",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/appoints/new-appoint",
+     "descricao": "<p>Criar um novo agendamento.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "local_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do local",
+       "local": "body",
+       "exemplo": "68134"
+      },
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do paciente",
+       "local": "body",
+       "exemplo": "68134"
+      },
+      {
+       "nome": "profissional_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do profissional",
+       "local": "body",
+       "exemplo": "10351"
+      },
+      {
+       "nome": "procedimento_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do procedimento",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "especialidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificação da especialidade",
+       "local": "body",
+       "exemplo": "136"
+      },
+      {
+       "nome": "data",
+       "tipo": "date",
+       "descricao": "Data do agendamento (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2024-06-07"
+      },
+      {
+       "nome": "horario",
+       "tipo": "hour",
+       "descricao": "Horário do agendamento (Formato 24hrs - HH:MM:SS)",
+       "local": "body",
+       "exemplo": "08:20:00"
+      },
+      {
+       "nome": "valor",
+       "tipo": "numeric",
+       "descricao": "Valor do agendamento em centavos"
+      },
+      {
+       "nome": "plano",
+       "tipo": "numeric",
+       "descricao": "0 = sem convênio e 1 = com convênio",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "canal_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do canal",
+       "local": "body",
+       "exemplo": "1"
+      },
+      {
+       "nome": "notas",
+       "tipo": "string",
+       "descricao": "Texto de notas",
+       "local": "body",
+       "exemplo": "texto"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"local_id\": 68134,\n  \"paciente_id\": 68134,\n  \"profissional_id\": 10351,\n  \"procedimento_id\": 0,\n  \"especialidade_id\": 136,\n  \"data\": \"2024-06-07\",\n  \"horario\": \"08:20:00\",\n  \"plano\": 0,\n  \"canal_id\": 1,\n  \"notas\": \"texto\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Criar agendamento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"agendamento_id\": 1789702,\n    \"eventos\": 0\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-cancelar-agendamento",
+     "nome": "Cancelar agendamento",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/appoints/cancel-appoint",
+     "descricao": "<p>Cancelar um agendamento existente.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "agendamento_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do agendamento",
+       "local": "body",
+       "exemplo": "1789702"
+      },
+      {
+       "nome": "motivo_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do motivo",
+       "local": "body",
+       "exemplo": "1"
+      },
+      {
+       "nome": "obs",
+       "tipo": "string",
+       "descricao": "Texto de observações",
+       "local": "body",
+       "exemplo": "Paciente tinha uma reunião marcada."
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"agendamento_id\": 1789702,\n  \"motivo_id\": 1,\n  \"obs\": \"Paciente tinha uma reunião marcada.\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Cancelar agendamento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": \"Agendamento cancelado\"\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-remarcar-agendamento",
+     "nome": "Remarcar agendamento",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/appoints/reschedule",
+     "descricao": "<p>Remarcar um agendamento existente.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "agendamento_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do agendamento",
+       "local": "body",
+       "exemplo": "1789703"
+      },
+      {
+       "nome": "motivo_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do motivo",
+       "local": "body",
+       "exemplo": "1"
+      },
+      {
+       "nome": "data",
+       "tipo": "date",
+       "descricao": "Nova data do agendamento (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2021-05-15"
+      },
+      {
+       "nome": "horario",
+       "tipo": "hour",
+       "descricao": "Novo horário do agendamento (Formato 24hrs - HH:MM:SS)",
+       "local": "body",
+       "exemplo": "14:00:00"
+      },
+      {
+       "nome": "obs",
+       "tipo": "string",
+       "descricao": "Texto de observações",
+       "local": "body",
+       "exemplo": "Paciente tinha uma reunião marcada"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"agendamento_id\": 1789703,\n  \"motivo_id\": 1,\n  \"data\": \"2021-05-15\",\n  \"horario\": \"14:00:00\",\n  \"obs\": \"Paciente tinha uma reunião marcada\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Remarcar agendamento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": \"Agendamento remarcado\"\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-buscar-precos",
+     "nome": "Buscar preços",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/appoints/get-price",
+     "urlExemplo": "https://api.feegow.com/v1/api/appoints/get-price?agendamento_id=791900324",
+     "parametros": [
+      {
+       "nome": "agendamento_id",
+       "local": "query",
+       "exemplo": "791900324"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar preços",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 5018,\n    \"nome\": \"Consulta Psicologia\",\n    \"venda\": 32,\n    \"custo\": 22,\n    \"clinica\": 10\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "agendamentos"
+  },
+  {
+   "nome": "Convênios",
+   "endpoints": [
+    {
+     "id": "get-listar-convenios",
+     "nome": "Listar convênios",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/insurance/list",
+     "descricao": "<p>Listar todos convênios aceitos e seus respectivos planos.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de convênios",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"convenio_id\": 117415,\n      \"nome\": \"*************\",\n      \"exibir_agendamento_online\": 1,\n      \"permite_telemedicina\": null,\n      \"registro_ans\": \"\",\n      \"planos\": [\n        {\n          \"plano_id\": 36,\n          \"plano\": \"\"\n        }\n      ]\n    },\n    {\n      \"convenio_id\": 118947,\n      \"nome\": \"******\",\n      \"exibir_agendamento_online\": 1,\n      \"permite_telemedicina\": null,\n      \"registro_ans\": null,\n      \"planos\": [\n        {\n          \"plano_id\": 29,\n          \"plano\": null\n        }\n      ]\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    }
+   ],
+   "id": "convenios"
+  },
+  {
+   "nome": "Empresas",
+   "endpoints": [
+    {
+     "id": "get-listar-unidades",
+     "nome": "Listar unidades",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/company/list-unity",
+     "descricao": "<p>Listar as informações das unidades e a matriz da sua clínica.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em> </p>",
+     "parametros": [
+      {
+       "nome": "unidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificador da unidade"
+      },
+      {
+       "nome": "cep",
+       "local": "body",
+       "exemplo": "22610210"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"cep\": 22610210\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as unidades",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"matriz\": [\n      {\n        \"unidade_id\": 0,\n        \"nome_fantasia\": \"\",\n        \"cnpj\": \"\",\n        \"endereco\": \"\",\n        \"foto\": null,\n        \"cep\": \"\",\n        \"numero\": \"\",\n        \"bairro\": \"\",\n        \"estado\": \"\",\n        \"cidade\": \"\",\n        \"regiao\": \"\",\n        \"zona\": \"\",\n        \"telefone_1\": \"\",\n        \"telefone_2\": \"\",\n        \"email_1\": \"\",\n        \"email_2\": \"\",\n        \"complemento\": \"\",\n        \"mapa\": \"\",\n        \"ExibirAgendamentoOnline\": 1\n      }\n    ],\n    \"unidades\": [\n      {\n        \"unidade_id\": 18263,\n        \"nome_fantasia\": \"*****\",\n        \"cnpj\": \"******\",\n        \"endereco\": \"*******\",\n        \"foto\": null,\n        \"cep\": \"******\",\n        \"numero\": \"***\",\n        \"bairro\": \"****\",\n        \"estado\": \"**\",\n        \"cidade\": \"******\",\n        \"regiao\": \"****\",\n        \"zona\": null,\n        \"telefone_1\": \"****\",\n        \"telefone_2\": null,\n        \"email_1\": null,\n        \"email_2\": null,\n        \"complemento\": null,\n        \"mapa\": null,\n        \"ExibirAgendamentoOnline\": 1\n      },\n      {\n        \"unidade_id\": 19270,\n        \"nome_fantasia\": \"**********\",\n        \"cnpj\": \"******\",\n        \"endereco\": \"**********\",\n        \"foto\": null,\n        \"cep\": \"*******\",\n        \"numero\": \"***\",\n        \"bairro\": \"****\",\n        \"estado\": \"**\",\n        \"cidade\": \"*****\",\n        \"regiao\": \"***\",\n        \"zona\": null,\n        \"telefone_1\": \"******\",\n        \"telefone_2\": null,\n        \"email_1\": null,\n        \"email_2\": null,\n        \"complemento\": \"******\",\n        \"mapa\": null,\n        \"ExibirAgendamentoOnline\": 1\n      }\n    ]\n  }\n}"
+       }
+      },
+      {
+       "titulo": "Buscar pelo ID",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"matriz\": [],\n    \"unidades\": [\n      {\n        \"unidade_id\": 18263,\n        \"nome_fantasia\": \"*********\",\n        \"cnpj\": \"*******\",\n        \"endereco\": \"*******\",\n        \"foto\": null,\n        \"cep\": \"*******\",\n        \"numero\": \"***\",\n        \"bairro\": \"*****\",\n        \"estado\": \"**\",\n        \"cidade\": \"******\",\n        \"regiao\": \"****\",\n        \"zona\": null,\n        \"telefone_1\": \"**********\",\n        \"telefone_2\": null,\n        \"email_1\": null,\n        \"email_2\": null,\n        \"complemento\": null,\n        \"mapa\": null,\n        \"ExibirAgendamentoOnline\": 1\n      }\n    ]\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-locais",
+     "nome": "Listar locais",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/company/list-local",
+     "descricao": "<p>Listar os locais relacionados.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os locais",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 99364,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 19773,\n      \"local\": \"Consultório 1\",\n      \"unidade_id\": 0\n    },\n    {\n      \"id\": 19774,\n      \"local\": \"Consultório 2\",\n      \"unidade_id\": 0\n    },\n    {\n      \"id\": 19775,\n      \"local\": \"Consultório 3\",\n      \"unidade_id\": 0\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    }
+   ],
+   "id": "empresas"
+  },
+  {
+   "nome": "Especialidades",
+   "endpoints": [
+    {
+     "id": "get-listar-especialidades",
+     "nome": "Listar especialidades",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/specialties/list",
+     "urlExemplo": "https://api.feegow.com/v1/api/specialties/list?i=1",
+     "descricao": "<p>Listar todas as especialidades disponíveis para agendamento.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "show_all",
+       "tipo": "boolean",
+       "descricao": "Exibir todos os dados das especialidades ou apenas alguns. True = Exibe todos e False = Exibe alguns"
+      },
+      {
+       "nome": "unidade_id",
+       "tipo": "date",
+       "descricao": "Identificador da unidade",
+       "local": "query",
+       "exemplo": "0"
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "1"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as especialidades",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 40530,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"especialidade_id\": 83,\n      \"nome\": \"Pedagogia\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    },\n    {\n      \"especialidade_id\": 84,\n      \"nome\": \"Biologia\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    },\n    {\n      \"especialidade_id\": 89,\n      \"nome\": \"Clinica Médica\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-especialidades-tuotempo",
+     "nome": "Listar especialidades TuoTempo",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/specialties/list",
+     "urlExemplo": "https://api.feegow.com/v1/api/specialties/list?i=1",
+     "descricao": "<p>Listar todas as especialidades disponíveis para agendamento.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "show_all",
+       "tipo": "boolean",
+       "descricao": "Exibir todos os dados das especialidades ou apenas alguns. True = Exibe todos e False = Exibe alguns"
+      },
+      {
+       "nome": "unidade_id",
+       "tipo": "date",
+       "descricao": "Identificador da unidade",
+       "local": "query",
+       "exemplo": "0"
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "1"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as especialidades",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 40530,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"especialidade_id\": 83,\n      \"nome\": \"Pedagogia\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    },\n    {\n      \"especialidade_id\": 84,\n      \"nome\": \"Biologia\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    },\n    {\n      \"especialidade_id\": 89,\n      \"nome\": \"Clinica Médica\",\n      \"consulta_id\": 5000,\n      \"consulta_online_id\": 11,\n      \"exibir_agendamento_online\": null,\n      \"codigo_tiss\": null\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    }
+   ],
+   "id": "especialidades"
+  },
+  {
+   "nome": "Financeiro",
+   "endpoints": [
+    {
+     "id": "get-listar-fornecedores",
+     "nome": "Listar fornecedores",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/financial/list-suppliers",
+     "descricao": "<p>Listar todos os fornecedores de uma clínica.</p> <p><strong>Alteração efetuada: Trazer informações dos fornecedores e seus respectivos id’s sem ter que inserir parâmetros na chamada.</strong></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os fornecedores",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 128614,\n      \"nome_fornecedor\": \"****\",\n      \"CEP\": \"*******\",\n      \"endereco\": \"*********\",\n      \"numero\": \"***\",\n      \"complemento\": \"*******\",\n      \"cidade\": \"*******\",\n      \"CNPJ\": \"********\"\n    },\n    {\n      \"id\": 147342,\n      \"nome_fornecedor\": \"**********\",\n      \"CEP\": \"*******\",\n      \"endereco\": \"***********\",\n      \"numero\": \"***\",\n      \"complemento\": null,\n      \"cidade\": \"*****\",\n      \"CNPJ\": \"***********\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-informacoes-do-fornecedor",
+     "nome": "Informações do fornecedor",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/financial/search-supplier",
+     "descricao": "<p>Buscar as informações de um fornecedor.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em> </p>",
+     "parametros": [
+      {
+       "nome": "fornecedor_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do fornecedor",
+       "local": "body",
+       "exemplo": "163965"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"fornecedor_id\": 163965\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar um fornecedor",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 163965,\n      \"nome_fornecedor\": \"***********\",\n      \"CEP\": \"*******\",\n      \"endereco\": \"********\",\n      \"numero\": \"****\",\n      \"complemento\": null,\n      \"cidade\": \"****\",\n      \"CNPJ\": \"*******\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-repasses-de-medicos",
+     "nome": "Listar repasses de médicos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/financial/list-medical-transfer",
+     "descricao": "<p>Buscar a listagem de repasses. Os valores são tratados em centavos.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "data_start",
+       "tipo": "date",
+       "descricao": "Listar repasses a partir dessa data (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2020-01-01"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "date",
+       "descricao": "Limitar a busca nesta data (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2020-08-30"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"data_start\": \"2020-01-01\",\n  \"data_end\": \"2020-08-30\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os  repasses de médicos",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 4354193,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"funcao\": \"Executor\",\n      \"valor\": 2000,\n      \"associacao_id\": 5,\n      \"conta_id\": 64107,\n      \"criado_em\": \"2020-07-20\",\n      \"situacao\": \"NAO PAGO\"\n    },\n    {\n      \"funcao\": \"Executor\",\n      \"valor\": 2000,\n      \"associacao_id\": 5,\n      \"conta_id\": 64107,\n      \"criado_em\": \"2020-07-20\",\n      \"situacao\": \"NAO PAGO\"\n    },\n    {\n      \"funcao\": \"Executor\",\n      \"valor\": 2000,\n      \"associacao_id\": 5,\n      \"conta_id\": 64107,\n      \"criado_em\": \"2020-07-20\",\n      \"situacao\": \"NAO PAGO\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-contas",
+     "nome": "Listar contas",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/financial/list-invoice",
+     "descricao": "<p>Listar as informações de contas no sistema.</p> <p><strong>Alteração efetuada: Listar todas as contas onde os parâmetros que sejam necessários seja apenas a data inicial e a final, trazendo assim todas as contas e as informações respectivas sobre cada uma delas.</strong></p>",
+     "parametros": [
+      {
+       "nome": "data_start",
+       "tipo": "date",
+       "descricao": "Listar as contas a partir dessa data (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2020-01-01"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "date",
+       "descricao": "Limitar a busca nesta data (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "2020-03-04"
+      },
+      {
+       "nome": "tipo_transacao",
+       "tipo": "string",
+       "descricao": "C = Contas a receber e D = Contas a pagar",
+       "local": "body",
+       "exemplo": "D"
+      },
+      {
+       "nome": "unidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificador da unidade",
+       "local": "body",
+       "exemplo": "19305"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"data_start\": \"2020-01-01\",\n  \"data_end\": \"2020-03-04\",\n  \"tipo_transacao\": \"D\",\n  \"unidade_id\": 19305\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as contas",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"detalhes\": [\n        {\n          \"unidade_id\": 19305,\n          \"invoice_id\": 25970,\n          \"tipo_conta\": 2,\n          \"tipo_transacao\": \"D\",\n          \"conta_id\": 166879,\n          \"valor\": 21000,\n          \"descricao\": \"\",\n          \"data\": \"19-02-2020\"\n        }\n      ],\n      \"pagamentos\": [\n        {\n          \"pagamento_id\": 60997,\n          \"descricao\": \"\",\n          \"valor\": 21000,\n          \"data\": \"19-08-2020\",\n          \"forma_pagamento\": 1,\n          \"tipo_conta\": 2,\n          \"conta_id\": 166879,\n          \"parcelas\": null\n        }\n      ]\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-dmed",
+     "nome": "DMED",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/financial/dmed",
+     "descricao": "<p>Listar todas as notas fiscais.</p>",
+     "parametros": [
+      {
+       "nome": "cpf",
+       "tipo": "numeric",
+       "descricao": "CPF do profissional (11 dígitos, sem pontos e hífen)",
+       "local": "query",
+       "exemplo": "000.000.000-00"
+      },
+      {
+       "nome": "dataInicio",
+       "tipo": "date",
+       "descricao": "Data início da busca",
+       "local": "query",
+       "exemplo": "2021-01-01"
+      },
+      {
+       "nome": "dataFim",
+       "tipo": "date",
+       "descricao": "Data fim da busca",
+       "local": "query",
+       "exemplo": "2021-05-01"
+      },
+      {
+       "nome": "unidadeId",
+       "local": "body",
+       "exemplo": "19771"
+      },
+      {
+       "nome": "limit",
+       "local": "body",
+       "exemplo": "2"
+      },
+      {
+       "nome": "offset",
+       "local": "body",
+       "exemplo": "0"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"cpf\": \"000.000.000-00\",\n  \"dataInicio\": \"2020-06-20\",\n  \"dataFim\": \"2020-07-20\",\n  \"unidadeId\": 19771,\n  \"limit\": 2,\n  \"offset\": 0\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Retorno com sucesso",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"1\": 1,\n      \"dataServico\": \"2021-01-05\",\n      \"unidadeId\": 1234,\n      \"pacienteId\": 0,\n      \"nomePaciente\": \"*********\",\n      \"nascimento\": \"****-**-**\",\n      \"tel1\": \"(**) ****-****\",\n      \"cel1\": \"(**) *****-****\",\n      \"endereco\": \"******\",\n      \"numero\": \"**\",\n      \"complemento\": \"\",\n      \"bairro\": \"*****\",\n      \"cidade\": \"****\",\n      \"estado\": \"**\",\n      \"cep\": \"*****-***\",\n      \"nomeResponsavel\": null,\n      \"cpfResponsavel\": null,\n      \"cpfPaciente\": \"***********\",\n      \"associacao\": 5,\n      \"profissionalId\": 1234,\n      \"cpfProfissional\": \"**********\",\n      \"dataExecucao\": \"2021-01-05\",\n      \"executante\": \"[nome omitido]\",\n      \"nomeProfissional\": \"***** ***** ****\",\n      \"valorTotal\": 28,\n      \"reciboGerado\": 1234,\n      \"valorRepassado\": null,\n      \"valorRecibo\": 28,\n      \"numeroInvoice\": 1234,\n      \"impressoEm\": null,\n      \"cnes\": \"\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-atualizar-numero-de-nota-fiscal",
+     "nome": "Atualizar número de nota fiscal",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/financial/update-invoice-nfse-number",
+     "parametros": [
+      {
+       "nome": "invoice_id",
+       "local": "body",
+       "exemplo": "10"
+      },
+      {
+       "nome": "nfse_numero",
+       "local": "body",
+       "exemplo": "10"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"invoice_id\": \"10\",\n  \"nfse_numero\": \"10\"\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "post-obter-invoice-pelo-numero-da-nota-fiscal",
+     "nome": "Obter invoice pelo número da nota fiscal",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/financial/find-invoice-by-nfse-number",
+     "urlExemplo": "https://api.feegow.com/v1/api/financial/find-invoice-by-nfse-number?nfse_numero=10",
+     "parametros": [
+      {
+       "nome": "nfse_numero",
+       "local": "query",
+       "exemplo": "10"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Sucesso",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"Name\": \"Aluguel sala tal\",\n      \"AccountID\": 2,\n      \"AssociationAccountID\": 5,\n      \"Value\": 500,\n      \"Tax\": 1,\n      \"Currency\": \"BRL\",\n      \"Description\": \"\",\n      \"AccountPlanID\": 1,\n      \"CompanyUnitID\": 0,\n      \"Recurrence\": 1,\n      \"RecurrenceType\": \"m\",\n      \"CD\": \"C\",\n      \"Sta\": null,\n      \"sysActive\": 1,\n      \"sysUser\": 111,\n      \"FormaID\": 0,\n      \"ContaRectoID\": 0,\n      \"sysDate\": null,\n      \"CaixaID\": null,\n      \"FixaID\": null,\n      \"TabelaID\": null,\n      \"NumeroFatura\": null,\n      \"ProfissionalSolicitante\": null,\n      \"FixaNumero\": null,\n      \"nroNFe\": \"10\",\n      \"statusNFe\": null,\n      \"dataNFe\": null,\n      \"valorNFe\": null,\n      \"DataHora\": null,\n      \"DHUp\": \"2021-11-30 14:54:25\",\n      \"Rateado\": 0,\n      \"MotivoCancelamento\": null,\n      \"sysUserCancelamento\": null,\n      \"DataCancelamento\": null,\n      \"Voucher\": null\n    },\n    {\n      \"id\": 10,\n      \"Name\": \"\",\n      \"AccountID\": 947,\n      \"AssociationAccountID\": 3,\n      \"Value\": 400,\n      \"Tax\": 1,\n      \"Currency\": \"BRL\",\n      \"Description\": \"\",\n      \"AccountPlanID\": null,\n      \"CompanyUnitID\": 0,\n      \"Recurrence\": 1,\n      \"RecurrenceType\": \"m\",\n      \"CD\": \"C\",\n      \"Sta\": null,\n      \"sysActive\": 1,\n      \"sysUser\": 111,\n      \"FormaID\": 0,\n      \"ContaRectoID\": 0,\n      \"sysDate\": null,\n      \"CaixaID\": null,\n      \"FixaID\": null,\n      \"TabelaID\": null,\n      \"NumeroFatura\": null,\n      \"ProfissionalSolicitante\": null,\n      \"FixaNumero\": null,\n      \"nroNFe\": \"10\",\n      \"statusNFe\": null,\n      \"dataNFe\": null,\n      \"valorNFe\": null,\n      \"DataHora\": null,\n      \"DHUp\": \"2021-11-30 15:17:28\",\n      \"Rateado\": 0,\n      \"MotivoCancelamento\": null,\n      \"sysUserCancelamento\": null,\n      \"DataCancelamento\": null,\n      \"Voucher\": null\n    }\n  ]\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "post-criar-invoice",
+     "nome": "Criar Invoice",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/financial/find-invoice-by-nfse-number",
+     "urlExemplo": "https://api.feegow.com/v1/api/financial/find-invoice-by-nfse-number?nfse_numero=10",
+     "parametros": [
+      {
+       "nome": "nfse_numero",
+       "local": "query",
+       "exemplo": "10"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Sucesso",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"Name\": \"Aluguel sala tal\",\n      \"AccountID\": 2,\n      \"AssociationAccountID\": 5,\n      \"Value\": 500,\n      \"Tax\": 1,\n      \"Currency\": \"BRL\",\n      \"Description\": \"\",\n      \"AccountPlanID\": 1,\n      \"CompanyUnitID\": 0,\n      \"Recurrence\": 1,\n      \"RecurrenceType\": \"m\",\n      \"CD\": \"C\",\n      \"Sta\": null,\n      \"sysActive\": 1,\n      \"sysUser\": 111,\n      \"FormaID\": 0,\n      \"ContaRectoID\": 0,\n      \"sysDate\": null,\n      \"CaixaID\": null,\n      \"FixaID\": null,\n      \"TabelaID\": null,\n      \"NumeroFatura\": null,\n      \"ProfissionalSolicitante\": null,\n      \"FixaNumero\": null,\n      \"nroNFe\": \"10\",\n      \"statusNFe\": null,\n      \"dataNFe\": null,\n      \"valorNFe\": null,\n      \"DataHora\": null,\n      \"DHUp\": \"2021-11-30 14:54:25\",\n      \"Rateado\": 0,\n      \"MotivoCancelamento\": null,\n      \"sysUserCancelamento\": null,\n      \"DataCancelamento\": null,\n      \"Voucher\": null\n    },\n    {\n      \"id\": 10,\n      \"Name\": \"\",\n      \"AccountID\": 947,\n      \"AssociationAccountID\": 3,\n      \"Value\": 400,\n      \"Tax\": 1,\n      \"Currency\": \"BRL\",\n      \"Description\": \"\",\n      \"AccountPlanID\": null,\n      \"CompanyUnitID\": 0,\n      \"Recurrence\": 1,\n      \"RecurrenceType\": \"m\",\n      \"CD\": \"C\",\n      \"Sta\": null,\n      \"sysActive\": 1,\n      \"sysUser\": 111,\n      \"FormaID\": 0,\n      \"ContaRectoID\": 0,\n      \"sysDate\": null,\n      \"CaixaID\": null,\n      \"FixaID\": null,\n      \"TabelaID\": null,\n      \"NumeroFatura\": null,\n      \"ProfissionalSolicitante\": null,\n      \"FixaNumero\": null,\n      \"nroNFe\": \"10\",\n      \"statusNFe\": null,\n      \"dataNFe\": null,\n      \"valorNFe\": null,\n      \"DataHora\": null,\n      \"DHUp\": \"2021-11-30 15:17:28\",\n      \"Rateado\": 0,\n      \"MotivoCancelamento\": null,\n      \"sysUserCancelamento\": null,\n      \"DataCancelamento\": null,\n      \"Voucher\": null\n    }\n  ]\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "financeiro"
+  },
+  {
+   "nome": "Laudos",
+   "endpoints": [
+    {
+     "id": "post-registrar-laudo",
+     "nome": "Registrar laudo",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/api/medical-reports/create",
+     "parametros": [
+      {
+       "nome": "agendamento_id",
+       "local": "body",
+       "exemplo": "12780"
+      },
+      {
+       "nome": "laudo_base64",
+       "local": "body",
+       "exemplo": "[texto omitido]"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 24313,
+        "mascarado": true,
+        "conteudo": "{\n  \"agendamento_id\": \"12780\",\n  \"laudo_base64\": \"[texto omitido]\"\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-vsualizar-laudo-registrado",
+     "nome": "Vsualizar laudo registrado",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/medical-reports/search",
+     "urlExemplo": "https://api.feegow.com/v1/api/medical-reports/search?agendamento_id=32017&procedimento_id=176",
+     "observacoes": [
+      "A fonte registra ao menos um exemplo de resposta sem conteúdo."
+     ],
+     "parametros": [
+      {
+       "nome": "agendamento_id",
+       "local": "query",
+       "exemplo": "32017"
+      },
+      {
+       "nome": "procedimento_id",
+       "local": "query",
+       "exemplo": "176"
+      },
+      {
+       "nome": "laudo_base64",
+       "local": "body",
+       "exemplo": "[texto omitido]"
+      },
+      {
+       "nome": "profissional_laudador",
+       "local": "body",
+       "exemplo": "203"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 436786,
+        "mascarado": true,
+        "conteudo": "{\n  \"agendamento_id\": 284943,\n  \"laudo_base64\": \"[texto omitido]\",\n  \"profissional_laudador\": 203\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Vsualizar laudo registrado"
+      }
+     ]
+    }
+   ],
+   "id": "laudos"
+  },
+  {
+   "nome": "Pacientes",
+   "endpoints": [
+    {
+     "id": "get-listar-pacientes",
+     "nome": "Listar pacientes",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/list",
+     "urlExemplo": "https://api.feegow.com/v1/api/patient/list?limit=2",
+     "descricao": "<p>Lista informações dos pacientes.</p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "telefone",
+       "tipo": "string",
+       "descricao": "Ex.: (00) 0000-0000"
+      },
+      {
+       "nome": "cpf",
+       "tipo": "string",
+       "descricao": "Ex.: 000.000.000-00"
+      },
+      {
+       "nome": "view_mode",
+       "tipo": "string",
+       "descricao": "Define como será a apresentação dos dados: full ou not-full",
+       "local": "query",
+       "exemplo": "full"
+      },
+      {
+       "nome": "limit",
+       "local": "query",
+       "exemplo": "2"
+      },
+      {
+       "nome": "offset",
+       "local": "query",
+       "exemplo": "0",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "cor_identificacao",
+       "local": "query",
+       "exemplo": "1",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "16",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os pacientes",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    },\n    {\n      \"patient_id\": 0,\n      \"nome\": \"Paciente Teste Feegow\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar pacientes \"view mode full\"",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"NomePaciente\": \"Paciente Teste Feegow\",\n      \"Nascimento\": \"****-**-**\",\n      \"Sexo\": 1,\n      \"CorIdentificacao\": \"#0000ff\",\n      \"Cep\": \"*****-***\",\n      \"Cidade\": \"******\",\n      \"Estado\": \"**\",\n      \"Endereco\": \"********\",\n      \"Numero\": \"****\",\n      \"Complemento\": \"******\",\n      \"Bairro\": \"******\",\n      \"Endereco2\": \"\",\n      \"Bairro2\": \"\",\n      \"Numero2\": \"\",\n      \"Complemento2\": \"\",\n      \"EstadoCivil\": 1,\n      \"CorPele\": 0,\n      \"GrauInstrucao\": 3,\n      \"Profissao\": \"\",\n      \"Naturalidade\": \"\",\n      \"Tel1\": \"(**) ****-****\",\n      \"Documento\": \"\",\n      \"Origem\": \"7\",\n      \"Email1\": \"*************\",\n      \"CPF\": \"***.***.***-**\",\n      \"Tabela\": 0,\n      \"Peso\": \"***\",\n      \"Altura\": \"***\",\n      \"IMC\": \"**\",\n      \"Observacoes\": \"[texto omitido]\",\n      \"Pendencias\": \"\",\n      \"Foto\": null,\n      \"Religiao\": \"\",\n      \"Tel2\": \"(**) \",\n      \"Cel1\": \"(**) \",\n      \"Cel2\": \"(**) \",\n      \"Email2\": \"\",\n      \"Pais\": 1,\n      \"IndicadoPor\": \"\",\n      \"sysActive\": 1,\n      \"Classificacao\": null,\n      \"sysUser\": 85601,\n      \"sysDate\": \"2019-05-08 18:42:26\",\n      \"CNS\": \"\",\n      \"lembrarPendencias\": \"\",\n      \"ConvenioID1\": 1,\n      \"ConvenioID2\": 120003,\n      \"ConvenioID3\": 119996,\n      \"Token1\": 0,\n      \"Token2\": 0,\n      \"Token3\": 0,\n      \"PlanoID1\": 0,\n      \"PlanoID2\": 0,\n      \"PlanoID3\": 0,\n      \"Matricula1\": \"0\",\n      \"Matricula2\": \"\",\n      \"Matricula3\": \"\",\n      \"Titular1\": \"\",\n      \"Titular2\": \"\",\n      \"Titular3\": \"\",\n      \"Validade1\": null,\n      \"Validade2\": null,\n      \"Validade3\": null,\n      \"idImportado\": null,\n      \"ConstatusID\": 1,\n      \"Interesses\": null,\n      \"ValorInteresses\": 0,\n      \"NomeSocial\": \"Teste\",\n      \"Profissionais\": null,\n      \"UnidadeID\": 0,\n      \"DHUp\": \"2020-08-07 16:09:28\",\n      \"Estrangeiro\": \"\"\n    },\n    {\n      \"id\": 2,\n      \"NomePaciente\": \"Paciente Teste Feegow\",\n      \"Nascimento\": \"****-**-**\",\n      \"Sexo\": 0,\n      \"CorIdentificacao\": \"\",\n      \"Cep\": \"\",\n      \"Cidade\": \"\",\n      \"Estado\": \"\",\n      \"Endereco\": \"\",\n      \"Numero\": \"\",\n      \"Complemento\": \"\",\n      \"Bairro\": \"\",\n      \"Endereco2\": null,\n      \"Bairro2\": null,\n      \"Numero2\": null,\n      \"Complemento2\": null,\n      \"EstadoCivil\": 0,\n      \"CorPele\": 0,\n      \"GrauInstrucao\": 0,\n      \"Profissao\": \"\",\n      \"Naturalidade\": \"\",\n      \"Tel1\": \"(**) *****-****\",\n      \"Documento\": \"\",\n      \"Origem\": \"0\",\n      \"Email1\": null,\n      \"CPF\": \"***.***.***-**\",\n      \"Tabela\": 0,\n      \"Peso\": \"***\",\n      \"Altura\": \"***\",\n      \"IMC\": \"\",\n      \"Observacoes\": \"\",\n      \"Pendencias\": \"\",\n      \"Foto\": null,\n      \"Religiao\": \"\",\n      \"Tel2\": \"\",\n      \"Cel1\": null,\n      \"Cel2\": \"\",\n      \"Email2\": \"\",\n      \"Pais\": 0,\n      \"IndicadoPor\": \"\",\n      \"sysActive\": 1,\n      \"Classificacao\": null,\n      \"sysUser\": 102902,\n      \"sysDate\": \"2019-08-06 23:39:49\",\n      \"CNS\": \"\",\n      \"lembrarPendencias\": \"\",\n      \"ConvenioID1\": 0,\n      \"ConvenioID2\": 0,\n      \"ConvenioID3\": 0,\n      \"Token1\": 0,\n      \"Token2\": 0,\n      \"Token3\": 0,\n      \"PlanoID1\": 0,\n      \"PlanoID2\": 0,\n      \"PlanoID3\": 0,\n      \"Matricula1\": null,\n      \"Matricula2\": \"\",\n      \"Matricula3\": \"\",\n      \"Titular1\": \"\",\n      \"Titular2\": \"\",\n      \"Titular3\": \"\",\n      \"Validade1\": null,\n      \"Validade2\": null,\n      \"Validade3\": null,\n      \"idImportado\": null,\n      \"ConstatusID\": 1,\n      \"Interesses\": null,\n      \"ValorInteresses\": 0,\n      \"NomeSocial\": \"\",\n      \"Profissionais\": null,\n      \"UnidadeID\": 0,\n      \"DHUp\": \"2020-08-07 08:50:06\",\n      \"Estrangeiro\": \"\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar paciente por CPF e telefone",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"NomePaciente\": \"Paciente Teste Feegow\",\n      \"Nascimento\": \"****-**-**\",\n      \"Sexo\": 1,\n      \"CorIdentificacao\": \"#0000ff\",\n      \"Cep\": \"*****-***\",\n      \"Cidade\": \"********\",\n      \"Estado\": \"**\",\n      \"Endereco\": \"********\",\n      \"Numero\": \"****\",\n      \"Complemento\": \"******\",\n      \"Bairro\": \"*******\",\n      \"Endereco2\": \"\",\n      \"Bairro2\": \"\",\n      \"Numero2\": \"\",\n      \"Complemento2\": \"\",\n      \"EstadoCivil\": 1,\n      \"CorPele\": 0,\n      \"GrauInstrucao\": 3,\n      \"Profissao\": \"\",\n      \"Naturalidade\": \"\",\n      \"Tel1\": \"(**) ****-****\",\n      \"Documento\": \"\",\n      \"Origem\": \"7\",\n      \"Email1\": \"*************\",\n      \"CPF\": \"***.***.***-**\",\n      \"Tabela\": 0,\n      \"Peso\": \"***\",\n      \"Altura\": \"***\",\n      \"IMC\": \"**\",\n      \"Observacoes\": \"[texto omitido]\",\n      \"Pendencias\": \"\",\n      \"Foto\": null,\n      \"Religiao\": \"\",\n      \"Tel2\": \"(**) \",\n      \"Cel1\": \"(**) \",\n      \"Cel2\": \"(**) \",\n      \"Email2\": \"\",\n      \"Pais\": 1,\n      \"IndicadoPor\": \"\",\n      \"sysActive\": 1,\n      \"Classificacao\": null,\n      \"sysUser\": 85601,\n      \"sysDate\": \"2019-05-08 18:42:26\",\n      \"CNS\": \"\",\n      \"lembrarPendencias\": \"\",\n      \"ConvenioID1\": 1,\n      \"ConvenioID2\": 120003,\n      \"ConvenioID3\": 119996,\n      \"Token1\": 0,\n      \"Token2\": 0,\n      \"Token3\": 0,\n      \"PlanoID1\": 0,\n      \"PlanoID2\": 0,\n      \"PlanoID3\": 0,\n      \"Matricula1\": \"0\",\n      \"Matricula2\": \"\",\n      \"Matricula3\": \"\",\n      \"Titular1\": \"\",\n      \"Titular2\": \"\",\n      \"Titular3\": \"\",\n      \"Validade1\": null,\n      \"Validade2\": null,\n      \"Validade3\": null,\n      \"idImportado\": null,\n      \"ConstatusID\": 1,\n      \"Interesses\": null,\n      \"ValorInteresses\": 0,\n      \"NomeSocial\": \"Teste\",\n      \"Profissionais\": null,\n      \"UnidadeID\": 0,\n      \"DHUp\": \"2020-08-07 16:09:28\",\n      \"Estrangeiro\": \"\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar paciente por telefone",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"NomePaciente\": \"Paciente Teste Feegow\",\n      \"Nascimento\": \"****-**-**\",\n      \"Sexo\": 1,\n      \"CorIdentificacao\": \"#0000ff\",\n      \"Cep\": \"*****-***\",\n      \"Cidade\": \"*******\",\n      \"Estado\": \"**\",\n      \"Endereco\": \"*********\",\n      \"Numero\": \"****\",\n      \"Complemento\": \"******\",\n      \"Bairro\": \"*******\",\n      \"Endereco2\": \"\",\n      \"Bairro2\": \"\",\n      \"Numero2\": \"\",\n      \"Complemento2\": \"\",\n      \"EstadoCivil\": 1,\n      \"CorPele\": 0,\n      \"GrauInstrucao\": 3,\n      \"Profissao\": \"\",\n      \"Naturalidade\": \"\",\n      \"Tel1\": \"(**) ****-****\",\n      \"Documento\": \"\",\n      \"Origem\": \"7\",\n      \"Email1\": \"*************\",\n      \"CPF\": \"***.***.***-**\",\n      \"Tabela\": 0,\n      \"Peso\": \"***\",\n      \"Altura\": \"***\",\n      \"IMC\": \"**\",\n      \"Observacoes\": \"[texto omitido]\",\n      \"Pendencias\": \"\",\n      \"Foto\": null,\n      \"Religiao\": \"\",\n      \"Tel2\": \"(**) \",\n      \"Cel1\": \"(**) \",\n      \"Cel2\": \"(**) \",\n      \"Email2\": \"\",\n      \"Pais\": 1,\n      \"IndicadoPor\": \"\",\n      \"sysActive\": 1,\n      \"Classificacao\": null,\n      \"sysUser\": 85601,\n      \"sysDate\": \"2019-05-08 18:42:26\",\n      \"CNS\": \"\",\n      \"lembrarPendencias\": \"\",\n      \"ConvenioID1\": 1,\n      \"ConvenioID2\": 120003,\n      \"ConvenioID3\": 119996,\n      \"Token1\": 0,\n      \"Token2\": 0,\n      \"Token3\": 0,\n      \"PlanoID1\": 0,\n      \"PlanoID2\": 0,\n      \"PlanoID3\": 0,\n      \"Matricula1\": \"0\",\n      \"Matricula2\": \"\",\n      \"Matricula3\": \"\",\n      \"Titular1\": \"\",\n      \"Titular2\": \"\",\n      \"Titular3\": \"\",\n      \"Validade1\": null,\n      \"Validade2\": null,\n      \"Validade3\": null,\n      \"idImportado\": null,\n      \"ConstatusID\": 1,\n      \"Interesses\": null,\n      \"ValorInteresses\": 0,\n      \"NomeSocial\": \"Teste\",\n      \"Profissionais\": null,\n      \"UnidadeID\": 0,\n      \"DHUp\": \"2020-08-07 16:09:28\",\n      \"Estrangeiro\": \"\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar paciente por CPF",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"NomePaciente\": \"Paciente Teste Feegow\",\n      \"Nascimento\": \"****-**-**\",\n      \"Sexo\": 1,\n      \"CorIdentificacao\": \"#0000ff\",\n      \"Cep\": \"*****-***\",\n      \"Cidade\": \"*******\",\n      \"Estado\": \"**\",\n      \"Endereco\": \"********\",\n      \"Numero\": \"****\",\n      \"Complemento\": \"*******\",\n      \"Bairro\": \"*******\",\n      \"Endereco2\": \"\",\n      \"Bairro2\": \"\",\n      \"Numero2\": \"\",\n      \"Complemento2\": \"\",\n      \"EstadoCivil\": 1,\n      \"CorPele\": 0,\n      \"GrauInstrucao\": 3,\n      \"Profissao\": \"\",\n      \"Naturalidade\": \"\",\n      \"Tel1\": \"(**) ****-****\",\n      \"Documento\": \"\",\n      \"Origem\": \"7\",\n      \"Email1\": \"*************\",\n      \"CPF\": \"***.***.***-**\",\n      \"Tabela\": 0,\n      \"Peso\": \"***\",\n      \"Altura\": \"***\",\n      \"IMC\": \"**\",\n      \"Observacoes\": \"[texto omitido]\",\n      \"Pendencias\": \"\",\n      \"Foto\": null,\n      \"Religiao\": \"\",\n      \"Tel2\": \"(**) \",\n      \"Cel1\": \"(**) \",\n      \"Cel2\": \"(**) \",\n      \"Email2\": \"\",\n      \"Pais\": 1,\n      \"IndicadoPor\": \"\",\n      \"sysActive\": 1,\n      \"Classificacao\": null,\n      \"sysUser\": 85601,\n      \"sysDate\": \"2019-05-08 18:42:26\",\n      \"CNS\": \"\",\n      \"lembrarPendencias\": \"\",\n      \"ConvenioID1\": 1,\n      \"ConvenioID2\": 120003,\n      \"ConvenioID3\": 119996,\n      \"Token1\": 0,\n      \"Token2\": 0,\n      \"Token3\": 0,\n      \"PlanoID1\": 0,\n      \"PlanoID2\": 0,\n      \"PlanoID3\": 0,\n      \"Matricula1\": \"0\",\n      \"Matricula2\": \"\",\n      \"Matricula3\": \"\",\n      \"Titular1\": \"\",\n      \"Titular2\": \"\",\n      \"Titular3\": \"\",\n      \"Validade1\": null,\n      \"Validade2\": null,\n      \"Validade3\": null,\n      \"idImportado\": null,\n      \"ConstatusID\": 1,\n      \"Interesses\": null,\n      \"ValorInteresses\": 0,\n      \"NomeSocial\": \"Teste\",\n      \"Profissionais\": null,\n      \"UnidadeID\": 0,\n      \"DHUp\": \"2020-08-07 16:09:28\",\n      \"Estrangeiro\": \"\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-buscar-paciente",
+     "nome": "Buscar paciente",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/search",
+     "urlExemplo": "https://api.feegow.com/v1/api/patient/search?photo=true&paciente_cpf=00000000000",
+     "descricao": "<p>Buscar informações de um paciente através do ID.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "paciente_cpf",
+       "tipo": "numeric",
+       "descricao": "CPF do paciente",
+       "local": "query",
+       "exemplo": "00000000000"
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "1",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "photo",
+       "local": "query",
+       "exemplo": "true"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"paciente_id\": 0\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar informações de um paciente pelo ID",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"nome\": \"*******\",\n    \"nascimento\": \"**-**-****\",\n    \"sexo\": \"*\",\n    \"endereco\": \"************\",\n    \"numero\": \"****\",\n    \"complemento\": \"\",\n    \"bairro\": \"**************\",\n    \"cidade\": \"**************\",\n    \"estado\": \"**\",\n    \"cep\": \"*****-***\",\n    \"profissao\": \"\",\n    \"foto\": \"\",\n    \"telefones\": [\n      \"(**) *****-****\",\n      \"\"\n    ],\n    \"celulares\": [\n      \"(**) *****-****\",\n      \"\"\n    ],\n    \"documentos\": {\n      \"rg\": \"\",\n      \"cpf\": \"\"\n    },\n    \"email\": [\n      null,\n      \"\"\n    ],\n    \"convenios\": [\n      {\n        \"convenio_id\": 3,\n        \"plano_id\": 0,\n        \"matricula\": \"\",\n        \"titular\": \"\",\n        \"validade\": null\n      },\n      {\n        \"convenio_id\": 2,\n        \"plano_id\": 0,\n        \"matricula\": \"\",\n        \"titular\": \"\",\n        \"validade\": null\n      }\n    ]\n  }\n}"
+       }
+      },
+      {
+       "titulo": "Buscar paciente por CPF",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"id\": 35,\n    \"nome\": \"[nome omitido]\",\n    \"nome_social\": null,\n    \"nascimento\": \"00-00-0000\",\n    \"sexo\": \"Feminino\",\n    \"origem_id\": null,\n    \"documento\": null,\n    \"endereco\": null,\n    \"numero\": null,\n    \"complemento\": null,\n    \"bairro\": null,\n    \"cidade\": null,\n    \"estado\": null,\n    \"pais\": null,\n    \"observacao\": null,\n    \"cep\": null,\n    \"profissao\": null,\n    \"indicado_por\": null,\n    \"convenio_id\": null,\n    \"matricula\": null,\n    \"foto\": \"\",\n    \"telefones\": [\n      null,\n      null\n    ],\n    \"celulares\": [\n      null,\n      null\n    ],\n    \"documentos\": {\n      \"rg\": null,\n      \"cpf\": null\n    },\n    \"email\": [\n      null,\n      null\n    ],\n    \"convenios\": []\n  },\n  \"total\": 26\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-pedidos-de-exames",
+     "nome": "Listar Pedidos de Exâmes",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/exam-requests",
+     "urlExemplo": "https://api.feegow.com/v1/api/patient/exam-requests?paciente_id=999888915&data_inicio=05-03-2023&data_fim=2024-03-17",
+     "descricao": "<p>Buscar informações de um paciente através do ID.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente",
+       "local": "query",
+       "exemplo": "999888915"
+      },
+      {
+       "nome": "paciente_cpf",
+       "tipo": "numeric",
+       "descricao": "CPF do paciente",
+       "local": "query",
+       "exemplo": "00000000000"
+      },
+      {
+       "nome": "data_inicio",
+       "local": "query",
+       "exemplo": "05-03-2023"
+      },
+      {
+       "nome": "data_fim",
+       "local": "query",
+       "exemplo": "2024-03-17"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar informações de um paciente pelo ID",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"nome\": \"*******\",\n    \"nascimento\": \"**-**-****\",\n    \"sexo\": \"*\",\n    \"endereco\": \"************\",\n    \"numero\": \"****\",\n    \"complemento\": \"\",\n    \"bairro\": \"**************\",\n    \"cidade\": \"**************\",\n    \"estado\": \"**\",\n    \"cep\": \"*****-***\",\n    \"profissao\": \"\",\n    \"foto\": \"\",\n    \"telefones\": [\n      \"(**) *****-****\",\n      \"\"\n    ],\n    \"celulares\": [\n      \"(**) *****-****\",\n      \"\"\n    ],\n    \"documentos\": {\n      \"rg\": \"\",\n      \"cpf\": \"\"\n    },\n    \"email\": [\n      null,\n      \"\"\n    ],\n    \"convenios\": [\n      {\n        \"convenio_id\": 3,\n        \"plano_id\": 0,\n        \"matricula\": \"\",\n        \"titular\": \"\",\n        \"validade\": null\n      },\n      {\n        \"convenio_id\": 2,\n        \"plano_id\": 0,\n        \"matricula\": \"\",\n        \"titular\": \"\",\n        \"validade\": null\n      }\n    ]\n  }\n}"
+       }
+      },
+      {
+       "titulo": "Buscar paciente por CPF",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"id\": 35,\n    \"nome\": \"[nome omitido]\",\n    \"nome_social\": null,\n    \"nascimento\": \"00-00-0000\",\n    \"sexo\": \"Feminino\",\n    \"origem_id\": null,\n    \"documento\": null,\n    \"endereco\": null,\n    \"numero\": null,\n    \"complemento\": null,\n    \"bairro\": null,\n    \"cidade\": null,\n    \"estado\": null,\n    \"pais\": null,\n    \"observacao\": null,\n    \"cep\": null,\n    \"profissao\": null,\n    \"indicado_por\": null,\n    \"convenio_id\": null,\n    \"matricula\": null,\n    \"foto\": \"\",\n    \"telefones\": [\n      null,\n      null\n    ],\n    \"celulares\": [\n      null,\n      null\n    ],\n    \"documentos\": {\n      \"rg\": null,\n      \"cpf\": null\n    },\n    \"email\": [\n      null,\n      null\n    ],\n    \"convenios\": []\n  },\n  \"total\": 26\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-criar-paciente",
+     "nome": "Criar paciente",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/patient/create",
+     "descricao": "<p>Criar um novo paciente e retornar o seu ID.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "nome_completo",
+       "tipo": "string",
+       "descricao": "Nome do paciente",
+       "local": "body",
+       "exemplo": "Teste do ticket TESTE 3"
+      },
+      {
+       "nome": "cpf",
+       "tipo": "numeric",
+       "descricao": "CPF do paciente (11 dígitos, sem pontos e hífen)",
+       "local": "body",
+       "exemplo": "00000000000"
+      },
+      {
+       "nome": "data_nascimento",
+       "tipo": "date",
+       "descricao": "Data de nascimento do paciente (Formato: yyyy-mm-dd)",
+       "local": "body",
+       "exemplo": "0000-00-00"
+      },
+      {
+       "nome": "genero",
+       "tipo": "string",
+       "descricao": "M = Masculino e F = Feminino"
+      },
+      {
+       "nome": "celular",
+       "tipo": "string",
+       "descricao": "Celular do paciente",
+       "local": "body",
+       "exemplo": "00000000000"
+      },
+      {
+       "nome": "email",
+       "tipo": "string",
+       "descricao": "E-mail do paciente",
+       "local": "body",
+       "exemplo": "[e-mail omitido]"
+      },
+      {
+       "nome": "origem_id",
+       "tipo": "string",
+       "descricao": "Identificador da origem"
+      },
+      {
+       "nome": "tabela_id",
+       "tipo": "string",
+       "descricao": "Identificador da tabela particular"
+      },
+      {
+       "nome": "sexo",
+       "local": "body",
+       "exemplo": "M"
+      },
+      {
+       "nome": "telefone",
+       "local": "body",
+       "exemplo": "0000000000"
+      },
+      {
+       "nome": "CorIdentificacao",
+       "local": "body",
+       "exemplo": "#008000"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"nome_completo\": \"Teste do ticket TESTE 3\",\n  \"data_nascimento\": \"0000-00-00\",\n  \"sexo\": \"M\",\n  \"telefone\": \"0000000000\",\n  \"celular\": \"00000000000\",\n  \"email\": \"[e-mail omitido]\",\n  \"cpf\": \"00000000000\",\n  \"CorIdentificacao\": \"#008000\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Criar paciente",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"paciente_id\": 0\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "post-editar-paciente",
+     "nome": "Editar paciente",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/patient/edit",
+     "descricao": "<p>Editar os dados de um paciente e retorna um status de sucesso na atualização.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "nome_completo",
+       "tipo": "string",
+       "descricao": "Nome do paciente"
+      },
+      {
+       "nome": "cpf",
+       "tipo": "numeric",
+       "descricao": "CPF do paciente (11 dígitos, sem pontos e hífen)"
+      },
+      {
+       "nome": "data_nascimento",
+       "tipo": "date",
+       "descricao": "Data de nascimento do paciente (Formato: yyyy-mm-dd)"
+      },
+      {
+       "nome": "genero",
+       "tipo": "string",
+       "descricao": "M = Masculino e F = Feminino"
+      },
+      {
+       "nome": "telefone",
+       "tipo": "string",
+       "descricao": "Telefone do paciente"
+      },
+      {
+       "nome": "email",
+       "tipo": "string",
+       "descricao": "E-mail do paciente"
+      },
+      {
+       "nome": "origem_id",
+       "tipo": "string",
+       "descricao": "Identificador da origem"
+      },
+      {
+       "nome": "tabela_id",
+       "tipo": "string",
+       "descricao": "Identificador da tabela particular"
+      },
+      {
+       "nome": "paciente_id",
+       "local": "body",
+       "exemplo": "678"
+      },
+      {
+       "nome": "observacoes",
+       "local": "body",
+       "exemplo": "#008000"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "mascarado": false,
+        "conteudo": "{\n    \"paciente_id\": 678,\n    \"observacoes\": \"#008000\",\n}",
+        "linguagem": "json"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Editar paciente",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": \"Paciente atualizado com sucesso!\"\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-listar-origens",
+     "nome": "Listar origens",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/list-sources",
+     "descricao": "<p>Listar todas as origens.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as origens",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"origem_id\": 1,\n      \"nome_origem\": \"Indicação\"\n    },\n    {\n      \"origem_id\": 2,\n      \"nome_origem\": \"Jornal\"\n    },\n    {\n      \"origem_id\": 3,\n      \"nome_origem\": \"Revista\"\n    },\n    {\n      \"origem_id\": 4,\n      \"nome_origem\": \"Outdoor\"\n    },\n    {\n      \"origem_id\": 5,\n      \"nome_origem\": \"Livro Convênio\"\n    },\n    {\n      \"origem_id\": 6,\n      \"nome_origem\": \"Internet: Google/ Facebook/ Instagram/ Youtube/ Site\"\n    },\n    {\n      \"origem_id\": 7,\n      \"nome_origem\": \"Google\"\n    },\n    {\n      \"origem_id\": 8,\n      \"nome_origem\": \"Email\"\n    },\n    {\n      \"origem_id\": 9,\n      \"nome_origem\": \"TV\"\n    },\n    {\n      \"origem_id\": 10,\n      \"nome_origem\": \"Telemarketing\"\n    },\n    {\n      \"origem_id\": 11,\n      \"nome_origem\": \"Panfleto/ promotores/ pipoca\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar origens",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"origem_id\": 1,\n      \"nome_origem\": \"Indicação\"\n    },\n    {\n      \"origem_id\": 2,\n      \"nome_origem\": \"Jornal\"\n    },\n    {\n      \"origem_id\": 3,\n      \"nome_origem\": \"Revista\"\n    },\n    {\n      \"origem_id\": 4,\n      \"nome_origem\": \"Outdoor\"\n    },\n    {\n      \"origem_id\": 5,\n      \"nome_origem\": \"Livro Convênio\"\n    },\n    {\n      \"origem_id\": 6,\n      \"nome_origem\": \"Internet: Google/ Facebook/ Instagram/ Youtube/ Site\"\n    },\n    {\n      \"origem_id\": 7,\n      \"nome_origem\": \"Google\"\n    },\n    {\n      \"origem_id\": 8,\n      \"nome_origem\": \"Email\"\n    },\n    {\n      \"origem_id\": 9,\n      \"nome_origem\": \"TV\"\n    },\n    {\n      \"origem_id\": 10,\n      \"nome_origem\": \"Telemarketing\"\n    },\n    {\n      \"origem_id\": 11,\n      \"nome_origem\": \"Panfleto/ promotores/ pipoca\"\n    }\n  ],\n  \"total\": 11\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-listar-dependentes-do-paciente",
+     "nome": "Listar dependentes do paciente",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/list-dependents",
+     "descricao": "<p>Listar todos os dependentes de um paciente.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente",
+       "local": "body",
+       "exemplo": "-1"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"paciente_id\": -1\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Paciente com dependentes",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 851274,
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"paciente_id\": 0,\n      \"id\": 1,\n      \"nome\": \"\",\n      \"nome_id\": null,\n      \"responsavel_financeiro\": false\n    },\n    {\n      \"paciente_id\": 0,\n      \"id\": 2,\n      \"nome\": \"\",\n      \"nome_id\": null,\n      \"responsavel_financeiro\": false\n    },\n    {\n      \"paciente_id\": 0,\n      \"id\": 3,\n      \"nome\": \"\",\n      \"nome_id\": null,\n      \"responsavel_financeiro\": false\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Paciente sem dependentes",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": []\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-listar-tabelas-particulares",
+     "nome": "Listar tabelas particulares",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/patient/list-privates",
+     "descricao": "<p>Listar todas as tabelas particulares.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todas as tabelas particulares",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"tabela_id\": 20485,\n      \"nome_tabela\": \"*****\",\n      \"tipo_validacao\": 0,\n      \"ExibirAgendamentoOnline\": \"1\"\n    },\n    {\n      \"tabela_id\": 20486,\n      \"nome_tabela\": \"*****\",\n      \"tipo_validacao\": 1,\n      \"ExibirAgendamentoOnline\": \"1\"\n    },\n    {\n      \"tabela_id\": 21273,\n      \"nome_tabela\": \"**********\",\n      \"tipo_validacao\": 1,\n      \"ExibirAgendamentoOnline\": \"1\"\n    },\n    {\n      \"tabela_id\": 21274,\n      \"nome_tabela\": \"*****\",\n      \"tipo_validacao\": 0,\n      \"ExibirAgendamentoOnline\": \"\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-busca-telefone",
+     "nome": "Busca Telefone",
+     "metodo": "GET",
+     "observacoes": [
+      "A fonte lista este item sem URL, parâmetros ou exemplos."
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-verificar-eligibilidade",
+     "nome": "Verificar Eligibilidade",
+     "metodo": "GET",
+     "observacoes": [
+      "A fonte lista este item sem URL, parâmetros ou exemplos."
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "post-upload-de-arquivo-para-o-prontuario-do-paciente",
+     "nome": "Upload de arquivo para o prontuário do paciente",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/patient/upload-base64",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "local": "query",
+       "exemplo": "84",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "base64_file",
+       "local": "query",
+       "exemplo": "[conteúdo binário omitido: 2.736 caracteres]",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "arquivo_id",
+       "local": "query",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      },
+      {
+       "nome": "Content-Type",
+       "valor": "application/json"
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 1207432,
+        "mascarado": true,
+        "conteudo": "{\n  \"paciente_id\": \"00\",\n  \"arquivo_id\": \"162\",\n  \"base64_file\": \"[conteúdo binário omitido: 178 caracteres]\"\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "pacientes"
+  },
+  {
+   "nome": "Profissionais",
+   "endpoints": [
+    {
+     "id": "get-listar-profissionais",
+     "nome": "Listar profissionais",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/professional/list",
+     "descricao": "<p>Listar os nomes e IDs dos profissionais. Filtragem por profissional ativo ou inativo.</p>",
+     "parametros": [
+      {
+       "nome": "ativo",
+       "tipo": "boolean",
+       "descricao": "True = Profissional ativo e False = Profissional inativo",
+       "local": "body",
+       "exemplo": "true"
+      },
+      {
+       "nome": "unidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificador da unidade",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "especialidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificador da especialidade",
+       "local": "body",
+       "exemplo": "137"
+      },
+      {
+       "nome": "view_mode",
+       "tipo": "string",
+       "descricao": "Define como será a apresentação dos dados: full ou not-full",
+       "local": "body",
+       "exemplo": "not-full"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"ativo\": true,\n  \"unidade_id\": 0,\n  \"especialidade_id\": 137,\n  \"view_mode\": \"not-full\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar profissionais por especialidade",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"profissional_id\": 243149,\n      \"nome\": \"********\",\n      \"tratamento\": null,\n      \"rqe\": null,\n      \"conselho\": \"****\",\n      \"documento_conselho\": \"******\",\n      \"uf_conselho\": \"**\",\n      \"foto\": null,\n      \"sexo\": \"*\",\n      \"especialidades\": [\n        {\n          \"especialidade_id\": 192,\n          \"nome_especialidade\": \"Fisioterapia\",\n          \"CBOS\": \"223605\"\n        },\n        {\n          \"especialidade_id\": 137,\n          \"nome_especialidade\": \"Acupuntura\",\n          \"CBOS\": \"225105\"\n        }\n      ]\n    },\n    {\n      \"profissional_id\": 243704,\n      \"nome\": \"*******\",\n      \"tratamento\": null,\n      \"rqe\": null,\n      \"conselho\": \"***\",\n      \"documento_conselho\": \"******\",\n      \"uf_conselho\": \"**\",\n      \"foto\": null,\n      \"sexo\": \"*\",\n      \"especialidades\": [\n        {\n          \"especialidade_id\": 137,\n          \"nome_especialidade\": \"Acupuntura\",\n          \"CBOS\": \"225105\"\n        }\n      ]\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-informacoes-e-especialidades",
+     "nome": "Informações e especialidades",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/professional/search",
+     "urlExemplo": "https://api.feegow.com/v1/api/professional/search?profissional_id=1&i=2",
+     "descricao": "<p>Buscar as informações e especialidades de um profissional.</p> <p><strong>Alteração efetuada: Trazer todas informações e profissional_id sem necessidade de parâmetro</strong></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "profissional_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do profissional",
+       "local": "query",
+       "exemplo": "1"
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "2"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscando informações e especialidades",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"informacoes\": [\n      {\n        \"rqe\": null,\n        \"conselho\": \"****\",\n        \"documento_conselho\": \"******\",\n        \"uf_conselho\": \"**\",\n        \"CPF\": \"*********-**\",\n        \"nome\": \"********\",\n        \"foto\": null,\n        \"data_nascimento\": \"**-**-****\",\n        \"sexo\": \"*\",\n        \"telefones\": [\n          null,\n          null\n        ],\n        \"celulares\": [\n          \"(**) *****-****\",\n          null\n        ],\n        \"email\": \"******@*****.com\",\n        \"idade_minima\": null,\n        \"rua\": \"*******\",\n        \"numero_rua\": \"**\",\n        \"complemento\": null,\n        \"cidade\": null,\n        \"bairro\": \"******\",\n        \"CEP\": \"********\"\n      }\n    ],\n    \"especialidades\": [\n      {\n        \"especialidade_id\": 192,\n        \"nome_especialidade\": \"Fisioterapia\",\n        \"CBOS\": \"223605\"\n      },\n      {\n        \"especialidade_id\": 137,\n        \"nome_especialidade\": \"Acupuntura\",\n        \"CBOS\": \"225105\"\n      }\n    ]\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-convenios-aceitos",
+     "nome": "Convênios aceitos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/professional/insurance",
+     "descricao": "<p>Listar todos os convênios aceitos por um profissional.</p> <p><strong>Alteração efetuada: Trazer todas informações e profissional_id sem necessidade de parâmetro</strong></p>",
+     "parametros": [
+      {
+       "nome": "profissional_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do profissional",
+       "local": "body",
+       "exemplo": "240918"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"profissional_id\": 240918\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar convênios aceitos",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": []\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-agendamentos",
+     "nome": "Agendamentos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/professional/appoints",
+     "descricao": "<p>Listar todos os compromissos agendados de um profissional. </p>",
+     "parametros": [
+      {
+       "nome": "profissional_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do profissional",
+       "local": "body",
+       "exemplo": "243149"
+      },
+      {
+       "nome": "data_start",
+       "tipo": "string",
+       "descricao": "Data inicial",
+       "local": "body",
+       "exemplo": "2019-09-05"
+      },
+      {
+       "nome": "data_end",
+       "tipo": "string",
+       "descricao": "Data final",
+       "local": "body",
+       "exemplo": "2021-04-05"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"profissional_id\": 243149,\n  \"data_start\": \"2019-09-05\",\n  \"data_end\": \"2021-04-05\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Buscar agendamentos do profissional",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": []\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida."
+      }
+     ]
+    },
+    {
+     "id": "get-agenda",
+     "nome": "Agenda",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/professional/agenda",
+     "parametros": [
+      {
+       "nome": "profissional_id",
+       "local": "body",
+       "exemplo": "5087"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"profissional_id\": 5087\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "profissionais"
+  },
+  {
+   "nome": "Procedimentos",
+   "endpoints": [
+    {
+     "id": "get-listar-tipos",
+     "nome": "Listar tipos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/procedures/types",
+     "descricao": "<p>Listar todos os tipos de procedimento.</p> <p><strong>Alteração efetuada: Listar todos os procedimentos sem ter que passar nenhum parâmetro.</strong></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os tipos de procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"tipo\": \"Cirurgia\"\n    },\n    {\n      \"id\": 2,\n      \"tipo\": \"Consulta\"\n    },\n    {\n      \"id\": 3,\n      \"tipo\": \"Exame\"\n    },\n    {\n      \"id\": 4,\n      \"tipo\": \"Procedimento\"\n    },\n    {\n      \"id\": 9,\n      \"tipo\": \"Retorno\"\n    },\n    {\n      \"id\": 11,\n      \"tipo\": \"Vacina\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-procedimentos",
+     "nome": "Listar procedimentos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/procedures/list",
+     "urlExemplo": "https://api.feegow.com/v1/api/procedures/list?tipo=P&data_start=31-01-2024&data_end=31-01-2024&unidade_id=31&profissional_id=4772&procedimento_id=47940&i=0",
+     "descricao": "<p>Listar todos os procedimentos e os seus valores. Os valores são determinados de acordo com o valor dos parâmetros enviados na solicitação. <strong>Os valores são tratados em centavos</strong></p> <p><strong>Alteração efetuada: Listar todos os procedimentos sem ter que passar nenhum parâmetro.</strong></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "tipo_procedimento",
+       "tipo": "numeric",
+       "descricao": "Tipo de procedimento"
+      },
+      {
+       "nome": "tipo",
+       "local": "query",
+       "exemplo": "P"
+      },
+      {
+       "nome": "data_start",
+       "local": "query",
+       "exemplo": "31-01-2024"
+      },
+      {
+       "nome": "data_end",
+       "local": "query",
+       "exemplo": "31-01-2024"
+      },
+      {
+       "nome": "unidade_id",
+       "local": "query",
+       "exemplo": "31"
+      },
+      {
+       "nome": "profissional_id",
+       "local": "query",
+       "exemplo": "4772"
+      },
+      {
+       "nome": "procedimento_id",
+       "local": "query",
+       "exemplo": "47940"
+      },
+      {
+       "nome": "permite_agendamento_online",
+       "local": "query",
+       "exemplo": "1",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "i",
+       "local": "query",
+       "exemplo": "0"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os procedimentos",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 441576,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 11,\n      \"nome\": \"Consulta online\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 3,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": true\n    },\n    {\n      \"procedimento_id\": 5000,\n      \"nome\": \"Consulta Ginecologia\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 4,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    },\n    {\n      \"procedimento_id\": 5001,\n      \"nome\": \"Consulta Cirurgia plastica\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 4,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar pelo id do procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 361502,\n      \"nome\": \"Retorno Cirurgia plastica\",\n      \"tipo_procedimento\": 9,\n      \"opcoes_agendamento\": 0,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar pelo nome do procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 11,\n      \"nome\": \"Consulta online\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 3,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": true\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Filtrar pelo tipo de procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 441576,
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 11,\n      \"nome\": \"Consulta online\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 3,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": true\n    },\n    {\n      \"procedimento_id\": 5000,\n      \"nome\": \"Consulta Ginecologia\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 4,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    },\n    {\n      \"procedimento_id\": 5001,\n      \"nome\": \"Consulta Cirurgia plastica\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 4,\n      \"permite_agendamento_online\": true,\n      \"preparo\": null,\n      \"dias_retorno\": null,\n      \"codigo\": null,\n      \"grupo_procedimento\": null,\n      \"tempo\": null,\n      \"valor\": 0,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Listar por grupo de procedimento",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 1,\n      \"nome\": \"Consulta\",\n      \"tipo_procedimento\": 2,\n      \"opcoes_agendamento\": 0,\n      \"permite_agendamento_online\": true,\n      \"preparo\": \"\",\n      \"dias_retorno\": null,\n      \"codigo\": \"\",\n      \"grupo_procedimento\": 1,\n      \"tempo\": \"30\",\n      \"valor\": 15000,\n      \"especialidade_id\": null,\n      \"nao_necessita_agendamento\": \"N\",\n      \"permite_pagamento_online\": false\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ],
+     "tabelas": [
+      {
+       "titulo": "Tipos de procedimento",
+       "colunas": [
+        "Id",
+        "Tipos de procedimento"
+       ],
+       "linhas": [
+        [
+         "1",
+         "Cirurgia"
+        ],
+        [
+         "2",
+         "Consulta"
+        ],
+        [
+         "3",
+         "Exame"
+        ],
+        [
+         "4",
+         "Procedimento"
+        ],
+        [
+         "5",
+         "Retorno"
+        ],
+        [
+         "6",
+         "Vacina"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "get-listar-procedimentos-por-profissional",
+     "nome": "Listar procedimentos por profissional",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/procedures/professional-list-procedures/240918",
+     "descricao": "<p>Listar todos procedimentos executados por um profissional.</p> <p><strong>Alteração efetuada: Listar todos os procedimentos sem ter que passar nenhum parâmetro.</strong></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar procedimentos pelo do ID do profissional",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": []\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-procedimentos-por-especialidade",
+     "nome": "Listar procedimentos por especialidade",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/procedures/specialty-list-procedures/98",
+     "descricao": "<p>Listar todos os procedimentos de uma especialidade.</p> <p><strong>Alteração efetuada: Listar todos os procedimentos sem ter que passar nenhum parâmetro.</strong></p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar procedimentos pelo ID da especialidade",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"procedimento_id\": 5007,\n      \"nome\": \"Consulta Dermatologia\",\n      \"valor\": 0\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-grupos",
+     "nome": "Listar grupos",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/procedures/groups",
+     "observacoes": [
+      "A fonte registra ao menos um exemplo de resposta sem conteúdo."
+     ],
+     "parametros": [
+      {
+       "nome": "grupo_id",
+       "local": "query",
+       "exemplo": "96",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os tipos de procedimento"
+      }
+     ]
+    }
+   ],
+   "id": "procedimentos"
+  },
+  {
+   "nome": "Propostas",
+   "endpoints": [
+    {
+     "id": "get-listar-propostas-por-data",
+     "nome": "Listar propostas por DATA",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/proposal/list-dates",
+     "urlExemplo": "https://api.feegow.com/v1/api/proposal/list-dates?data_alteracao=2022-09-26",
+     "descricao": "<p>Listar todas as propostas realizadas a um paciente e seus valores. Os valores são determinados de acordo com o valor dos parâmetros enviados na solicitação. <strong>Os valores são tratados em reais (R$)</strong></p> <p><strong>Alteração efetuada: Trazer todas as propostas sem informar o id do paciente, mas que no resultado conste o id do paciente relacionado com cada proposta, para efeitos de análise de dados.</strong></p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente"
+      },
+      {
+       "nome": "limit",
+       "tipo": "numeric",
+       "descricao": "Quantidade desejada de registros a serem exibidos"
+      },
+      {
+       "nome": "offset",
+       "tipo": "numeric",
+       "descricao": "Especifica a partir de quantos registros a contagem iniciará"
+      },
+      {
+       "nome": "data_proposta",
+       "local": "query",
+       "exemplo": "2022-09-23",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "data_alteracao",
+       "local": "query",
+       "exemplo": "2022-09-26"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Existe proposta para o paciente",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": []\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-criar-proposta",
+     "nome": "Criar proposta",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/proposal/create",
+     "descricao": "<p>Criar uma nova proposta ao paciente.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "proposer_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do profissional"
+      },
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do paciente",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "status_id",
+       "tipo": "numeric",
+       "descricao": "Identificação do status da proposta",
+       "local": "body",
+       "exemplo": "5"
+      },
+      {
+       "nome": "unidade_id",
+       "tipo": "numeric",
+       "descricao": "Identificação da unidade da proposta"
+      },
+      {
+       "nome": "proposal_date",
+       "tipo": "date",
+       "descricao": "Data da proposta",
+       "local": "body",
+       "exemplo": "22-05-2024"
+      },
+      {
+       "nome": "procedimentos",
+       "tipo": "array",
+       "descricao": "Lista com objetos definindo os procedimentos ofertados na proposta",
+       "local": "body"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"paciente_id\": 0,\n  \"status_id\": 5,\n  \"proposal_date\": \"22-05-2024\",\n  \"procedimentos\": [\n    {\n      \"procedimento_id\": 1,\n      \"quantidade\": 2,\n      \"valor\": 60000,\n      \"desconto\": 111,\n      \"descricao\": \"[texto omitido]\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Criando proposta para o paciente",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"proposal_id\": 3098\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ],
+     "tabelas": [
+      {
+       "titulo": "Parâmetros do procedimento",
+       "colunas": [
+        "Parâmetro",
+        "Tipo",
+        "Descrição"
+       ],
+       "linhas": [
+        [
+         "procedimento_id",
+         "numeric",
+         "Identificador do procedimento"
+        ],
+        [
+         "quantidade",
+         "numeric",
+         "Quantidade de procedimentos a serem passados"
+        ],
+        [
+         "valor",
+         "numeric",
+         "Custo total deste procedimento"
+        ],
+        [
+         "desconto",
+         "numeric",
+         "Desconto total oferecido ao procedimento"
+        ],
+        [
+         "descricao",
+         "string",
+         "Desconto total oferecido ao procedimento"
+        ]
+       ]
+      },
+      {
+       "titulo": "Lista de Status",
+       "colunas": [
+        "Id",
+        "Status"
+       ],
+       "linhas": [
+        [
+         "1",
+         "Aguardando aprovação do cliente"
+        ],
+        [
+         "2",
+         "Aprovada pelo cliente"
+        ],
+        [
+         "3",
+         "Rejeitada pelo cliente"
+        ],
+        [
+         "4",
+         "Aguardando aprovação de financiamento"
+        ],
+        [
+         "5",
+         "Executada"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "post-alterar-o-status-da-proposta",
+     "nome": "Alterar o status da proposta",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/proposal/change-status",
+     "descricao": "<p>Alterar o status de uma proposta realizada ao paciente.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "parametros": [
+      {
+       "nome": "proposal_id",
+       "tipo": "numeric",
+       "descricao": "Identificador da proposta",
+       "local": "body",
+       "exemplo": "226"
+      },
+      {
+       "nome": "status_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do status",
+       "local": "body",
+       "exemplo": "3"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"proposal_id\": 226,\n  \"status_id\": 3\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Status alterado",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"content\": \"Status atualizado para: Rejeitada pelo cliente\"\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ],
+     "tabelas": [
+      {
+       "titulo": "Lista de Status",
+       "colunas": [
+        "Id",
+        "Status"
+       ],
+       "linhas": [
+        [
+         "1",
+         "Aguardando aprovação do cliente"
+        ],
+        [
+         "2",
+         "Aprovada pelo cliente"
+        ],
+        [
+         "3",
+         "Rejeitada pelo cliente"
+        ],
+        [
+         "4",
+         "Aguardando aprovação de financiamento"
+        ],
+        [
+         "5",
+         "Executada"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "get-listar-proposta-por-paciente",
+     "nome": "Listar proposta por paciente",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/proposal/list",
+     "urlExemplo": "https://api.feegow.com/v1/api/proposal/list?tipo_data=A&data_inicio=2024-07-19&data_fim=2024-07-19",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação."
+     ],
+     "parametros": [
+      {
+       "nome": "tipo_data",
+       "local": "query",
+       "exemplo": "A"
+      },
+      {
+       "nome": "data_inicio",
+       "local": "query",
+       "exemplo": "2024-07-19"
+      },
+      {
+       "nome": "data_fim",
+       "local": "query",
+       "exemplo": "2024-07-19"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "propostas"
+  },
+  {
+   "nome": "Prontuário",
+   "endpoints": [
+    {
+     "id": "get-listar-prontuarios",
+     "nome": "Listar prontuários",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/medical-record/diagnosis",
+     "descricao": "<p>Listar todos os prontuários.</p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de diagnósticos",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 107668,
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": [\n    {\n      \"id\": 1,\n      \"descricao\": \"[texto omitido]\",\n      \"paciente_id\": 0,\n      \"codigo_cid\": \"A90\",\n      \"descricao_diag\": \"Dengue [dengue clássico]\",\n      \"user_id\": 102902,\n      \"data_hora\": \"2019-08-07 11:19:10\",\n      \"profissional_id\": 1\n    },\n    {\n      \"id\": 2,\n      \"descricao\": \"OK\",\n      \"paciente_id\": 0,\n      \"codigo_cid\": \"K293\",\n      \"descricao_diag\": \"Gastrite superficial crônica\",\n      \"user_id\": 120960,\n      \"data_hora\": \"2020-08-05 08:18:58\",\n      \"profissional_id\": 141666\n    },\n    {\n      \"id\": 3,\n      \"descricao\": null,\n      \"paciente_id\": 0,\n      \"codigo_cid\": \"B029\",\n      \"descricao_diag\": \"Herpes zoster sem complicação\",\n      \"user_id\": 120493,\n      \"data_hora\": \"2020-08-07 13:19:36\",\n      \"profissional_id\": 150777\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-listar-prescricoes",
+     "nome": "Listar prescrições",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/medical-record/prescription",
+     "descricao": "<p>Listar todas as prescições médicas de um paciente.</p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente",
+       "local": "body",
+       "exemplo": "0"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"paciente_id\": 0\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Lista de prescrições de um paciente",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"content\": {\n    \"paciente_id\": 0,\n    \"forma_prescricao\": false,\n    \"data_inicio\": \"2021-02-03\",\n    \"data_fim\": \"2021-05-03\",\n    \"quantidade\": 0,\n    \"prescricoes\": []\n  }\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "get-obter-timeline",
+     "nome": "Obter timeline",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/medical-record/timeline",
+     "descricao": "<p>Lista de todos os prontuários de um paciente.</p>",
+     "parametros": [
+      {
+       "nome": "paciente_id",
+       "tipo": "numeric",
+       "descricao": "Identificador do paciente",
+       "local": "body",
+       "exemplo": "0"
+      },
+      {
+       "nome": "data_inicio",
+       "tipo": "date",
+       "descricao": "Data inicial da busca",
+       "local": "body",
+       "exemplo": "2019-01-28"
+      },
+      {
+       "nome": "data_fim",
+       "tipo": "date",
+       "descricao": "Data final da busca",
+       "local": "body",
+       "exemplo": "2019-01-29"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"paciente_id\": 0,\n  \"data_inicio\": \"2019-01-28\",\n  \"data_fim\": \"2019-01-29\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Obter timeline",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 158949,
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 62266,\n      \"patient_id\": \"00000000\",\n      \"form_id\": \"\",\n      \"user\": 133200,\n      \"type\": \"Pedido\",\n      \"title\": \"Pedido de Exame\",\n      \"date_time\": \"2019-01-28 18:55:42\",\n      \"content\": \"[texto omitido]\"\n    },\n    {\n      \"id\": 62265,\n      \"patient_id\": \"00000000\",\n      \"form_id\": \"\",\n      \"user\": 0,\n      \"type\": \"Pedido\",\n      \"title\": \"Pedido de Exame\",\n      \"date_time\": \"2019-01-28 18:17:31\",\n      \"content\": \"ECG - Eletrocardiograma Convencional\"\n    },\n    {\n      \"id\": 62264,\n      \"patient_id\": \"00000000\",\n      \"form_id\": \"\",\n      \"user\": 137459,\n      \"type\": \"Pedido\",\n      \"title\": \"Pedido de Exame\",\n      \"date_time\": \"2019-01-28 18:09:17\",\n      \"content\": \"[texto omitido]\"\n    }\n  ]\n}"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    }
+   ],
+   "id": "prontuario"
+  },
+  {
+   "nome": "Relatórios",
+   "endpoints": [
+    {
+     "id": "get-listar-relatorios",
+     "nome": "Listar relatórios",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/reports/list",
+     "descricao": "<p>Listar todos os relatórios disponíveis para utilização.</p> <p><em>Obs.: Não foi alterado o formato enviado atualmente na API Geral.</em></p>",
+     "headers": [
+      {
+       "nome": "x-access-token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Listar todos os relatórios",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 53,\n    \"Ct\": \"Agenda\",\n    \"Relatorio\": \"Agendamentos\",\n    \"Arquivo\": \"schedule-appointments\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosagendamentoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 49,\n    \"Ct\": \"Agenda\",\n    \"Relatorio\": \"Atendimentos\",\n    \"Arquivo\": \"duration-of-service\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosatendimentosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 89,\n    \"Ct\": \"Agenda\",\n    \"Relatorio\": \"Cirurgias\",\n    \"Arquivo\": \"surgeries\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioscirurgiasV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 62,\n    \"Ct\": \"Agenda\",\n    \"Relatorio\": \"Produtividade na agenda\",\n    \"Arquivo\": \"productivity\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosagendaprodutividadeV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 92,\n    \"Ct\": \"Agenda\",\n    \"Relatorio\": \"Recorrência\",\n    \"Arquivo\": \"recurrence\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosrecorrenciasV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 85,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Convênios\",\n    \"Arquivo\": \"insurances\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosconveniosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 84,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Fornecedores\",\n    \"Arquivo\": \"providers\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosfornecedoresV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 98,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Funcionários\",\n    \"Arquivo\": \"employees\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosfuncionariosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 79,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Procedimentos\",\n    \"Arquivo\": \"procedures\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioscadastroprocedimentoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 82,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Procedimentos por convênio\",\n    \"Arquivo\": \"procedure-values\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosprocedimentosconvenioV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 83,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Profissionais\",\n    \"Arquivo\": \"professionals\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosprofissionaisV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 100,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Profissionais Externos\",\n    \"Arquivo\": \"external-professionals\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosprofissionaisexternosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 110,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Tabelas de Preços\",\n    \"Arquivo\": \"price-table\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriostabelaprecosV\",\n    \"StatusRelatorioID\": 5,\n    \"NomeStatus\": \"Novo\",\n    \"CorStatus\": \"success\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 60,\n    \"Ct\": \"Estoque\",\n    \"Relatorio\": \"Movimentação\",\n    \"Arquivo\": \"stock-movement\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosmovimentacaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 59,\n    \"Ct\": \"Estoque\",\n    \"Relatorio\": \"Posição\",\n    \"Arquivo\": \"stock-position\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosposicaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 88,\n    \"Ct\": \"Estoque\",\n    \"Relatorio\": \"Requisição\",\n    \"Arquivo\": \"inventory-requisition\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosrequisicaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 93,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Despesas Anexas\",\n    \"Arquivo\": \"expenses-attached\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosdespesasanexasV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 54,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Guias TISS\",\n    \"Arquivo\": \"guides\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosguiatissV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 73,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Lotes\",\n    \"Arquivo\": \"lot\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioslotesV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 51,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Produção\",\n    \"Arquivo\": \"production\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosproducaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 70,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Repasse\",\n    \"Arquivo\": \"medical-transfer\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosrepasseV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 76,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Contas a pagar\",\n    \"Arquivo\": \"bills-to-pay\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioscontasapagarV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 80,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Contas a receber\",\n    \"Arquivo\": \"bills-to-receive\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioscontasareceberV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 67,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Créditos - Pendentes\",\n    \"Arquivo\": \"pending-credits\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioscreditospendentesV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 68,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Débitos - Pendentes\",\n    \"Arquivo\": \"pending-debits\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosdebitospendentesV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 106,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Devolução\",\n    \"Arquivo\": \"cash-back\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriossolicitacaocompraV\",\n    \"StatusRelatorioID\": 5,\n    \"NomeStatus\": \"Novo\",\n    \"CorStatus\": \"success\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 48,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"DMED\",\n    \"Arquivo\": \"dmed\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosdmedV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 52,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"DRE\",\n    \"Arquivo\": \"dre\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosmovimentacaoV\",\n    \"StatusRelatorioID\": 3,\n    \"NomeStatus\": \"Versão Beta\",\n    \"CorStatus\": \"primary\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 66,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Movimentação\",\n    \"Arquivo\": \"financial-movement\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosfinanceiromovimentacaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 109,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"SCP\",\n    \"Arquivo\": \"scp\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosfinanceiromovimentacaoV\",\n    \"StatusRelatorioID\": 5,\n    \"NomeStatus\": \"Novo\",\n    \"CorStatus\": \"success\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 103,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Solicitação de Compra\",\n    \"Arquivo\": \"bills-request\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriossolicitacaocompraV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 90,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Análise de Confirmações\",\n    \"Arquivo\": \"confirmation-overview\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioanaliseconfirmacaoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 113,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Bloqueios\",\n    \"Arquivo\": \"locks\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosdmedV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 87,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Chamada de senha\",\n    \"Arquivo\": \"queue\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioschamadasenhaV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 115,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Documentos não assinados\",\n    \"Arquivo\": \"document\",\n    \"sysActive\": 1,\n    \"Permissoes\": null,\n    \"StatusRelatorioID\": 3,\n    \"NomeStatus\": \"Versão Beta\",\n    \"CorStatus\": \"primary\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 95,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Envio SMS/WhatsApp/E-mail\",\n    \"Arquivo\": \"sms-email-send\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioenviosmsemailV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 114,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Grades de horários\",\n    \"Arquivo\": \"timetable\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosdmedV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 72,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Laudos\",\n    \"Arquivo\": \"medical-report\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatorioslaudosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 117,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Lista de Espera\",\n    \"Arquivo\": \"ListaDeEspera\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosmovimentacaoV\",\n    \"StatusRelatorioID\": 3,\n    \"NomeStatus\": \"Versão Beta\",\n    \"CorStatus\": \"primary\",\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 102,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Mapa de trabalho\",\n    \"Arquivo\": \"working-map\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosmapatrabalhoV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 1001,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"NPS\",\n    \"Arquivo\": \"sms-email-responses\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriorespostapacienteV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 50,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Paciente por Perfil\",\n    \"Arquivo\": \"patients-by-profile\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriospacienteperfilV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 69,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Propostas\",\n    \"Arquivo\": \"proposal\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriospropostasV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 71,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Respostas dos pacientes\",\n    \"Arquivo\": \"sms-email-responses\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriorespostapacienteV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 105,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Tarefas\",\n    \"Arquivo\": \"tasks\",\n    \"sysActive\": 1,\n    \"Permissoes\": null,\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 111,\n    \"Ct\": \"Prontuário\",\n    \"Relatorio\": \"Atestados\",\n    \"Arquivo\": \"medical-certificate\",\n    \"sysActive\": 1,\n    \"Permissoes\": \"relatoriosatestadosV\",\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 86,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Produtos\",\n    \"Arquivo\": \"products\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatoriosagendaV\",\n    \"StatusRelatorioID\": 2,\n    \"NomeStatus\": \"Em breve\",\n    \"CorStatus\": \"secondary\",\n    \"Habilitado\": 0\n  },\n  {\n    \"id\": 81,\n    \"Ct\": \"Cadastros\",\n    \"Relatorio\": \"Valores de itens\",\n    \"Arquivo\": \"item-values\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatoriosvaloresitensV\",\n    \"StatusRelatorioID\": 2,\n    \"NomeStatus\": \"Em breve\",\n    \"CorStatus\": \"secondary\",\n    \"Habilitado\": 0\n  },\n  {\n    \"id\": 91,\n    \"Ct\": \"Faturamento\",\n    \"Relatorio\": \"Ticket médio\",\n    \"Arquivo\": \"average-ticket\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatoriosfaturamentoV\",\n    \"StatusRelatorioID\": 2,\n    \"NomeStatus\": \"Em breve\",\n    \"CorStatus\": \"secondary\",\n    \"Habilitado\": 0\n  },\n  {\n    \"id\": 65,\n    \"Ct\": \"Financeiro\",\n    \"Relatorio\": \"Caixa\",\n    \"Arquivo\": \"cash-flow\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatorioscaixaV\",\n    \"StatusRelatorioID\": 4,\n    \"NomeStatus\": \"Em manutenção\",\n    \"CorStatus\": \"warning\",\n    \"Habilitado\": 0\n  },\n  {\n    \"id\": 94,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Acesso ao sistema\",\n    \"Arquivo\": \"login\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatoriosagendaV\",\n    \"StatusRelatorioID\": 2,\n    \"NomeStatus\": \"Em breve\",\n    \"CorStatus\": \"secondary\",\n    \"Habilitado\": 0\n  },\n  {\n    \"id\": 116,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Médicos Solicitantes\",\n    \"Arquivo\": \"request-doctors\",\n    \"sysActive\": 0,\n    \"Permissoes\": null,\n    \"StatusRelatorioID\": 1,\n    \"NomeStatus\": \"Disponível\",\n    \"CorStatus\": null,\n    \"Habilitado\": 1\n  },\n  {\n    \"id\": 104,\n    \"Ct\": \"Gerais\",\n    \"Relatorio\": \"Vacinas\",\n    \"Arquivo\": \"vaccines\",\n    \"sysActive\": 0,\n    \"Permissoes\": \"relatoriosvacinasV\",\n    \"StatusRelatorioID\": 2,\n    \"NomeStatus\": \"Em breve\",\n    \"CorStatus\": \"secondary\",\n    \"Habilitado\": 0\n  }\n]"
+       }
+      }
+     ],
+     "codigos": [
+      {
+       "codigo": "200",
+       "tipo": "Sucesso",
+       "descricao": "Requisição bem sucedida"
+      }
+     ]
+    },
+    {
+     "id": "post-gerar-relatorio",
+     "nome": "Gerar relatório",
+     "metodo": "POST",
+     "url": "https://api.feegow.com/v1/api/reports/generate",
+     "urlExemplo": "https://api.feegow.com/v1/api/reports/generate?DATA_INICIO=2024-03-01&DATA_FIM=2024-04-01&report=bills-to-pay",
+     "observacoes": [
+      "A fonte publica esta URL com o host de desenvolvimento \"http://localhost:8000/api\". Aqui foi usado o prefixo oficial informado na própria documentação.",
+      "A fonte registra ao menos um exemplo de resposta sem conteúdo."
+     ],
+     "parametros": [
+      {
+       "nome": "DATA_INICIO",
+       "local": "query",
+       "exemplo": "2024-03-01"
+      },
+      {
+       "nome": "DATA_FIM",
+       "local": "query",
+       "exemplo": "2024-04-01"
+      },
+      {
+       "nome": "report",
+       "local": "query",
+       "exemplo": "bills-to-pay"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Gerar relatório",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "reduzido": 183262,
+        "mascarado": true,
+        "conteudo": "{\n  \"success\": true,\n  \"reportId\": 69,\n  \"route\": \"proposal\",\n  \"reportName\": \"Propostas\",\n  \"columns\": false,\n  \"filters\": false,\n  \"data\": [\n    {\n      \"PropostaID\": 988,\n      \"NomeStatus\": \"Executada\",\n      \"PropostaStatusID\": 5,\n      \"id\": 988,\n      \"PacienteID\": 0,\n      \"TabelaID\": 0,\n      \"Valor\": \"1.526,00\",\n      \"UnidadeID\": 0,\n      \"StaID\": 5,\n      \"TituloItens\": \"Itens da Proposta\",\n      \"TituloOutros\": \"Outras Despesas\",\n      \"TituloPagamento\": \"Forma de Pagamento\",\n      \"sysActive\": 1,\n      \"sysUser\": 105455,\n      \"DataProposta\": \"2022-01-05\",\n      \"Internas\": \"\",\n      \"ObservacoesProposta\": \"\",\n      \"Cabecalho\": \"\",\n      \"InvoiceID\": 2697,\n      \"Desconto\": 0,\n      \"DHUp\": \"2022-01-05 11:08:36\",\n      \"ProfissionalID\": 19,\n      \"ProfissionalExecutanteID\": 0,\n      \"voucher\": null,\n      \"Data\": \"05/01/2022\",\n      \"DataMensal\": \"2022-01-05\",\n      \"QuantidadeItens\": \"1,00\",\n      \"Quantidade\": 1,\n      \"NomeProcedimento\": \"Botox Face\",\n      \"GrupoID\": 3,\n      \"TipoProcedimentoID\": 4,\n      \"ProcedimentoID\": 43,\n      \"NomePaciente\": \"[nome omitido]\",\n      \"Cel1\": \"00000000000\",\n      \"Email1\": \"[e-mail omitido]\",\n      \"OrigemID\": \"0\",\n      \"NumeroInvoice\": 2697,\n      \"UsuarioID\": 105455,\n      \"NomeProfissional\": null,\n      \"EspecialidadeID\": null,\n      \"UsuarioAtendeu\": \"[nome omitido]\",\n      \"DataExecucao\": \"05/01/2022\",\n      \"DataContrato\": \"05/01/2022\",\n      \"Executante\": \"[nome omitido]\",\n      \"Solicitante\": \"[nome omitido]\",\n      \"ExecutanteProposta\": false,\n      \"ProfissionalSolicitanteID\": 19,\n      \"Origem\": \"\",\n      \"NomeUnidade\": \"[unidade omitida]\",\n      \"Nome\": \"[nome omitido]\"\n    },\n    {\n      \"PropostaID\": 991,\n      \"NomeStatus\": \"Executada\",\n      \"PropostaStatusID\": 5,\n      \"id\": 991,\n      \"PacienteID\": 0,\n      \"TabelaID\": 0,\n      \"Valor\": \"1.190,00\",\n      \"UnidadeID\": 0,\n      \"StaID\": 5,\n      \"TituloItens\": \"Itens da Proposta\",\n      \"TituloOutros\": \"Outras Despesas\",\n      \"TituloPagamento\": \"Forma de Pagamento\",\n      \"sysActive\": 1,\n      \"sysUser\": 105455,\n      \"DataProposta\": \"2022-01-05\",\n      \"Internas\": \"\",\n      \"ObservacoesProposta\": \"\",\n      \"Cabecalho\": \"\",\n      \"InvoiceID\": 2709,\n      \"Desconto\": 0,\n      \"DHUp\": \"2022-01-05 16:30:14\",\n      \"ProfissionalID\": 4,\n      \"ProfissionalExecutanteID\": 0,\n      \"voucher\": null,\n      \"Data\": \"05/01/2022\",\n      \"DataMensal\": \"2022-01-05\",\n      \"QuantidadeItens\": \"1,00\",\n      \"Quantidade\": 1,\n      \"NomeProcedimento\": \"Fotona Pálpebra Sup/inf/fox Eyes\",\n      \"GrupoID\": 1,\n      \"TipoProcedimentoID\": 4,\n      \"ProcedimentoID\": 3098,\n      \"NomePaciente\": \"[nome omitido]\",\n      \"Cel1\": \"00000000000\",\n      \"Email1\": \"[e-mail omitido]\",\n      \"OrigemID\": \"0\",\n      \"NumeroInvoice\": 2709,\n      \"UsuarioID\": 105455,\n      \"NomeProfissional\": null,\n      \"EspecialidadeID\": null,\n      \"UsuarioAtendeu\": \"[nome omitido]\",\n      \"DataExecucao\": \"05/01/2022\",\n      \"DataContrato\": \"05/01/2022\",\n      \"Executante\": \"[nome omitido]\",\n      \"Solicitante\": \"[nome omitido]\",\n      \"ExecutanteProposta\": false,\n      \"ProfissionalSolicitanteID\": 4,\n      \"Origem\": \"\",\n      \"NomeUnidade\": \"[unidade omitida]\",\n      \"Nome\": \"[nome omitido]\"\n    },\n    {\n      \"PropostaID\": 996,\n      \"NomeStatus\": \"Executada\",\n      \"PropostaStatusID\": 5,\n      \"id\": 996,\n      \"PacienteID\": 0,\n      \"TabelaID\": 0,\n      \"Valor\": \"680,00\",\n      \"UnidadeID\": 0,\n      \"StaID\": 5,\n      \"TituloItens\": \"Itens da Proposta\",\n      \"TituloOutros\": \"Outras Despesas\",\n      \"TituloPagamento\": \"Forma de Pagamento\",\n      \"sysActive\": 1,\n      \"sysUser\": 105455,\n      \"DataProposta\": \"2022-01-06\",\n      \"Internas\": \"\",\n      \"ObservacoesProposta\": \"\",\n      \"Cabecalho\": \"\",\n      \"InvoiceID\": 2726,\n      \"Desconto\": 0,\n      \"DHUp\": \"2022-01-06 19:28:37\",\n      \"ProfissionalID\": 17,\n      \"ProfissionalExecutanteID\": 0,\n      \"voucher\": null,\n      \"Data\": \"06/01/2022\",\n      \"DataMensal\": \"2022-01-06\",\n      \"QuantidadeItens\": \"1,00\",\n      \"Quantidade\": 1,\n      \"NomeProcedimento\": \"Acroma Face\",\n      \"GrupoID\": 0,\n      \"TipoProcedimentoID\": 4,\n      \"ProcedimentoID\": 2304,\n      \"NomePaciente\": \"[nome omitido]\",\n      \"Cel1\": \"00000000000\",\n      \"Email1\": \"[e-mail omitido]\",\n      \"OrigemID\": \"0\",\n      \"NumeroInvoice\": 2726,\n      \"UsuarioID\": 105455,\n      \"NomeProfissional\": null,\n      \"EspecialidadeID\": null,\n      \"UsuarioAtendeu\": \"[nome omitido]\",\n      \"DataExecucao\": \"06/01/2022\",\n      \"DataContrato\": \"06/01/2022\",\n      \"Executante\": \"[nome omitido]\",\n      \"Solicitante\": \"[nome omitido]\",\n      \"ExecutanteProposta\": false,\n      \"ProfissionalSolicitanteID\": 17,\n      \"Origem\": \"\",\n      \"NomeUnidade\": \"[unidade omitida]\",\n      \"Nome\": \"[nome omitido]\"\n    }\n  ]\n}"
+       }
+      },
+      {
+       "titulo": "Gerar relatório de agendamentos"
+      }
+     ]
+    }
+   ],
+   "id": "relatorios"
+  },
+  {
+   "nome": "Migrations",
+   "endpoints": [
+    {
+     "id": "get-migrate",
+     "nome": "migrate",
+     "metodo": "GET",
+     "observacoes": [
+      "A fonte lista este item sem URL, parâmetros ou exemplos."
+     ],
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "migrations"
+  },
+  {
+   "nome": "Geral",
+   "endpoints": [
+    {
+     "id": "get-api-status",
+     "nome": "API Status",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/status",
+     "descricao": "<p>Exibe o status da API.</p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Retornar o status da API",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "mascarado": false,
+        "conteudo": "OK",
+        "linguagem": "texto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-documentacao",
+     "nome": "Documentação",
+     "metodo": "GET",
+     "url": "https://api.feegow.com/v1/api/documentation",
+     "descricao": "<p>Exibe a documentação da API.</p>",
+     "headers": [
+      {
+       "nome": "X-Access-Token",
+       "valor": "<token>",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "Retornar a documentação da API",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "mascarado": true,
+        "reduzido": 142193,
+        "conteudo": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta content=\"IE=edge,chrome=1\" http-equiv=\"X-UA-Compatible\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\"><title>API Feegow v.1.0</title><style>\n    </style><link rel=\"stylesheet\" media=\"screen\" href=\"pub/css/screen.css\"><link rel=\"stylesheet\" media=\"print\" href=\"pub/css/print.css\"><link rel=\"stylesheet\" media=\"screen\" href=\"pub/css/darkula.css\"><script src=\"source/javascripts/lib/_jquery.js\"></script><script src=\"source/javascripts/lib/_energize.js\"></script><script src=\"source/javascripts/app/_lang.js\"></script><script src=\"source/javascripts/app/_toc.js\"></script><script type=\"text/javascript\">\n$(function() {\n  loadToc($('#toc'), '.toc-link', '.toc-list-h2, .toc-list-h3, .toc-list-h4, .toc-list-h5, .toc-list-h6', 10);\n  setupLanguages($('body').data('languages'));\n  $('.content').imagesLoaded( function() {\n    recacheHeights();\n    refreshToc();\n  });\n});\n\nwindow.onpopstate = function() {\n  activateLanguage(getLanguageFromQueryString());\n};\n</script><meta name=\"theme-color\" content=\"#F3F7F9\" />\n\n  </head><body data-languages=\"[&quot;http&quot;]\"><a href=\"#\" id=\"nav-button\"><span>\n        NAV\n        <img src=\"source/images/navbar.png\" class=\"undefined\" alt=\"Navigation\">\n      </span>\n    </a><div class=\"toc-wrapper\"><img src=\"source/images/logo.png\" class=\"logo\" alt=\"Logo\"><div class=\"lang-selector\"><a href=\"#\" data-language-name=\"http\">HTTP</a></div><div id=\"toc\" class=\"toc-list-h1\"><ul class=\"toc-list-h1\"><li><a href=\"#autorização\" class=\"toc-h1 toc-link\" data-title=\"Autorização\">Autorização</a></li><li><a href=\"#company\" class=\"toc-h1 toc-link\" data-title=\"Empresa\">Empresa</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-unidades\" class=\"toc-h2 toc-link\" data-title=\"Listar unidades\">Listar unidades</a></li><li><a href=\"#listar-locais\" class=\"toc-h2 toc-link\" data-title=\"Listar locais\">Listar locais</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#reports\" class=\"toc-h1 toc-link\" data-title=\"Relatórios\">Relatórios</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-relatórios\" class=\"toc-h2 toc-link\" data-title=\"Listar relatórios\">Listar relatórios</a></li><li><a href=\"#gerar-relatório\" class=\"toc-h2 toc-link\" data-title=\"Gerar Relatório\">Gerar Relatório</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#professional\" class=\"toc-h1 toc-link\" data-title=\"Profissionais\">Profissionais</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-profissionais\" class=\"toc-h2 toc-link\" data-title=\"Listar profissionais\">Listar profissionais</a></li><li><a href=\"#informações-e-especialidades\" class=\"toc-h2 toc-link\" data-title=\"Informações e Especialidades\">Informações e Especialidades</a></li><li><a href=\"#convênios-aceitos\" class=\"toc-h2 toc-link\" data-title=\"Convênios aceitos\">Convênios aceitos</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#patient\" class=\"toc-h1 toc-link\" data-title=\"Pacientes\">Pacientes</a><ul class=\"toc-list-h2\"><li><a href=\"#informações\" class=\"toc-h2 toc-link\" data-title=\"Informações\">Informações</a></li><li><a href=\"#listar-pacientes\" class=\"toc-h2 toc-link\" data-title=\"Listar pacientes\">Listar pacientes</a></li><li><a href=\"#buscar-paciente\" class=\"toc-h2 toc-link\" data-title=\"Buscar paciente\">Buscar paciente</a></li><li><a href=\"#criar-paciente\" class=\"toc-h2 toc-link\" data-title=\"Criar paciente\">Criar paciente</a></li><li><a href=\"#editar-paciente\" class=\"toc-h2 toc-link\" data-title=\"Editar paciente\">Editar paciente</a></li><li><a href=\"#listar-origens\" class=\"toc-h2 toc-link\" data-title=\"Listar origens\">Listar origens</a></li><li><a href=\"#listar-dependentes\" class=\"toc-h2 toc-link\" data-title=\"Listar dependentes\">Listar dependentes</a></li><li><a href=\"#listar-tabelas-particulares\" class=\"toc-h2 toc-link\" data-title=\"Listar tabelas particulares\">Listar tabelas particulares</a></li><li><a href=\"#verificar-eligibilidade-do-paciente\" class=\"toc-h2 toc-link\" data-title=\"Verificar eligibilidade do paciente\">Verificar eligibilidade do paciente</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#specialties\" class=\"toc-h1 toc-link\" data-title=\"Especialidades\">Especialidades</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-especialidades\" class=\"toc-h2 toc-link\" data-title=\"Listar especialidades\">Listar especialidades</a></li><li><a href=\"#listar-especialidade-na-unidade\" class=\"toc-h2 toc-link\" data-title=\"Listar especialidade na unidade\">Listar especialidade na unidade</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#financial\" class=\"toc-h1 toc-link\" data-title=\"Financeiro\">Financeiro</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-fornecedores\" class=\"toc-h2 toc-link\" data-title=\"Listar fornecedores\">Listar fornecedores</a></li><li><a href=\"#informações-do-fornecedor\" class=\"toc-h2 toc-link\" data-title=\"Informações do fornecedor\">Informações do fornecedor</a></li><li><a href=\"#listar-repasses\" class=\"toc-h2 toc-link\" data-title=\"Listar repasses\">Listar repasses</a></li><li><a href=\"#listar-contas\" class=\"toc-h2 toc-link\" data-title=\"Listar contas\">Listar contas</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#procedures\" class=\"toc-h1 toc-link\" data-title=\"Procedimentos\">Procedimentos</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-procedimentos\" class=\"toc-h2 toc-link\" data-title=\"Listar procedimentos\">Listar procedimentos</a></li><li><a href=\"#tipos-de-procedimentos\" class=\"toc-h2 toc-link\" data-title=\"Tipos de procedimentos\">Tipos de procedimentos</a></li>\n                \n              </ul>\n            \n          </li><li><a href=\"#proposals\" class=\"toc-h1 toc-link\" data-title=\"Propostas\">Propostas</a><ul class=\"toc-list-h2\"><li><a href=\"#listar-propostas-por-paciente\" class=\"toc-h2 toc-link\" data-title=\"Listar propostas por paciente\">Listar propostas p\n… [conteúdo truncado]",
+        "linguagem": "html"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "geral"
+  }
+ ]
+}

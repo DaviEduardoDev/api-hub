@@ -1,0 +1,2307 @@
+{
+ "id": "datasigh-web-api",
+ "sistema": "datasigh",
+ "nome": "DataSIGH Web API",
+ "versao": null,
+ "fonte": "https://documenter.getpostman.com/view/10612156/2sA3rwLtY7#e8934b72-c9db-4156-b521-5c8e71b323b4",
+ "origemDosDados": "https://documenter.getpostman.com/api/collections/10612156/2sA3rwLtY7?segregateAuth=true&versionTag=latest",
+ "extraidoEm": "2026-12-28",
+ "urlBase": "{{datasigh-web-ws}}/api/integracao/v1",
+ "descricao": null,
+ "autenticacao": {
+  "descricao": "<p>Header <code>Authorization</code> com o valor representado na fonte por <code>{integration_hash}</code>.</p>",
+  "exemplo": "Authorization: {integration_hash}"
+ },
+ "limitacoes": [
+  "A fonte não descreve o tipo de dado dos parâmetros nem declara quais são obrigatórios.",
+  "Parte dos endpoints não tem exemplo de resposta na fonte.",
+  "O endereço {{datasigh-web-ws}} é uma variável da coleção, sem valor público.",
+  "A fonte lista todos os endpoints sem agrupamento. Os módulos daqui foram formados pelo primeiro trecho do caminho de cada URL."
+ ],
+ "modulos": [
+  {
+   "nome": "agendamento",
+   "endpoints": [
+    {
+     "id": "post-v1-agendamento",
+     "nome": "v1/agendamento",
+     "metodo": "POST",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendamento",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/agendamento?idUnidade=&idProfissional=&idConvenio=&idServico=&horario=&nomePaciente=&cpfPaciente=&celularPaciente=&celularSiglaPaisPaciente=BR",
+     "parametros": [
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Código da unidade.</p>"
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Código do profissional.</p>"
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "descricao": "<p>Código do convênio.</p>"
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Código do serviço.</p>"
+      },
+      {
+       "nome": "horario",
+       "local": "query",
+       "descricao": "<p>Horário da agenda.</p> <ul> <li>Formatos aceitos: \"YYYY-mm-dd H:i\", \"dd/mm/YYYY H:i\", \"YYYYmmdd Hi\".</li> <li>Os segundos podem ser informados, porém serão ignorados.</li> </ul>"
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "exemplo": "Ww8zzM1WlKpiNUTVvyjKkAkhJyorh4ap",
+       "descricao": "<p>Código do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "nomePaciente",
+       "local": "query",
+       "descricao": "<p>Nome do paciente.</p>"
+      },
+      {
+       "nome": "cpfPaciente",
+       "local": "query",
+       "descricao": "<p>CPF do paciente.</p>"
+      },
+      {
+       "nome": "emailPaciente",
+       "local": "query",
+       "descricao": "<p>E-mail do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "celularPaciente",
+       "local": "query",
+       "descricao": "<p>Celular do paciente.</p> <ul> <li>Preferência informar \"DDI+DDD+Número\".</li> <li>Não é necessário formatar para inteiro.</li> </ul>"
+      },
+      {
+       "nome": "sexoPaciente",
+       "local": "query",
+       "descricao": "<p>Sexo do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataNascimentoPaciente",
+       "local": "query",
+       "descricao": "<p>Data de nascimento do paciente.</p> <ul> <li>Formato \"YYYY-mm-dd\" ou \"dd/mm/YYYY\".</li> </ul>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "confirmado",
+       "local": "query",
+       "descricao": "<p>Informa o status de confirmado para o sistema.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "observacao",
+       "local": "query",
+       "descricao": "<p>Campo observação da agenda.</p> <ul> <li>Texto livre.</li> </ul>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "celularSiglaPaisPaciente",
+       "local": "query",
+       "exemplo": "BR"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"idAgendamento\": 642,\n  \"idPaciente\": \"Ww8zzM1WlKpiNUTVvyjKkAkhJyorh4ap\",\n  \"email\": {\n    \"marcacao\": true\n  }\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "post-v1-agendamento-reagendar",
+     "nome": "v1/agendamento/reagendar",
+     "metodo": "POST",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendamento/reagendar",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/agendamento/reagendar?idAgendamento=",
+     "parametros": [
+      {
+       "nome": "idAgendamento",
+       "local": "query",
+       "descricao": "<p>Código do agendamento.</p>"
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "descricao": "<p>Código do convênio.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "horario",
+       "local": "query",
+       "descricao": "<p>Horário da agenda. Formatos aceitos: \"YYYY-mm-dd H:i\", \"dd/mm/YYYY H:i\", \"YYYYmmdd Hi\". OBS: Os segundos podem ser informados, porém serão ignorados.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "confirmado",
+       "local": "query",
+       "descricao": "<p>Informa o status de confirmado para o sistema.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "observacao",
+       "local": "query",
+       "descricao": "<p>Campo observação da agenda. Texto livre.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "delete-v1-agendamento",
+     "nome": "v1/agendamento",
+     "metodo": "DELETE",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendamento",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/agendamento?idAgendamento=",
+     "parametros": [
+      {
+       "nome": "idAgendamento",
+       "local": "query",
+       "descricao": "<p>Código da agenda.</p>"
+      },
+      {
+       "nome": "motivo",
+       "local": "query",
+       "exemplo": "Desistência (via integração)",
+       "descricao": "<p>Texto do motivo. Caso o texto seja informado ao invés do código, será cadastrado automaticamente um novo motivo e associado com esse novo código.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMotivo",
+       "local": "query",
+       "exemplo": "1",
+       "descricao": "<p>Código do motivo.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"status\": true\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-v1-agendamento-motivos-cancelamento",
+     "nome": "v1/agendamento/motivos-cancelamento",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendamento/motivos-cancelamento",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 1,\n    \"nome\": \"ERRO DE AGENDAMENTO\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"CANCELAMENTO\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"Desistência (via integração)\"\n  }\n]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lista-espera",
+     "nome": "v1/lista-espera",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendamento/lista-espera",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/agendamento/lista-espera?horario=2025-05-02 15:00",
+     "parametros": [
+      {
+       "nome": "horario",
+       "local": "query",
+       "exemplo": "2025-05-02 15:00",
+       "descricao": "<p>Horário da agenda. Formatos aceitos: \"YYYY-mm-dd H:i\", \"dd/mm/YYYY H:i\", \"YYYYmmdd Hi\". OBS: Os segundos podem ser informados, porém serão ignorados.</p>"
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idEspecialidade",
+       "local": "query",
+       "descricao": "<p>Código da especialidade.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 1,\n    \"nome\": \"PARTICULAR\",\n    \"tipo\": \"PARTICULAR\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"UNIMED\",\n    \"tipo\": \"\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"VALE\",\n    \"tipo\": \"\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "agendamento"
+  },
+  {
+   "nome": "agendas",
+   "endpoints": [
+    {
+     "id": "get-v1-agendas",
+     "nome": "v1/agendas",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendas",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/agendas?data=2025-06-26",
+     "parametros": [
+      {
+       "nome": "data",
+       "local": "query",
+       "exemplo": "2025-06-26",
+       "descricao": "<p>Data para pesquisa. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd Hi\". Podem ser informadas até 2 datas separadas por virgula.</p>"
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "status",
+       "local": "query",
+       "descricao": "<p>Filtra pelo status da agenda. Obs: Esse campo aceita multi valores, separados por vírgula.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-agendas-marcadas",
+     "nome": "v1/agendas/marcadas",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendas/marcadas",
+     "parametros": [
+      {
+       "nome": "data",
+       "local": "query",
+       "descricao": "<p>Data da agenda. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd Hi\". Podem ser informadas até 3 datas separadas por virgula.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "diasDeAntecedencia",
+       "local": "query",
+       "descricao": "<p>Caso não seja informada uma data, um cálculo de datas será feito utilizando os dias de antecedencia. </p> <p>Exemplo: Utilizando o valor padrão. Caso seja uma quarta-feira, as agendas de quinta-feira serão retornadas. Caso seja sexta-feira, as agendas de sábado e segunda-feira serão retornadas.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"agendas\": [\n    {\n      \"id\": 332,\n      \"data\": \"2024-08-19 10:00:00\",\n      \"convenio\": \"CASSI\",\n      \"servico\": \"Em consultório (no horário normal ou preestabelecido)\",\n      \"especialidade\": \"CARDIOLOGISTA\",\n      \"linkResposta\": \"https://ws.datasigh.com.br/api/integracao/v1/agendas/resposta/332\",\n      \"linkPreparo\": \"\",\n      \"paciente\": {\n        \"id\": 23,\n        \"nome\": \"[nome omitido]\",\n        \"email\": \"\",\n        \"sexo\": \"M\",\n        \"dataNascimento\": \"0000-00-00\",\n        \"celular\": \"5527...\"\n      },\n      \"profissional\": {\n        \"id\": 1,\n        \"nome\": \"[nome omitido]\",\n        \"email\": \"[e-mail omitido]\",\n        \"sexo\": \"M\"\n      },\n      \"unidade\": {\n        \"id\": 7,\n        \"nome\": \"DATASIGH\",\n        \"sigla\": \"\",\n        \"endereco\": \"[endereço omitido]\",\n        \"cidade\": \"Vitória\",\n        \"estado\": \"ES\"\n      }\n    }\n  ],\n  \"datas\": [\n    \"2024-08-19\",\n    \"2024-08-20\"\n  ]\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-v1-agendas-atendidas",
+     "nome": "v1/agendas/atendidas",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendas/atendidas",
+     "parametros": [
+      {
+       "nome": "dataAtendimento",
+       "local": "query",
+       "descricao": "<p>Data da agenda. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd Hi\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "[\n  {\n    \"id\": 522,\n    \"horarioAtendimento\": \"08:00\",\n    \"paciente\": {\n      \"id\": 4,\n      \"nome\": \"[nome omitido]\",\n      \"sexo\": \"\",\n      \"dataNascimento\": \"0000-00-00\",\n      \"email\": \"[e-mail omitido]\",\n      \"celular\": \"279...\"\n    },\n    \"profissional\": {\n      \"id\": 1,\n      \"nome\": \"[nome omitido]\"\n    },\n    \"servico\": {\n      \"id\": 1,\n      \"nome\": \"Em consultório (no horário normal ou preestabelecido)\"\n    },\n    \"unidade\": {\n      \"id\": 1,\n      \"nome\": \"JARDIM CAMBURI MATRIZ\"\n    }\n  }\n]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "post-v1-agendas-resposta-id",
+     "nome": "v1/agendas/resposta/{id}",
+     "metodo": "POST",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agendas/resposta/:id",
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "exemplo": "332"
+      },
+      {
+       "nome": "resposta",
+       "local": "body",
+       "exemplo": "confirm"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"resposta\": \"confirm\"\n}"
+       }
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200 - 1",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"status\": \"processado\",\n  \"respostaIdentificada\": \"confirm\"\n}"
+       }
+      },
+      {
+       "titulo": "200 - \"confirm\"",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"status\": \"processado\",\n  \"respostaIdentificada\": \"confirm\"\n}"
+       }
+      },
+      {
+       "titulo": "200 - Texto do paciente (confirmando)",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"status\": \"processado\",\n  \"respostaIdentificada\": \"confirm\"\n}"
+       }
+      },
+      {
+       "titulo": "200 - Texto do paciente (cancelando)",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"status\": \"ignorado\",\n  \"respostaIdentificada\": \"cancel\"\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "agendas"
+  },
+  {
+   "nome": "agenda",
+   "endpoints": [
+    {
+     "id": "put-v1-agenda",
+     "nome": "v1/agenda",
+     "metodo": "PUT",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/agenda/:id",
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "exemplo": "2050"
+      },
+      {
+       "nome": "situacao",
+       "local": "body",
+       "exemplo": "Confirmado"
+      },
+      {
+       "nome": "observacao",
+       "local": "body",
+       "exemplo": "null"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"situacao\": \"Confirmado\",\n  \"observacao\": null\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "agenda"
+  },
+  {
+   "nome": "convenios",
+   "endpoints": [
+    {
+     "id": "get-v1-convenios",
+     "nome": "v1/convenios",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/convenios",
+     "parametros": [
+      {
+       "nome": "honorarios",
+       "local": "query",
+       "descricao": "<p>Inclui os honorários de cada convênio.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 1,\n    \"nome\": \"PARTICULAR\",\n    \"tipo\": \"PARTICULAR\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"UNIMED\",\n    \"tipo\": \"\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"VALE\",\n    \"tipo\": \"\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "convenios"
+  },
+  {
+   "nome": "especialidades",
+   "endpoints": [
+    {
+     "id": "get-v1-especialidades",
+     "nome": "v1/especialidades",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/especialidades",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 6,\n    \"nome\": \"CLINICO GERAL\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"DERMATOLOGIA\"\n  },\n  {\n    \"id\": 4,\n    \"nome\": \"ENDOCRINOLOGIA\"\n  },\n  {\n    \"id\": 8,\n    \"nome\": \"GINECOLOGISTA\"\n  },\n  {\n    \"id\": 10,\n    \"nome\": \"NUTRICIONISTA\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"NUTROLOGO\"\n  },\n  {\n    \"id\": 9,\n    \"nome\": \"ORTOPEDISTA\"\n  },\n  {\n    \"id\": 7,\n    \"nome\": \"RADIOLOGISTA\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "especialidades"
+  },
+  {
+   "nome": "feriados",
+   "endpoints": [
+    {
+     "id": "get-v1-feriados",
+     "nome": "v1/feriados",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/feriados",
+     "parametros": [
+      {
+       "nome": "formato",
+       "local": "query",
+       "descricao": "<p>Formato da data. Valores: 'd/m/y' | 'y-m-d'.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "data",
+       "local": "query",
+       "descricao": "<p>Data para verificar se é feriado na organização. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 1,\n    \"nome\": \"PARTICULAR\",\n    \"tipo\": \"PARTICULAR\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"UNIMED\",\n    \"tipo\": \"\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"VALE\",\n    \"tipo\": \"\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "feriados"
+  },
+  {
+   "nome": "horarios",
+   "endpoints": [
+    {
+     "id": "get-v1-horarios",
+     "nome": "v1/horarios",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/horarios",
+     "parametros": [
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idEspecialidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da especialidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "urgencia",
+       "local": "query",
+       "descricao": "<p>Exibe somente os horários mais próximos da data atual.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "modoExibicao",
+       "local": "query",
+       "descricao": "<p>Altera a estrutura do json de retorno.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "amb",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código amb.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "modoExibicao = 0",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"idProfissional\": 6,\n    \"idUnidade\": 1,\n    \"observacao\": \"\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Terça-feira\",\n    \"data\": \"23/04/2024\",\n    \"hora\": \"08:00\"\n  },\n  {\n    \"idProfissional\": 6,\n    \"idUnidade\": 1,\n    \"observacao\": \"\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Terça-feira\",\n    \"data\": \"23/04/2024\",\n    \"hora\": \"08:30\"\n  },\n  {\n    \"idProfissional\": 6,\n    \"idUnidade\": 1,\n    \"observacao\": \"\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Terça-feira\",\n    \"data\": \"23/04/2024\",\n    \"hora\": \"09:00\"\n  }\n]"
+       }
+      },
+      {
+       "titulo": "modoExibicao = 1",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"data\": \"23/04/2024\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Terça-feira\",\n    \"horarios\": [\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"08:30\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"09:00\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"09:30\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"10:00\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"10:30\"\n      }\n    ]\n  },\n  {\n    \"data\": \"24/04/2024\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Quarta-feira\",\n    \"horarios\": [\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"08:30\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"09:00\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"09:30\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"10:00\"\n      },\n      {\n        \"idProfissional\": 6,\n        \"idUnidade\": 1,\n        \"observacao\": \"\",\n        \"hora\": \"10:30\"\n      }\n    ]\n  }\n]"
+       }
+      },
+      {
+       "titulo": "modoExibicao = 2",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"data\": \"23/04/2024\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Terça-feira\",\n    \"horarios\": [\n      {\n        \"idProfissional\": 6,\n        \"nomeProfissional\": \"LOREM IPSUM 8\",\n        \"horarios\": [\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"\",\n            \"hora\": \"09:00\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"\",\n            \"hora\": \"09:30\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"\",\n            \"hora\": \"10:00\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"\",\n            \"hora\": \"10:30\"\n          }\n        ]\n      }\n    ]\n  },\n  {\n    \"data\": \"24/04/2024\",\n    \"mes\": \"Abril\",\n    \"diaSemana\": \"Quarta-feira\",\n    \"horarios\": [\n      {\n        \"idProfissional\": 6,\n        \"nomeProfissional\": \"LOREM IPSUM 8\",\n        \"horarios\": [\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"Favor utilizar máscara.\",\n            \"hora\": \"09:00\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"Favor utilizar máscara.\",\n            \"hora\": \"09:30\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"Favor utilizar máscara.\",\n            \"hora\": \"10:00\"\n          },\n          {\n            \"idUnidade\": 1,\n            \"observacao\": \"Favor utilizar máscara.\",\n            \"hora\": \"10:30\"\n          }\n        ]\n      }\n    ]\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "horarios"
+  },
+  {
+   "nome": "pacientes",
+   "endpoints": [
+    {
+     "id": "get-v1-pacientes",
+     "nome": "v1/pacientes",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/pacientes",
+     "parametros": [
+      {
+       "nome": "dataNascimento",
+       "local": "query",
+       "descricao": "<p>Filtra pela data de nascimento. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataNascimentoMinima",
+       "local": "query",
+       "descricao": "<p>Filtra pela data de nascimento. Requer que a dataNascimentoMaxima seja informada. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataNascimentoMaxima",
+       "local": "query",
+       "descricao": "<p>Filtra pela data de nascimento. Requer que a dataNascimentoMinima seja informada. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idade",
+       "local": "query",
+       "descricao": "<p>Filtra pela idade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idadeMinima",
+       "local": "query",
+       "descricao": "<p>Filtra pela idade mínima.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idadeMaxima",
+       "local": "query",
+       "descricao": "<p>Filtra pela idade máxima.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataCadastro",
+       "local": "query",
+       "descricao": "<p>Filtra pela data de cadastro. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataAtendimento",
+       "local": "query",
+       "descricao": "<p>Filtra pela data de atendimento. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd\".</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "nomePaciente",
+       "local": "query",
+       "descricao": "<p>Filtra pelo nome do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "sexoPaciente",
+       "local": "query",
+       "descricao": "<p>Filtra pelo sexo do paciente. Possíveis valores: \"masculino, feminino, m, f, male, female\".</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "idades",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "[\n  {\n    \"id\": 4,\n    \"nome\": \"[nome omitido]\",\n    \"sexo\": \"M\",\n    \"email\": \"[e-mail omitido]\",\n    \"celular\": \"279...\",\n    \"dataNascimento\": \"0000-00-00\",\n    \"idade\": 28,\n    \"dataCadastro\": \"2023-11-10 18:45:29\"\n  },\n  {\n    \"id\": 28,\n    \"nome\": \"DATASIGH TESTE\",\n    \"sexo\": \"F\",\n    \"email\": \"[e-mail omitido]\",\n    \"celular\": \"279...\",\n    \"dataNascimento\": \"0000-00-00\",\n    \"idade\": 25,\n    \"dataCadastro\": \"2024-03-06 20:14:32\"\n  },\n  {\n    \"id\": 23,\n    \"nome\": \"[nome omitido]\",\n    \"sexo\": \"M\",\n    \"email\": \"\",\n    \"celular\": \"279...\",\n    \"dataNascimento\": \"0000-00-00\",\n    \"idade\": 25,\n    \"dataCadastro\": \"2024-02-27 19:19:20\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "pacientes"
+  },
+  {
+   "nome": "paciente",
+   "endpoints": [
+    {
+     "id": "get-v1-paciente-id",
+     "nome": "v1/paciente/{id}",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/paciente/:id",
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "exemplo": "7"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "{\n  \"id\": 7,\n  \"nome\": \"\",\n  \"cpf\": \"\",\n  \"sexo\": \"M\",\n  \"altura\": 0,\n  \"peso\": 0,\n  \"dataNascimento\": \"0000-00-00\",\n  \"dataObito\": \"\",\n  \"prontuarios\": [\n    {\n      \"id\": 2,\n      \"data\": \"2023-12-18 08:57:37\",\n      \"arquivo\": \"\",\n      \"texto\": \"<p>Paciente teste&nbsp;</p>\",\n      \"profissional\": {\n        \"id\": 1,\n        \"nome\": \"Dr. Exemplo\"\n      }\n    },\n    {\n      \"id\": 426,\n      \"data\": \"2026-03-05 17:47:27\",\n      \"arquivo\": \"\",\n      \"texto\": \"<h2>Prescrição para óculos</h2>\\n        <h3>Refração Estática</h3>\\n        <figure class=\\\"table\\\">\\n        <table >\\n            <tr>\\n                <td><b></b></td>\\n                <td><b>Esférico</b></td>\\n                <td><b>Cilíndrico</b></td>\\n                <td><b>Eixo</b></td>\\n                <td><b>DNP</b></td>\\n                <td><b>DP</b></td>\\n            </tr>\\n            <tr>\\n                <td><b>O.D:</b></td>\\n                <td>0</td>\\n                <td>0</td>\\n                <td>0</td>\\n                <td>0</td>\\n                <td rowspan=\\\"2\\\">0</td>\\n            </tr>\\n            <tr>\\n                <td><b>O.E:</b></td>\\n                <td>0</td>\\n                <td>0</td>\\n                <td>0</td>\\n                <td>0</td>\\n            </tr>\\n        </table>\\n        </figure>\\n\\n        <h3>Refração Dinâmica</h3>\\n        <figure class=\\\"table\\\">\\n        <table>\\n            <tr>\\n                <td><b></b></td>\\n                <td><b>Esférico</b></td>\\n                <td><b>Cilíndrico</b></td>\\n                <td><b>Eixo</b></td>\\n                <td><b>DNP</b></td>\\n                <td><b>DP</b></td>\\n            </tr>\\n            <tr>\\n                <td><b>O.D:</b></td>\\n                <td>9</td>\\n                <td>-10.75</td>\\n                <td>90</td>\\n                <td>32</td>\\n                <td rowspan=\\\"2\\\">0</td>\\n            </tr>\\n            <tr>\\n                <td><b>O.E:</b></td>\\n                <td>30</td>\\n                <td>30</td>\\n                <td>180</td>\\n                <td>40</td>\\n            </tr>\\n        </table>\\n        </figure>\\n\\n        <h3>Adição para perto:  0</h3>\\n     \\n\\n <figure class=\\\"table\\\">\\n<table>\\n    <tr>\\n        <td><b>HDA:</b></td>\\n        <td></td>\\n        <td><b>Tonometria:</b></td>\\n        <td></td>\\n    </tr>\\n    <tr>\\n        <td><b>Queixas:</b></td>\\n        <td></td>\\n        <td><b>Gonioscopia:</b></td>\\n        <td></td>\\n    </tr>\\n    <tr>\\n        <td><b>Fundo de olho:</b></td>\\n        <td></td>\\n        <td><b>Biomicroscopia:</b></td>\\n        <td></td>\\n    </tr>\\n    <tr>\\n        <td><b>Curva:</b></td>\\n        <td></td>\\n        <td><b>Medicação:</b></td>\\n        <td></td>\\n    </tr>\\n    <tr>\\n        <td colspan=\\\"4\\\"><b>Outras condutas:</b> </td>\\n    </tr>\\n</table>\\n        </figure>\\n\\n<h3 >Receita de óculos</h3>\\n <figure class=\\\"table\\\">\\n<table>\\n    <tr>\\n        <td><b></b></td>\\n        <td><b>Esférico</b></td>\\n        <td><b>Cilíndrico</b></td>\\n        <td><b>Eixo</b></td>\\n        <td><b>AV</b></td>\\n        <td><b>DP/DNP</b></td>\\n    </tr>\\n    <tr>\\n        <td><b>O.D:</b></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n    </tr>\\n    <tr>\\n        <td><b>O.E:</b></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n        <td></td>\\n    </tr>\\n</table>\\n </figure>\\n<p ><b>Adição:</b> </p>\\n        <h3>Anotações</h3>\\n        <p></p>\",\n      \"profissional\": {\n        \"id\": 2,\n        \"nome\": \"Dr. Exemplo 2\"\n      }\n    }\n  ]\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "paciente"
+  },
+  {
+   "nome": "profissionais",
+   "endpoints": [
+    {
+     "id": "get-v1-profissionais",
+     "nome": "v1/profissionais",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/profissionais",
+     "parametros": [
+      {
+       "nome": "idEspecialidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da especialidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do convênio.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "amb",
+       "local": "query",
+       "exemplo": "10101012",
+       "descricao": "<p>Filtra pelo código do AMB do serviço.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 2,\n    \"nome\": \"LOREM IPSUM\",\n    \"especialidades\": [\n      3,\n      4\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 10,\n    \"nome\": \"LOREM IPSUM 2\",\n    \"especialidades\": [\n      10\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 9,\n    \"nome\": \"LOREM IPSUM 3\",\n    \"especialidades\": [\n      2\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 7,\n    \"nome\": \"LOREM IPSUM 4\",\n    \"especialidades\": [\n      2\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"LOREM IPSUM 5\",\n    \"especialidades\": [\n      6\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 5,\n    \"nome\": \"LOREM IPSUM 6\",\n    \"especialidades\": [\n      8\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 8,\n    \"nome\": \"LOREM IPSUM 7\",\n    \"especialidades\": [\n      8\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 6,\n    \"nome\": \"LOREM IPSUM 8\",\n    \"especialidades\": [\n      3,\n      9\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  },\n  {\n    \"id\": 4,\n    \"nome\": \"LOREM IPSUM 9\",\n    \"especialidades\": [\n      7\n    ],\n    \"convenios\": [\n      1\n    ],\n    \"unidades\": [\n      1\n    ],\n    \"servicos\": [\n      1\n    ]\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "profissionais"
+  },
+  {
+   "nome": "servicos",
+   "endpoints": [
+    {
+     "id": "get-v1-servicos",
+     "nome": "v1/servicos",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/servicos",
+     "parametros": [
+      {
+       "nome": "valores",
+       "local": "query",
+       "descricao": "<p>Inclui o valor do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do convênio.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "[\n  {\n    \"id\": 6,\n    \"nome\": \"CLINICO GERAL\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"DERMATOLOGIA\"\n  },\n  {\n    \"id\": 4,\n    \"nome\": \"ENDOCRINOLOGIA\"\n  },\n  {\n    \"id\": 8,\n    \"nome\": \"GINECOLOGISTA\"\n  },\n  {\n    \"id\": 10,\n    \"nome\": \"NUTRICIONISTA\"\n  },\n  {\n    \"id\": 3,\n    \"nome\": \"NUTROLOGO\"\n  },\n  {\n    \"id\": 9,\n    \"nome\": \"ORTOPEDISTA\"\n  },\n  {\n    \"id\": 7,\n    \"nome\": \"RADIOLOGISTA\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "servicos"
+  },
+  {
+   "nome": "unidades",
+   "endpoints": [
+    {
+     "id": "get-v1-unidades",
+     "nome": "v1/unidades",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/unidades",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "respostas": [
+      {
+       "titulo": "200",
+       "codigo": "200",
+       "descricao": "OK",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": true,
+        "conteudo": "[\n  {\n    \"id\": 1,\n    \"nome\": \"[nome omitido]\",\n    \"telefone\": \"(00)0000-0000\",\n    \"email\": \"[e-mail omitido]\",\n    \"cep\": \"[endereço omitido]\",\n    \"estado\": \"ES\",\n    \"cidade\": \"Vitória\",\n    \"bairro\": \"[endereço omitido]\",\n    \"endereco\": \"[endereço omitido]\",\n    \"numero\": \"590\",\n    \"mapa\": \"https://www.google.com/maps/place/DataSIGH/@-20.2614925,-40.2716132,15z/data=!4m5!3m4!1s0x0:0x7a295dfa5fbfb2b!8m2!3d-20.2614925!4d-40.2716132?shorturl=1\"\n  },\n  {\n    \"id\": 2,\n    \"nome\": \"[nome omitido]\",\n    \"telefone\": \"\",\n    \"email\": \"\",\n    \"cep\": \"\",\n    \"estado\": \"ES\",\n    \"cidade\": \"Vitória\",\n    \"bairro\": \"[endereço omitido]\",\n    \"endereco\": \"\",\n    \"numero\": \"\",\n    \"mapa\": \"\"\n  }\n]"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "unidades"
+  },
+  {
+   "nome": "usuarios",
+   "endpoints": [
+    {
+     "id": "get-v1-usuarios",
+     "nome": "v1/usuarios",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/usuarios",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/usuarios?status=1",
+     "parametros": [
+      {
+       "nome": "status",
+       "local": "query",
+       "exemplo": "1",
+       "descricao": "<p>Filtra por status.</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "usuarios"
+  },
+  {
+   "nome": "mapa-cirurgico",
+   "endpoints": [
+    {
+     "id": "get-v1-mapa-cirurgico-marcadas",
+     "nome": "v1/mapa-cirurgico/marcadas",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/mapa-cirurgico/marcadas",
+     "parametros": [
+      {
+       "nome": "data",
+       "local": "query",
+       "descricao": "<p>Data para pesquisa. Formatos aceitos: \"YYYY-mm-dd\", \"dd/mm/YYYY\", \"YYYYmmdd Hi\". Podem ser informadas até 2 datas separadas por virgula.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do paciente.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do serviço.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código da unidade.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idProfissional",
+       "local": "query",
+       "descricao": "<p>Filtra pelo código do profissional.</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "diasDeAntecedencia",
+       "local": "query",
+       "exemplo": "1",
+       "descricao": "<p>Caso não seja informada uma data, um cálculo de datas será feito utilizando os dias de antecedencia. Exemplo: Utilizando o valor padrão. Caso seja uma quarta-feira, as agendas de quinta-feira serão retornadas. Caso seja sexta-feira, as agendas de sábado e segunda-feira serão retornadas.</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "put-v1-mapa-cirurgico",
+     "nome": "v1/mapa-cirurgico",
+     "metodo": "PUT",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/mapa-cirurgico/:id",
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "exemplo": "1"
+      },
+      {
+       "nome": "situacao",
+       "local": "body",
+       "exemplo": "Confirmado"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"situacao\": \"Confirmado\"\n}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "post-v1-mapa-cirurgico-resposta-id",
+     "nome": "v1/mapa-cirurgico/resposta/{id}",
+     "metodo": "POST",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/mapa-cirurgico/resposta/:id",
+     "parametros": [
+      {
+       "nome": "id",
+       "local": "path",
+       "exemplo": "1"
+      },
+      {
+       "nome": "resposta",
+       "local": "body",
+       "exemplo": "confirm"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ],
+     "corpo": [
+      {
+       "titulo": "Corpo da requisição",
+       "exemplo": {
+        "linguagem": "json",
+        "mascarado": false,
+        "conteudo": "{\n  \"resposta\": \"confirm\"\n}"
+       }
+      }
+     ]
+    }
+   ],
+   "id": "mapa-cirurgico"
+  },
+  {
+   "nome": "faturas",
+   "endpoints": [
+    {
+     "id": "get-v1-faturas",
+     "nome": "v1/faturas",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/faturas",
+     "parametros": [
+      {
+       "nome": "idFatura",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Fatura</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idFontePagadora",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Fonte Pagadora</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Unidade</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "faturas"
+  },
+  {
+   "nome": "taxa-diaria",
+   "endpoints": [
+    {
+     "id": "get-v1-taxa-diaria-taxa-diaria-convenio",
+     "nome": "v1/taxa-diaria/taxa-diaria-convenio",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/taxa-diaria/taxa-diaria-convenio",
+     "parametros": [
+      {
+       "nome": "idTaxaDiaria",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Taxa Diária</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Convênio</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-taxa-diaria-categorias",
+     "nome": "v1/taxa-diaria/categorias",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/taxa-diaria/categorias",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-taxa-diaria-taxa-diaria",
+     "nome": "v1/taxa-diaria/taxa-diaria",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/taxa-diaria/taxa-diaria",
+     "parametros": [
+      {
+       "nome": "idTaxaDiaria",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Taxa Diária</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCatTaxaDiaria",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Categoria da Taxa Diária</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "taxaDiaria",
+       "local": "query",
+       "exemplo": "\"\"",
+       "descricao": "<p>Nome da Taxa Diária</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "taxa-diaria"
+  },
+  {
+   "nome": "medicamentos",
+   "endpoints": [
+    {
+     "id": "get-v1-medicamentos-medicamentos-convenio",
+     "nome": "v1/medicamentos/medicamentos-convenio",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/medicamentos/medicamentos-convenio",
+     "parametros": [
+      {
+       "nome": "idMedicamento",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Medicamento</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Convênio</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-medicamentos-categoria",
+     "nome": "v1/medicamentos/categoria",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/medicamentos/categorias",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-medicamentos-medicamentos",
+     "nome": "v1/medicamentos/medicamentos",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/medicamentos/medicamentos",
+     "parametros": [
+      {
+       "nome": "idMedicamento",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Medicamento</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCatMedicamento",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Categoria do Medicamento</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dsMedicamento",
+       "local": "query",
+       "descricao": "<p>Nome do Medicamento</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "medicamentos"
+  },
+  {
+   "nome": "materiais",
+   "endpoints": [
+    {
+     "id": "get-v1-materiais-materiais-convenio",
+     "nome": "v1/materiais/materiais-convenio",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/materiais/materiais-convenio",
+     "parametros": [
+      {
+       "nome": "idMaterial",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Material</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Convênio</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-materiais-categorias",
+     "nome": "v1/materiais/categorias",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/materiais/categorias",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-materiais-materiais",
+     "nome": "v1/materiais/materiais",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/materiais/materiais",
+     "parametros": [
+      {
+       "nome": "idMaterial",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Material</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCatMaterial",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Categoria do Material</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dsMaterial",
+       "local": "query",
+       "descricao": "<p>Nome do Material</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "materiais"
+  },
+  {
+   "nome": "servicos-convenio",
+   "endpoints": [
+    {
+     "id": "get-v1-servicos-convenio",
+     "nome": "v1/servicos-convenio",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/servicos-convenio",
+     "parametros": [
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Convênio</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Serviço</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idPorte",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Porte</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idImportacao",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Importação</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "servicos-convenio"
+  },
+  {
+   "nome": "impressos",
+   "endpoints": [
+    {
+     "id": "get-v1-impressos-pacientes",
+     "nome": "v1/impressos/pacientes",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/impressos/pacientes",
+     "parametros": [
+      {
+       "nome": "idImpresso",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Impressão</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMedicor",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Médico Responsável</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Paciente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-impressos-documentos",
+     "nome": "v1/impressos/documentos",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/impressos/documentos",
+     "parametros": [
+      {
+       "nome": "idImpresso",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Impressão</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMedicor",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Médico Responsável</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "impressos"
+  },
+  {
+   "nome": "laudos",
+   "endpoints": [
+    {
+     "id": "get-v1-laudos-laudos-padroes",
+     "nome": "v1/laudos/laudos-padroes",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/laudos/laudos-padroes",
+     "parametros": [
+      {
+       "nome": "IdServico",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Serviço</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-laudos-laudos",
+     "nome": "v1/laudos/laudos",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/laudos/laudos",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/laudos/laudos?dataInicio=&dataFim=",
+     "parametros": [
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Paciente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idLaudo",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Laudo</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMedicor",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Medico Responsável</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMedicos",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Medico Solicitante</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCategoria",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Categoria</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idServico",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Serviço</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dsStatus",
+       "local": "query",
+       "descricao": "<p>Nome do Status do laudo (Contestado, Laudado, 1ª Revisão, 2ª Revisão, Disponível p/ Paciente, Finalizado</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "laudos"
+  },
+  {
+   "nome": "lancamentos",
+   "endpoints": [
+    {
+     "id": "get-v1-lancamentos-medi-lanc-pacote",
+     "nome": "v1/lancamentos/medi-lanc-pacote",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/medi-lanc-pacote",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/medi-lanc-pacote?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-medi-lanc",
+     "nome": "v1/lancamentos/medi-lanc",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/medi-lanc",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/medi-lanc?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-mate-lanc-pacote",
+     "nome": "v1/lancamentos/mate-lanc-pacote",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/mate-lanc-pacote",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/mate-lanc-pacote?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-mate-lanc",
+     "nome": "v1/lancamentos/mate-lanc",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/mate-lanc",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/mate-lanc?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-taxa-lanc-pacote",
+     "nome": "v1/lancamentos/taxa-lanc-pacote",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/taxa-lanc-pacote",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/taxa-lanc-pacote?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-taxa-lanc",
+     "nome": "v1/lancamentos/taxa-lanc",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/taxa-lanc",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/taxa-lanc?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos-serv-lanc",
+     "nome": "v1/lancamentos/serv-lanc",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/serv-lanc",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos/serv-lanc?idLancamento=",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "descricao": "<p>Código do Lançamento</p>"
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-lancamentos",
+     "nome": "v1/lancamentos",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/lancamentos",
+     "parametros": [
+      {
+       "nome": "idLancamento",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Lançamento</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idPaciente",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Paciente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idMedicos",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Medico Solicitante</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idConvenio",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Convênio</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idUnidade",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Unidade</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "lancamentos"
+  },
+  {
+   "nome": "financeiro",
+   "endpoints": [
+    {
+     "id": "get-v1-financeiro-movimento",
+     "nome": "v1/financeiro/movimento",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/movimento",
+     "parametros": [
+      {
+       "nome": "idContaCorrente",
+       "local": "query",
+       "exemplo": "1",
+       "descricao": "<p>Código da Conta Corrente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "situacao",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Situação do movimento (0 = Não compensadas | 1 = Compensados | 2 = Ambos)</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-fonte-pagadora",
+     "nome": "v1/financeiro/fonte-pagadora",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/fonte-pagadora",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-grupo",
+     "nome": "v1/financeiro/grupo",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/grupo",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-conta-corrente",
+     "nome": "v1/financeiro/conta-corrente",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/conta-corrente",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-fornecedores",
+     "nome": "v1/financeiro/fornecedores",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/fornecedores",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-contas-receber-categorias",
+     "nome": "v1/financeiro/contas-receber/categorias",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-receber/categorias",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-contas-pagar-categorias",
+     "nome": "v1/financeiro/contas-pagar/categorias",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-pagar/categorias",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-centro-de-custo",
+     "nome": "v1/financeiro/centro-de-custo",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/centro-de-custo",
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-contas-receber",
+     "nome": "v1/financeiro/contas-receber",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-receber",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-receber?dataInicio=2025-08-08&dataFim=2025-11-08",
+     "parametros": [
+      {
+       "nome": "idContaPagar",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta a Pagar</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCatConta",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta Caixa</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idFontePagadora",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Fonte Pagadora</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idContaCorrente",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta Corrente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "situacao",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Situação das contas (0 = abertas | 1 = fechadas)</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idGrupo",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Grupo</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "centroDeCusto",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código Centro de Custo</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "tipoData",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Tipo da data que irá filtrar (1 = data conclusão | 0 = data previsão)</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "exemplo": "2025-08-08",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "exemplo": "2025-11-08",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      },
+      {
+       "nome": "dsTipo",
+       "local": "query",
+       "exemplo": "\"\"",
+       "descricao": "<p>Nome do Tipo da Conta (boleto, dinheiro, cartão, etc...)</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    },
+    {
+     "id": "get-v1-financeiro-contas-pagar",
+     "nome": "v1/financeiro/contas-pagar",
+     "metodo": "GET",
+     "url": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-pagar",
+     "urlExemplo": "{{datasigh-web-ws}}/api/integracao/v1/financeiro/contas-pagar?dataInicio=2025-08-08&dataFim=2025-11-08",
+     "parametros": [
+      {
+       "nome": "idContaPagar",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta a Pagar</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idCatConta",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta Caixa</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idFornecedor",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Fornecedor</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idContaCorrente",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código da Conta Corrente</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "situacao",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Situação das contas (0 = abertas | 1 = fechadas)</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "idGrupo",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código do Grupo</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "centroDeCusto",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Código Centro de Custo</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "tipoData",
+       "local": "query",
+       "exemplo": "0",
+       "descricao": "<p>Tipo da data que irá filtrar (1 = data conclusão | 0 = data previsão)</p>",
+       "foraDoExemplo": true
+      },
+      {
+       "nome": "dataInicio",
+       "local": "query",
+       "exemplo": "2025-08-08",
+       "descricao": "<p>Data de Ínicio Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      },
+      {
+       "nome": "dataFim",
+       "local": "query",
+       "exemplo": "2025-11-08",
+       "descricao": "<p>Data de Fim Filtro ( Resultados limitados a 500 itens por busca )</p>"
+      },
+      {
+       "nome": "dsTipo",
+       "local": "query",
+       "exemplo": "\"\"",
+       "descricao": "<p>Nome do Tipo da Conta (boleto, dinheiro, cartão, etc...)</p>",
+       "foraDoExemplo": true
+      }
+     ],
+     "headers": [
+      {
+       "nome": "Authorization",
+       "valor": "{integration_hash}",
+       "descricao": "Chave de autorização da requisição."
+      }
+     ]
+    }
+   ],
+   "id": "financeiro"
+  }
+ ]
+}

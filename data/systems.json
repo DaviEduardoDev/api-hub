@@ -1,0 +1,140 @@
+{
+  "sistemas": [
+    {
+      "id": "escallo",
+      "nome": "Escallo",
+      "sigla": "ES",
+      "descricao": "Relatórios de telefonia e chat, campanhas, clientes e notificações da plataforma Escallo.",
+      "documentacoes": [
+        {
+          "id": "escallo-api",
+          "nome": "Escallo API",
+          "arquivo": "escallo/escallo-api.json",
+          "resumo": "Relatórios por POST e GET, campanhas de chat e telefonia, cadastro de clientes, notificação e busca de áudio.",
+          "fonte": "https://documenter.getpostman.com/view/14161534/TVzSiwcU#intro",
+          "formato": "Coleção Postman",
+          "autenticacao": {
+            "descricao": "<p>As requisições da coleção enviam o header <code>Authorization</code> com o prefixo <code>Partner</code> seguido do token. O endpoint <strong>FindAudio</strong> é exceção: o token vai no parâmetro <code>json</code> da URL.</p>",
+            "exemplo": "Authorization: Partner ESCALLO-TOKEN"
+          },
+          "limitacoes": [
+            "A fonte não descreve tipo nem obrigatoriedade dos parâmetros; só traz valores de exemplo.",
+            "ESCALLO-HOST e ESCALLO-TOKEN são marcadores da própria fonte. Substitua pelo endereço e pelo token do ambiente."
+          ],
+          "atualizacao": { "data": "2023-10-11", "tipo": "Data de publicação informada pelo Postman. A coleção pode ter recebido alterações depois disso." }
+        }
+      ]
+    },
+    {
+      "id": "feegow",
+      "nome": "Feegow",
+      "sigla": "FG",
+      "descricao": "Duas documentações independentes da Feegow, com agendamentos, pacientes, profissionais, financeiro e propostas.",
+      "documentacoes": [
+        {
+          "id": "feegow-api-oficial",
+          "nome": "Feegow API Oficial",
+          "arquivo": "feegow/api-oficial.json",
+          "resumo": "Coleção Postman da Feegow. Segundo a fonte, não limita o retorno das requisições e dispensa parâmetros em algumas delas.",
+          "fonte": "https://documenter.getpostman.com/view/15364482/TzK2auKQ#intro",
+          "formato": "Coleção Postman",
+          "autenticacao": {
+            "descricao": "<p>É preciso uma chave de autorização, chamada de <strong>token</strong>, enviada no header <code>x-access-token</code>.</p>",
+            "exemplo": "x-access-token: <token>"
+          },
+          "limitacoes": [
+            "A fonte não informa quais parâmetros são obrigatórios.",
+            "Alguns exemplos da fonte trazem dados de pessoas e tokens de acesso. Esses valores foram mascarados; os nomes dos campos e a estrutura são os originais.",
+            "Respostas muito extensas foram reduzidas aos primeiros itens de cada lista. O tamanho original aparece em cada exemplo."
+          ],
+          "atualizacao": { "data": "2022-04-28", "tipo": "Data de publicação informada pelo Postman. A coleção pode ter recebido alterações depois disso." }
+        },
+        {
+          "id": "feegow-rest-api",
+          "nome": "Feegow REST API",
+          "arquivo": "feegow/rest-api.json",
+          "resumo": "Documentação do site docs.feegow.com, com bloqueios, cartão de benefício, estoque, faturamento, laudos e relatórios.",
+          "fonte": "https://docs.feegow.com/#tipos-de-status",
+          "formato": "Site de documentação",
+          "autenticacao": {
+            "descricao": "<p>É preciso uma chave de autorização, chamada de <strong>token</strong>. O usuário master da licença libera o token pela interface do Feegow Clinic. Envie-o no header <code>x-access-token</code>.</p>",
+            "exemplo": "x-access-token: SEUTOKEN"
+          },
+          "limitacoes": [
+            "A fonte só marca parâmetros opcionais. Quando não há marcação, a obrigatoriedade aparece como não informada.",
+            "Os endpoints de Cartão de Benefício e de Tabelas Privadas usam outros domínios, mostrados na URL de cada um."
+          ],
+          "atualizacao": { "data": "2026-12-21", "tipo": "Última modificação informada pelo servidor da documentação." }
+        }
+      ]
+    },
+    {
+      "id": "totvs",
+      "nome": "TOTVS",
+      "sigla": "TO",
+      "descricao": "API padronizada da TOTVS para o segmento de saúde, disponível no produto RM.",
+      "documentacoes": [
+        {
+          "id": "totvs-appointment",
+          "nome": "TOTVS Appointment API",
+          "nomeCurto": "Appointment API",
+          "arquivo": "totvs/appointment.json",
+          "resumo": "Consulta, inclusão, atualização e exclusão de agendamentos.",
+          "fonte": "https://api.totvs.com.br/apidetails/Appointment_v2_000.json",
+          "formato": "OpenAPI 3.0",
+          "autenticacao": {
+            "descricao": "<p>Header <code>Authorization</code> obrigatório, descrito na fonte como “Cabeçalho usado para autorização das requisições”. O esquema de autenticação não é informado na documentação.</p>"
+          },
+          "limitacoes": [
+            "A fonte define os campos por schema e não traz exemplos de requisição ou resposta. As estruturas mostram o tipo de cada campo no lugar do valor.",
+            "O endereço {{host}} é um marcador da própria fonte."
+          ],
+          "atualizacao": { "data": "2021-11-03", "tipo": "Última alteração do arquivo no repositório público da TOTVS." }
+        }
+      ]
+    },
+    {
+      "id": "datasigh",
+      "nome": "DataSIGH",
+      "sigla": "DS",
+      "descricao": "Duas documentações independentes do DataSIGH, com agendas, pacientes, cadastros, financeiro e lançamentos.",
+      "documentacoes": [
+        {
+          "id": "datasigh-integracao",
+          "nome": "DataSIGH API de Integração",
+          "nomeCurto": "API de Integração",
+          "arquivo": "datasigh/integracao.json",
+          "resumo": "Especificação OpenAPI com permissões por endpoint, paginação e códigos de erro.",
+          "fonte": "https://ws.datasigh.com.br/api/integracao/v1/docs",
+          "formato": "OpenAPI 3.1",
+          "autenticacao": {
+            "descricao": "<p>Header <code>Authorization</code> no formato <code>{chave}:{hash da organização}</code>: 32 caracteres, dois-pontos, 32 caracteres, sem <code>Bearer</code>, espaços ou quebra de linha. Cada endpoint informa a permissão que a chave precisa ter.</p>",
+            "exemplo": "Authorization: {chave}:{hash da organização}"
+          }
+        },
+        {
+          "id": "datasigh-web-api",
+          "nome": "DataSIGH Web API",
+          "nomeCurto": "Web API",
+          "arquivo": "datasigh/web-api.json",
+          "resumo": "Coleção Postman com agendamento, agendas, mapa cirúrgico, financeiro, lançamentos e tabelas de convênio.",
+          "fonte": "https://documenter.getpostman.com/view/10612156/2sA3rwLtY7#e8934b72-c9db-4156-b521-5c8e71b323b4",
+          "formato": "Coleção Postman",
+          "autenticacao": {
+            "descricao": "<p>Header <code>Authorization</code> com o valor representado na fonte por <code>{integration_hash}</code>.</p>",
+            "exemplo": "Authorization: {integration_hash}"
+          },
+          "limitacoes": [
+            "A fonte não descreve o tipo de dado dos parâmetros nem declara quais são obrigatórios.",
+            "Parte dos endpoints não tem exemplo de resposta na fonte.",
+            "O endereço {{datasigh-web-ws}} é uma variável da coleção, sem valor público."
+          ],
+          "atualizacao": { "data": "2024-08-02", "tipo": "Data de publicação informada pelo Postman. A coleção pode ter recebido alterações depois disso." }
+        }
+      ]
+    }
+  ],
+  "atualizacoes": [
+    { "data": "2026-12-28", "titulo": "Primeira carga do portal", "descricao": "Importação das seis documentações a partir das fontes oficiais.", "documentacoes": ["escallo-api", "feegow-api-oficial", "feegow-rest-api", "totvs-appointment", "datasigh-integracao", "datasigh-web-api"] }
+  ]
+}

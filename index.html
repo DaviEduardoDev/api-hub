@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Hub Escallo</title>
+  <meta name="description" content="Central de documentação das APIs usadas nas integrações da Escallo.">
+  <meta name="theme-color" content="#0B1838">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <button class="topo-menu" id="abrir-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="lateral">
+      <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+    </button>
+    <a class="marca" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 16h7m0 0 8-8.5M15 16h9m-9 0 8 8.5" fill="none" stroke="#1877E0" stroke-width="2.6"/><circle cx="7.5" cy="16" r="4.5" fill="#fff"/><circle cx="24" cy="7" r="3.2" fill="#27B9E8"/><circle cx="25.5" cy="16" r="3.2" fill="#27B9E8"/><circle cx="24" cy="25" r="3.2" fill="#27B9E8"/></svg>
+      <span>API Hub <small>Escallo</small></span>
+    </a>
+    <div class="busca" id="busca-global" role="search">
+      <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg>
+      <input id="campo-busca" type="search" placeholder="Buscar endpoint, parâmetro ou sistema" aria-label="Pesquisa global" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="lista-busca" aria-autocomplete="list">
+      <kbd>Ctrl K</kbd>
+      <div class="busca-lista" id="lista-busca" role="listbox" aria-label="Resultados" hidden></div>
+    </div>
+    <nav class="topo-nav" aria-label="Principal">
+      <a href="#/" data-rota="inicio">Início</a>
+      <a href="#/favoritos" data-rota="favoritos">Favoritos <span class="conta" id="conta-favoritos" hidden></span></a>
+      <a href="#/atualizacoes" data-rota="atualizacoes">Atualizações</a>
+    </nav>
+  </header>
+
+  <div class="quadro">
+    <aside class="lateral" id="lateral" aria-label="Sistemas e documentações">
+      <nav id="arvore"></nav>
+    </aside>
+    <div class="veu" id="veu" hidden></div>
+    <main id="conteudo" tabindex="-1">
+      <p class="carregando">Carregando as documentações…</p>
+    </main>
+  </div>
+
+  <div class="aviso-copia" id="aviso-copia" role="status" aria-live="polite"></div>
+
+  <noscript><p class="falha">O portal precisa de JavaScript para exibir as documentações.</p></noscript>
+  <script>
+    // Aberto direto do disco, o navegador bloqueia a leitura dos arquivos JSON.
+    if (location.protocol === 'file:') document.getElementById('conteudo').innerHTML =
+      '<div class="falha"><h1>Abra o portal por um servidor</h1><p>O navegador bloqueia a leitura dos dados quando o arquivo é aberto direto do disco. Na pasta do projeto, execute <code>node ferramentas/servir.mjs</code> e acesse <code>http://localhost:8080</code>.</p></div>';
+  </script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
