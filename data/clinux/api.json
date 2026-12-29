@@ -2129,7 +2129,8 @@
           "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaCancelamento",
           "descricao": "<p><code>doListaCancelamento</code>: Motivos de cancelamento, para usar na doAgendaCancelar.</p>",
           "observacoes": [
-            "A fonte não cita parâmetros; o exemplo dela envia o corpo vazio (-d '')."
+            "A fonte não cita parâmetros; o exemplo dela envia o corpo vazio (-d '').",
+            "Se a lista trouxer motivos, o cd_motivo passa a ser obrigatório na doAgendaCancelar. Regra validada na prática; o guia do Clinux não a informa."
           ],
           "headers": [
             {
@@ -2166,7 +2167,7 @@
             {
               "nome": "cd_motivo",
               "local": "body",
-              "descricao": "Devolvido pela doListaCancelamento."
+              "descricao": "Devolvido pela doListaCancelamento. Obrigatório quando a clínica tem motivos cadastrados (observação do portal)."
             }
           ],
           "headers": [
@@ -2191,7 +2192,10 @@
               "descricao": "Resultado do cancelamento."
             }
           ],
-          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaCancelar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'cd_motivo=<cd_motivo>'"
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaCancelar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'cd_motivo=<cd_motivo>'",
+          "observacoes": [
+            "O cd_motivo é obrigatório quando a clínica tem motivos de cancelamento cadastrados. O guia do Clinux não informa essa regra; ela foi validada na prática. Consulte a doListaCancelamento antes de cancelar."
+          ]
         },
         {
           "id": "do-agenda-exame",

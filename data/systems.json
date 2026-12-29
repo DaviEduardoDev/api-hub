@@ -154,6 +154,7 @@
     }
   ],
   "atualizacoes": [
+    { "data": "2026-12-29", "titulo": "Clinux: motivo do cancelamento", "descricao": "Observação sobre quando o cd_motivo é obrigatório na doAgendaCancelar.", "documentacoes": ["clinux-api"] },
     { "data": "2026-12-29", "titulo": "Inclusão do Clinux", "descricao": "Nova documentação, a partir do guia de integração em PDF da versão 30982c.", "documentacoes": ["clinux-api"] },
     { "data": "2026-12-28", "titulo": "Primeira carga do portal", "descricao": "Importação das seis documentações a partir das fontes oficiais.", "documentacoes": ["escallo-api", "feegow-api-oficial", "feegow-rest-api", "totvs-appointment", "datasigh-integracao", "datasigh-web-api"] }
   ]
