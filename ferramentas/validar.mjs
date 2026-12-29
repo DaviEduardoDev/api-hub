@@ -19,7 +19,7 @@ const SENSIVEL = [
   ['celular', /\b(?:55)?[1-9][1-9]9[6-9]\d{7}\b/g],
 ];
 // Exemplos que a própria fonte declara como fictícios.
-const FICTICIOS = new Set(['529.982.247-25', '11999999999', '5511999999999']);
+const FICTICIOS = new Set(['529.982.247-25', '11999999999', '5511999999999', '111.222.333-00', '99988877766', '99999999988', 'nome@email.com', 'paciente@operadora.com']);
 
 const cat = await ler('systems.json');
 const ids = new Set();

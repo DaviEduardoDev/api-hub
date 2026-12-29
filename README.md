@@ -13,6 +13,7 @@ O portal só exibe documentação. Ele não executa requisições nem guarda tok
 | DataSIGH | API de Integração | 76 | `data/datasigh/integracao.json` |
 | DataSIGH | Web API | 56 | `data/datasigh/web-api.json` |
 | Clinux | Clinux API | 34 | `data/clinux/api.json` |
+| Animati | NETPACS API Gateway | 153 | `data/animati/netpacs.json` |
 
 ## Abrir no computador
 
@@ -63,9 +64,9 @@ Inclua um item na lista `sistemas` de `data/systems.json`:
 
 ```json
 {
-  "id": "netpacs",
-  "nome": "NetPacs",
-  "sigla": "NP",
+  "id": "novo-sistema",
+  "nome": "Novo Sistema",
+  "sigla": "NS",
   "descricao": "Descrição curta do sistema.",
   "documentacoes": []
 }
@@ -79,10 +80,10 @@ O sistema já aparece no menu, com o aviso de que ainda não há documentação.
 
 ```json
 {
-  "id": "netpacs-api",
-  "nome": "NetPacs API",
+  "id": "novo-sistema-api",
+  "nome": "Novo Sistema API",
   "nomeCurto": "API",
-  "arquivo": "netpacs/api.json",
+  "arquivo": "novo-sistema/api.json",
   "resumo": "Frase sobre o que a documentação cobre.",
   "fonte": "https://endereco-da-fonte-oficial",
   "formato": "Coleção Postman",
@@ -94,13 +95,13 @@ Sem data conhecida, remova `atualizacao`; o portal mostra "Não informado na doc
 
 Se a fonte não tiver link público (um PDF, por exemplo), use `"fonte": null` e descreva-a em `"fonteDescricao"`. O botão da fonte original deixa de aparecer.
 
-2. Crie `data/netpacs/api.json`:
+2. Crie `data/novo-sistema/api.json`:
 
 ```json
 {
-  "id": "netpacs-api",
+  "id": "novo-sistema-api",
   "urlBase": "https://servidor/api",
-  "nome": "NetPacs API",
+  "nome": "Novo Sistema API",
   "versao": null,
   "extraidoEm": "2026-12-28",
   "descricao": "<p>Descrição geral.</p>",
@@ -159,12 +160,21 @@ Inclua um item em `endpoints`, dentro do módulo. Só `id`, `nome` e `metodo` s�
 
 **À mão:** edite o arquivo da documentação, ajuste `extraidoEm` e a `atualizacao` em `systems.json`, e registre em `atualizacoes`.
 
-**Pela fonte oficial:** as seis documentações iniciais podem ser extraídas de novo (a do Clinux veio de um PDF e é editada à mão):
+**Pela fonte oficial:** todas as documentações podem ser extraídas de novo, menos a do Clinux, que veio de um PDF e é editada à mão:
 
 ```
 node ferramentas/extrair.mjs                    todas
 node ferramentas/extrair.mjs feegow-rest-api    apenas uma
 ```
+
+A NETPACS não tem um endereço único. Informe o de um cliente antes de extrair (PowerShell):
+
+```
+$env:NETPACS_URL = 'https://servidor-do-cliente/api-gateway'
+node ferramentas/extrair.mjs netpacs-api
+```
+
+O endereço serve só para baixar a especificação e não é gravado nos arquivos. Não o escreva no código nem nos dados: o repositório é público.
 
 > A extração regrava o arquivo inteiro. Edições feitas à mão nele são perdidas.
 
@@ -213,6 +223,7 @@ Todos os caminhos são relativos e a navegação usa `#/`, então o portal funci
 - **DataSIGH API de Integração:** a fonte não publica data de atualização.
 - **DataSIGH Web API:** não descreve tipos, e parte dos endpoints não tem exemplo de resposta. A fonte não tem módulos; o agrupamento foi feito pelo caminho da URL.
 - **Clinux API:** a fonte é um PDF sem link público. Não informa tipos, e só as rotas de login e de versão têm exemplo de resposta. A rota `getToken` não tem seção própria no guia; os dados vêm do exemplo da `doJsonDownload`.
+- **NETPACS API Gateway:** o endereço muda por cliente, então não há link da fonte. A especificação não descreve as respostas nem o formato do token, e a versão pode variar entre clientes.
 
 ## Licenças de terceiros
 

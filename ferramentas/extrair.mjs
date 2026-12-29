@@ -5,6 +5,10 @@
  *   node ferramentas/extrair.mjs                    todas as documentações
  *   node ferramentas/extrair.mjs feegow-rest-api    apenas uma
  *
+ * A NETPACS não tem endereço público único: cada cliente tem o seu. Informe-o na
+ * variável de ambiente NETPACS_URL (ex.: https://servidor/api-gateway). Ele é
+ * usado só para baixar a especificação e nunca é gravado nos arquivos.
+ *
  * ATENÇÃO: o arquivo da documentação é regravado por inteiro. Edições manuais
  * feitas nele são perdidas. O conteúdo bruto da fonte nunca é salvo em disco.
  */
@@ -26,6 +30,7 @@ const FONTES = {
   'feegow-rest-api': { url: 'https://docs.feegow.com/', ler: lerFeegowRest, opcoes: { urlBase: 'https://api.feegow.com/v1/api', clinico: /Pacientes|Laudos/ } },
   'totvs-appointment': { url: TOTVS, ler: lerOpenApi, opcoes: { mascarar: false } },
   'datasigh-integracao': { url: 'https://ws.datasigh.com.br/api/integracao/v1/docs/openapi', ler: lerOpenApi, opcoes: { mascarar: false } },
+  'netpacs-api': { url: process.env.NETPACS_URL && `${process.env.NETPACS_URL.replace(/\/+$/, '')}/v2/api-docs`, origem: 'https://<endereco>/api-gateway/v2/api-docs', ler: lerSwagger2, opcoes: { urlBase: 'https://<endereco>/api-gateway', limiteId: 80 } },
   'datasigh-web-api': { url: postman(10612156, '2sA3rwLtY7'), ler: lerPostman, opcoes: { urlBase: '{{datasigh-web-ws}}/api/integracao/v1', agruparPorCaminho: true } },
 };
 
@@ -38,12 +43,13 @@ const baixar = async url => {
 /** Remove chaves vazias para manter os arquivos legíveis. */
 const enxugar = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
 
-function atribuirIds(modulos) {
+function atribuirIds(modulos, limite = Infinity) {
   const usados = new Set();
   for (const m of modulos) {
     m.id = slug(m.nome);
     m.endpoints = m.endpoints.map(e => {
       let id = slug(`${e.metodo} ${e.nome}`);
+      if (id.length > limite) id = id.slice(0, limite).replace(/-[^-]*$/, '');
       if (usados.has(id)) id = slug(`${id} ${m.nome}`);
       for (let n = 2, base = id; usados.has(id); n++) id = `${base}-${n}`;
       usados.add(id);
@@ -274,6 +280,7 @@ async function lerOpenApi(bruto, op, urlDoc) {
 
   const tipo = s => s.type === 'array' ? `array<${tipo(achatar(s.items || {}))}>` : [[].concat(s.type || []).join(' | ') || (s.properties ? 'object' : ''), s.format && `(${s.format})`].filter(Boolean).join(' ');
   const mostrar = v => v === undefined ? undefined : typeof v === 'string' ? v : JSON.stringify(v);
+  const curto = v => v?.length > 200 ? `${v.slice(0, 120)}…` : v;
 
   function detalhes(s) {
     const d = [];
@@ -294,7 +301,7 @@ async function lerOpenApi(bruto, op, urlDoc) {
     return Object.entries(s.properties || {}).flatMap(([k, v]) => {
       const p = achatar(v), nome = prefixo ? `${prefixo}.${k}` : k;
       const obrigatorio = lista.includes(k) || p.required === true ? true : p.required === false || Array.isArray(s.required) ? false : undefined;
-      const item = enxugar({ nome, tipo: tipo(p), descricao: markdown(p.description), exemplo: mostrar(p.example), detalhes: detalhes(p) });
+      const item = enxugar({ nome, tipo: tipo(p), descricao: markdown(p.description), exemplo: curto(mostrar(p.example)), detalhes: detalhes(p) });
       if (obrigatorio !== undefined) item.obrigatorio = obrigatorio;
       const filho = p.type === 'array' ? achatar(p.items || {}) : p;
       return [item, ...(filho.properties ? campos(filho, p.type === 'array' ? `${nome}[]` : nome) : [])];
@@ -313,10 +320,11 @@ async function lerOpenApi(bruto, op, urlDoc) {
   function exemploDe(conteudo) {
     const [mime, c] = Object.entries(conteudo || {})[0] || [];
     if (!c) return {};
+    if (/multipart/.test(mime)) return { mime, campos: campos(c.schema), exemplo: { conteudo: Object.keys(c.schema.properties).map(k => `${k}=@<${k}>`).join('\n'), linguagem: 'texto', formulario: true } };
     const direto = c.example ?? Object.values(c.examples || {})[0]?.value ?? achatar(c.schema || {}).example;
     const doSchema = direto === undefined && c.schema && (achatar(c.schema).properties || c.schema.type === 'array');
     const valor = doSchema ? estrutura(c.schema) : direto;
-    return { mime, campos: c.schema ? campos(c.schema) : [], exemplo: valor === undefined ? undefined : enxugar({ conteudo: typeof valor === 'string' ? valor : JSON.stringify(valor, null, 2), linguagem: /json/.test(mime) ? 'json' : 'texto', doSchema: doSchema ? true : undefined }) };
+    return { mime, campos: c.schema ? campos(c.schema) : [], exemplo: valor === undefined ? undefined : enxugar({ conteudo: typeof valor === 'string' ? valor : JSON.stringify(valor, null, 2), linguagem: /json/.test(mime) || typeof valor === 'object' ? 'json' : 'texto', doSchema: doSchema ? true : undefined, mascarado: /\[(nome|e-mail) omitido\]|"0{11}"/.test(JSON.stringify(valor)) || undefined }) };
   }
 
   const auth = Object.values(o.components?.securitySchemes || {})[0];
@@ -335,19 +343,94 @@ async function lerOpenApi(bruto, op, urlDoc) {
     });
     const respostas = Object.entries(r.responses || {}).map(([codigo, x]) => { const ex = exemploDe(x.content); return enxugar({ codigo, titulo: codigo, descricao: textoPuro(markdown(x.description)), exemplo: ex.exemplo, campos: ex.exemplo?.doSchema || !ex.exemplo ? ex.campos : undefined }); });
     const avisos = (r['x-totvs']?.productInformation || []).map(x => ({ tipo: 'nota', texto: escapar(`Produto ${x.product}: ${x.available ? 'disponível' : 'indisponível'}${x.minimalVersion ? `, versão mínima ${x.minimalVersion}` : ''}.${x.note ? ` ${x.note.replace(/\.?$/, '.')}` : ''}`) }));
+    if (r.deprecated) avisos.unshift({ tipo: 'atencao', texto: 'Marcado como obsoleto (deprecated) na fonte.' });
     const obrig = parametros.filter(p => p.local === 'query' && p.obrigatorio);
     const url = urlBase + caminho, tag = r.tags?.[0] || 'Geral';
     if (!modulos.has(tag)) modulos.set(tag, { nome: tag, endpoints: [] });
     modulos.get(tag).endpoints.push(enxugar({
       nome: r.summary || r.operationId || caminho, metodo: metodo.toUpperCase(), url,
       urlExemplo: obrig.length ? `${url}?${obrig.map(p => `${p.nome}=${p.exemplo ?? `{${p.nome}}`}`).join('&')}` : undefined,
-      descricao: markdown(r.description), avisos, headers,
+      descricao: markdown(r.description), autenticacao: r['x-autenticacao'], avisos, headers,
       parametros: [...parametros, ...(corpo.campos || []).map(c => ({ ...c, local: 'body' }))],
       corpo: corpo.exemplo ? [{ titulo: r.requestBody.description || 'Corpo da requisição', exemplo: corpo.exemplo }] : undefined,
       respostas, codigos: respostas.map(x => enxugar({ codigo: x.codigo, descricao: x.descricao ? escapar(x.descricao) : undefined })),
     }));
   }
   return { descricao: markdown(o.info.description), versao: o.info.version, urlBase, modulos: [...modulos.values()], limitacoes: [] };
+}
+
+/* ---------------------------------------------------------------- Swagger 2.0 */
+
+const ACENTOS = { convenio: 'convênio', preco: 'preço', endereco: 'endereço', horario: 'horário', medico: 'médico', prontuario: 'prontuário', situacao: 'situação', integracao: 'integração', dcm: 'DCM', api: 'API', dicom: 'DICOM', print: 'Print', ocr: 'OCR', mevo: 'Mevo' };
+
+const cpfValido = s => {
+  const d = s.replace(/\D/g, ''); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+  const dv = n => { let t = 0; for (let i = 0; i < n; i++) t += d[i] * (n + 1 - i); return (t * 10) % 11 % 10; };
+  return dv(9) === +d[9] && dv(10) === +d[10];
+};
+
+/** Converte o Swagger 2.0 gerado pelo Springfox para OpenAPI 3 e reaproveita a leitura dele. */
+async function lerSwagger2(bruto, op, urlDoc) {
+  // O Springfox grava listas de exemplo com aspas simples, o que invalida o JSON.
+  const o = JSON.parse(bruto.replace(/"example":\[('[^\]]*')\]/g, (_, x) => `"example":[${x.replace(/'([^']*)'/g, '"$1"')}]`));
+
+  // Exemplos com cara de dado real são mascarados; os claramente fictícios ficam como estão.
+  for (const d of Object.values(o.definitions)) for (const [k, p] of Object.entries(d.properties || {})) {
+    if (typeof p.example !== 'string') continue;
+    if (/^(patientName|performingPhysician|referringPhysician|nomeMedicoSolicitante)$/.test(k)) p.example = '[nome omitido]';
+    else if (cpfValido(p.example) && /cpf/i.test(k)) p.example = '00000000000';
+    else p.example = p.example.replace(/[\w.+-]+@animati\.com/, '[e-mail omitido]').replace(/(m[ée]dico) [A-ZÀ-Ú]\S+ [A-ZÀ-Ú]\S+/, '$1 [nome omitido]');
+  }
+  // Lista genérica do Spring com todos os códigos HTTP; não descreve esta API.
+  delete o.definitions.ResponseEntity?.properties.statusCode?.enum;
+
+  const nomeModulo = tag => { const t = tag.replace(/-controller$/, '').split('-').map(p => ACENTOS[p] || p).join(' '); return t[0].toUpperCase() + t.slice(1); };
+
+  function descricao(r) {
+    const d = (r.description || '').trim();
+    if (!d.startsWith('Para filtrar os resultados')) return d;
+    const operadores = [...d.matchAll(/^[A-Z_]+\("(\w+)","([^"]+)"\)$/gm)].map(([, a, b]) => a === b ? `\`${a}\`` : `\`${a}\` (${b})`).join(', ');
+    const [, um, varios] = /Ex: (\S+:1)Também[\s\S]*?pipe: (\S+?)\.?$/.exec(d);
+    return `Para filtrar os resultados da consulta, a sintaxe é \`nome_do_campo=operador:valor\`. Operadores: ${operadores}.\n\nEx.: \`${um}\`. Também é possível incluir mais de um operador para o mesmo campo utilizando pipe: \`${varios}\`.`;
+  }
+
+  /** Separa "Ex: valor" do fim da descrição do parâmetro. */
+  function comExemplo(p) {
+    const m = /^([\s\S]*?)\s*\n\s*Ex(?:emplo)?\s*:\s*([^\n]+?)\s*$/i.exec(p.description || '');
+    if (!m || /\.\.\.| ou /.test(m[2])) return { description: p.description?.replace(/ *\n */g, '\n'), example: p['x-example'] };
+    return { description: m[1], example: p['x-example'] ?? m[2].replace(/^\?\w+=/, '') };
+  }
+
+  const semSchema = p => { const { type, format, items, default: padrao, enum: valores } = p; return { type, format, items, default: padrao, enum: valores }; };
+  const paths = {};
+  for (const [caminho, item] of Object.entries(o.paths)) for (const [metodo, r] of Object.entries(item)) {
+    const ps = r.parameters || [], corpo = ps.find(p => p.in === 'body'), form = ps.filter(p => p.in === 'formData');
+    let nome = r.summary.replace(/\s+/g, ' ').trim(), desc = descricao(r);
+    if (nome.length > 110 && nome.includes(', ')) { desc ||= `${nome}.`; nome = nome.split(', ')[0]; }
+    (paths[caminho] ??= {})[metodo] = {
+      tags: [nomeModulo(r.tags[0])], summary: nome, description: desc, deprecated: r.deprecated,
+      ...(caminho.includes('{Authorization}') && { 'x-autenticacao': 'O valor vai no próprio caminho da URL, no parâmetro Authorization.' }),
+      parameters: ps.filter(p => !['body', 'formData'].includes(p.in)).map(p => ({ name: p.name, in: p.in, required: p.required, schema: semSchema(p), ...comExemplo(p) })),
+      ...(corpo && { requestBody: { content: { [r.consumes?.[0] || 'application/json']: { schema: corpo.schema } } } }),
+      ...(form.length && { requestBody: { content: { 'multipart/form-data': { schema: { type: 'object', required: form.filter(p => p.required).map(p => p.name), properties: Object.fromEntries(form.map(p => [p.name, { type: p.type }])) } } } } }),
+      responses: Object.fromEntries(Object.entries(r.responses).map(([c, x]) => [c, { description: x.description, ...(x.schema && { content: { [r.produces?.[0] || '*/*']: { schema: x.schema } } }) }])),
+    };
+  }
+
+  const r = await lerOpenApi(JSON.stringify({ info: { description: o.info.description, version: o.info.version }, servers: [{ url: op.urlBase }], paths, definitions: o.definitions }), op, urlDoc);
+  r.modulos.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  r.limitacoes.push(`Extraída de um ambiente com a versão ${o.info.version}. Clientes com outra versão podem ter endpoints diferentes; confira no Swagger do próprio cliente.`);
+  r.guias = [{
+    titulo: 'Filtros, paginação e ordenação',
+    texto: '<p>As consultas que aceitam filtros usam a sintaxe <code>nome_do_campo=operador:valor</code>. Ex.: <code>?id_empresa=eq:1</code>.</p><p>Também é possível incluir mais de um operador para o mesmo campo utilizando pipe: <code>?data=gt:1910-01-01|lt:1920-01-01</code>.</p>',
+    tabelas: [
+      { titulo: 'Operadores', colunas: ['Operador', 'Significado'], linhas: [['eq', '='], ['gt', '>'], ['gte', '>='], ['lt', '<'], ['lte', '<='], ['ne', '<>'], ['like', 'like'], ['ilike', 'ilike'], ['in', 'in']] },
+      { titulo: 'Parâmetros comuns a essas consultas', colunas: ['Parâmetro', 'Uso', 'Exemplo'], linhas: [
+        ['limit', 'Limite da consulta. O valor máximo permitido é 100 e o padrão é 10.', 'limit=10'], ['page', 'Paginação da consulta.', 'page=1'],
+        ['projection', 'Projeção da consulta, com os nomes dos campos separados por vírgula.', 'projection=id_empresa,nome,cnpj'],
+        ['sort', 'Ordenação da consulta. Uma coluna sem ordenação é considerada ascendente.', 'sort=asc:id_empresa,desc:nome,cnpj'], ['distinct', 'Indica se a consulta utiliza distinct. O padrão é false.', 'distinct=true']] }],
+  }];
+  return r;
 }
 
 /* ------------------------------------------------------------------ Execução */
@@ -358,16 +441,17 @@ for (const p of pedidos) if (!FONTES[p]) { console.error(`Documentação desconh
 
 for (const [id, f] of Object.entries(FONTES)) {
   if (pedidos.length && !pedidos.includes(id)) continue;
+  if (!f.url) { console.log(`${id}: pulada. Informe o endereço do cliente em NETPACS_URL.`); continue; }
   const sistema = catalogo.sistemas.find(s => s.documentacoes.some(d => d.id === id));
   const ficha = sistema.documentacoes.find(d => d.id === id);
   const r = await f.ler(await baixar(f.url), f.opcoes, f.url);
-  atribuirIds(r.modulos);
+  atribuirIds(r.modulos, f.opcoes.limiteId);
   const doc = {
     id, sistema: sistema.id, nome: ficha.nome, versao: r.versao || null,
-    fonte: ficha.fonte, origemDosDados: f.url, extraidoEm: new Date().toLocaleDateString('sv-SE'),
+    fonte: ficha.fonte, origemDosDados: f.origem || f.url, extraidoEm: new Date().toLocaleDateString('sv-SE'),
     urlBase: r.urlBase || f.opcoes.urlBase || null, descricao: r.descricao || null,
     autenticacao: ficha.autenticacao || null, limitacoes: [...(ficha.limitacoes || []), ...r.limitacoes],
-    ...(r.erros && { erros: r.erros }), modulos: r.modulos,
+    ...(r.guias && { guias: r.guias }), ...(r.erros && { erros: r.erros }), modulos: r.modulos,
   };
   const destino = join(RAIZ, 'data', ficha.arquivo);
   await mkdir(dirname(destino), { recursive: true });

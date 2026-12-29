@@ -67,8 +67,11 @@ export function montarCurl(e) {
   if (e.curl) return e.curl;
   if (!e.url) return null;
   const aspas = s => `'${s.replace(/'/g, "'\\''")}'`;
+  const corpo = e.corpo?.[0]?.exemplo, form = corpo?.formulario;
   const linhas = [`curl --request ${e.metodo}`, `--url ${aspas(e.urlExemplo || e.url)}`];
-  for (const h of e.headers || []) if (!/^host$/i.test(h.nome)) linhas.push(`--header ${aspas(`${h.nome}: ${h.valor ?? ''}`)}`);
-  if (e.corpo?.[0]) linhas.push(`--data ${aspas(e.corpo[0].exemplo.conteudo)}`);
+  for (const h of e.headers || []) if (!/^host$/i.test(h.nome) && !(form && /^content-type$/i.test(h.nome))) linhas.push(`--header ${aspas(`${h.nome}: ${h.valor ?? ''}`)}`);
+  // Envio de arquivo: o próprio curl define o Content-Type.
+  if (form) for (const l of corpo.conteudo.split('\n')) linhas.push(`--form ${aspas(l)}`);
+  else if (corpo) linhas.push(`--data ${aspas(corpo.conteudo)}`);
   return linhas.join(' \\\n  ');
 }

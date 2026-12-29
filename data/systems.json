@@ -151,9 +151,39 @@
           "atualizacao": { "data": "2026-12-24", "tipo": "Data impressa no documento." }
         }
       ]
+    },
+    {
+      "id": "animati",
+      "nome": "Animati",
+      "sigla": "AN",
+      "descricao": "NETPACS e Netris: atendimentos, agenda, pacientes, laudos, cadastros e financeiro.",
+      "documentacoes": [
+        {
+          "id": "netpacs-api",
+          "nome": "NETPACS API Gateway",
+          "nomeCurto": "NETPACS",
+          "arquivo": "animati/netpacs.json",
+          "resumo": "Serviços para integração com os produtos Netpacs e Netris, com filtros, paginação e modelos de dados.",
+          "fonte": null,
+          "fonteDescricao": "Swagger do ambiente de cada cliente: https://<endereco>/api-gateway/swagger-ui.html",
+          "formato": "Swagger 2.0",
+          "autenticacao": {
+            "descricao": "<p>Header <code>Authorization</code> com o token de acesso. A fonte não informa o formato do token nem se ele leva prefixo.</p><p>O endpoint <strong>Gerar token de acesso</strong> recebe o valor <code>Authorization</code> no caminho da URL. A fonte não explica como obter esse valor nem o que é devolvido.</p>",
+            "exemplo": "Authorization: <token de acesso>"
+          },
+          "limitacoes": [
+            "O endereço muda de cliente para cliente. <endereco> é um marcador: troque pelo servidor do cliente.",
+            "Parte dos endpoints marca o header Authorization como opcional, mas todos preveem a resposta 401.",
+            "A fonte não descreve o conteúdo das respostas: declara só um texto ou um objeto genérico (ResponseEntity).",
+            "Os módulos seguem os grupos da fonte, sem o sufixo “controller”.",
+            "Exemplos com aparência de dados reais (nomes, e-mail e CPF) foram mascarados."
+          ]
+        }
+      ]
     }
   ],
   "atualizacoes": [
+    { "data": "2026-12-29", "titulo": "Inclusão da NETPACS (Animati)", "descricao": "Nova documentação, a partir do Swagger da versão 3.113.1-lts.", "documentacoes": ["netpacs-api"] },
     { "data": "2026-12-29", "titulo": "Clinux: motivo do cancelamento", "descricao": "Observação sobre quando o cd_motivo é obrigatório na doAgendaCancelar.", "documentacoes": ["clinux-api"] },
     { "data": "2026-12-29", "titulo": "Inclusão do Clinux", "descricao": "Nova documentação, a partir do guia de integração em PDF da versão 30982c.", "documentacoes": ["clinux-api"] },
     { "data": "2026-12-28", "titulo": "Primeira carga do portal", "descricao": "Importação das seis documentações a partir das fontes oficiais.", "documentacoes": ["escallo-api", "feegow-api-oficial", "feegow-rest-api", "totvs-appointment", "datasigh-integracao", "datasigh-web-api"] }
