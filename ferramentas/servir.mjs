@@ -13,6 +13,8 @@ createServer(async (req, res) => {
     const caminho = decodeURIComponent(new URL(req.url, 'http://local').pathname);
     const arquivo = normalize(join(RAIZ, caminho.endsWith('/') ? `${caminho}index.html` : caminho));
     if (!arquivo.startsWith(normalize(RAIZ) + sep)) throw new Error('fora da pasta');
+    // Pastas e arquivos ocultos (.git, por exemplo) nunca são entregues, nem pelo nome curto do Windows (git~1).
+    if (arquivo.slice(normalize(RAIZ).length).split(sep).some(p => p.startsWith('.') || p.includes('~'))) throw new Error('oculto');
     const corpo = await readFile(arquivo);
     res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] || 'application/octet-stream' }).end(corpo);
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Não encontrado'); }

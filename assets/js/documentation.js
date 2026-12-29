@@ -5,13 +5,23 @@ import { blocoCodigo, montarCurl } from './code.js';
 import { botaoFavorito } from './favorites.js';
 import { camposDe, caminhoDe, termos, pontuar } from './search.js';
 
-export const botaoFonte = (url, texto = 'Abrir fonte original') => `<a class="botao" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icone('external-link')}<span>${texto}</span></a>`;
+/** Sem link público (um PDF, por exemplo), o botão não aparece. */
+export const botaoFonte = (url, texto = 'Abrir fonte original') => !url ? '' : `<a class="botao" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icone('external-link')}<span>${texto}</span></a>`;
 
 const trilha = partes => `<nav class="trilha" aria-label="Você está em">${partes.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`).join(icone('chevron-right'))}</nav>`;
 
 export const linhaEndpoint = (e, d) => `<div class="linha-ep" data-ep="${esc(e.id)}"><a href="${urlEndpoint(d.id, e.id)}">${metodo(e.metodo)}<span class="linha-ep-texto"><strong>${esc(e.nome)}</strong><code>${esc(caminhoDe(e, d)) || NAO_INFORMADO}</code></span></a>${botaoFavorito(d.id, e.id)}</div>`;
 
 /* ------------------------------------------------------------ Documentação */
+
+/** Tabela de texto. Nas células, [nome](id-do-endpoint) vira link para o endpoint. */
+const tabelaTexto = (t, d) => {
+  const celula = c => (esc(c) || '–').replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (tudo, nome, id) => d.porId.has(id) ? `<a href="${urlEndpoint(d.id, id)}">${nome}</a>` : nome);
+  return `<div class="tabela"><table><thead><tr>${t.colunas.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.linhas.map(l => `<tr>${l.map((c, i) => `<td data-t="${esc(t.colunas[i])}"><div>${celula(c)}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+
+const secaoGuias = d => !d.guias?.length ? '' : `<section class="guias" aria-label="Guia de uso"><h2>Guia de uso</h2>${d.guias.map(g => `<details class="dobra"><summary>${icone('chevron-right')}${esc(g.titulo)}</summary>
+  ${g.texto ? `<div class="prosa">${htmlSeguro(g.texto)}</div>` : ''}${(g.tabelas || []).map(t => `${t.titulo ? `<h3>${esc(t.titulo)}</h3>` : ''}${tabelaTexto(t, d)}`).join('')}</details>`).join('')}</section>`;
 
 export function paginaDoc(d) {
   const f = d.ficha, s = f.sistema, total = d.porId.size, a = d.autenticacao, at = f.atualizacao;
@@ -22,21 +32,21 @@ export function paginaDoc(d) {
     <header class="cabeca"><div><h1 tabindex="-1">${esc(d.nome)}</h1><p class="intro">${esc(f.resumo || '')}</p></div>${botaoFonte(f.fonte)}</header>
 
     <div class="doc-grade">
-      <section class="doc-lista" aria-label="Endpoints">
+      <div class="doc-lista">${secaoGuias(d)}<section aria-label="Endpoints">
         <div class="filtro"><label class="campo">${icone('search')}<input type="search" id="filtro-doc" placeholder="Filtrar endpoints e parâmetros desta documentação" aria-label="Pesquisar nesta documentação" autocomplete="off"></label>
           <button type="button" class="botao" data-modulos="recolher">${icone('fold-vertical')}<span>Recolher módulos</span></button></div>
         <p class="filtro-conta" id="filtro-conta" role="status">${plural(total, 'endpoint', 'endpoints')} em ${plural(d.modulos.length, 'módulo', 'módulos')}</p>
         ${d.modulos.map(m => `<details class="modulo" id="modulo-${esc(m.id)}" open><summary>${icone('chevron-right')}<h2>${esc(m.nome)}</h2><span class="qtd">${m.endpoints.length}</span></summary>
           ${m.descricao ? `<div class="prosa">${htmlSeguro(m.descricao)}</div>` : ''}<div class="lista">${m.endpoints.map(e => linhaEndpoint(e, d)).join('')}</div></details>`).join('')}
         <p class="vazio" id="filtro-vazio" hidden>Nenhum endpoint desta documentação corresponde ao filtro.</p>
-      </section>
+      </section></div>
 
       <aside class="ficha" aria-label="Informações gerais">
         <dl>
           ${fato('URL-base', d.urlBase ? `<span class="com-copia"><code>${esc(d.urlBase)}</code>${botaoCopiar(d.urlBase, 'Copiar URL-base', { soIcone: true })}</span>` : NAO_INFORMADO)}
           ${fato('Autenticação', a ? `<div class="prosa">${htmlSeguro(a.descricao)}</div>${a.exemplo ? `<span class="com-copia"><code>${esc(a.exemplo)}</code>${botaoCopiar(a.exemplo, 'Copiar header', { soIcone: true })}</span>` : ''}` : NAO_INFORMADO)}
           ${fato('Versão', esc(d.versao || NAO_INFORMADO))}
-          ${fato('Formato da fonte', esc(f.formato || NAO_INFORMADO))}
+          ${fato('Formato da fonte', `${esc(f.formato || NAO_INFORMADO)}${f.fonteDescricao ? `<small>${esc(f.fonteDescricao)}</small>` : ''}`)}
           ${fato('Última atualização', at ? `${data(at.data)}<small>${esc(at.tipo)}</small>` : NAO_INFORMADO)}
           ${fato('Extraída em', data(d.extraidoEm) || NAO_INFORMADO)}
         </dl>
@@ -104,7 +114,7 @@ function secaoParametros(ps) {
   return grupos.map(([l, itens]) => `<details class="dobra grupo" open><summary>${icone('chevron-right')}${LOCAIS[l]}<span class="qtd">${itens.length}</span></summary>${tabelaCampos(itens)}</details>`).join('');
 }
 
-const tabelaCodigos = cs => `<div class="tabela"><table><thead><tr><th>Código</th>${cs.some(c => c.tipo) ? '<th>Tipo</th>' : ''}<th>Descrição</th></tr></thead><tbody>${cs.map(c => `<tr><td data-t="Código"><div>${selo(c.codigo)}</div></td>${cs.some(x => x.tipo) ? `<td data-t="Tipo"><div>${esc(c.tipo) || falta}</div></td>` : ''}<td data-t="Descrição"><div>${c.descricao ? htmlSeguro(c.descricao) : falta}</div></td></tr>`).join('')}</tbody></table></div>`;
+const tabelaCodigos = cs => `<div class="tabela"><table><thead><tr><th>Código</th>${cs.some(c => c.tipo) ? '<th>Tipo</th>' : ''}<th>Descrição</th></tr></thead><tbody>${cs.map(c => `<tr><td data-t="Código"><div>${selo(c.codigo)}</div></td>${cs.some(x => x.tipo) ? `<td data-t="Tipo"><div>${esc(c.tipo) || falta}</div></td>` : ''}<td data-t="Descrição"><div>${[c.descricao && htmlSeguro(c.descricao), c.causa && `Causa: ${esc(c.causa)}`].filter(Boolean).join('<br>') || falta}</div></td></tr>`).join('')}</tbody></table></div>`;
 
 const selo = c => `<span class="http h-${esc(String(c)[0])}">${esc(c)}</span>`;
 
@@ -143,14 +153,14 @@ export function paginaEndpoint(d, e) {
       ${e.descricao ? `<div class="prosa">${htmlSeguro(e.descricao)}</div>` : vazio(`Descrição: ${NAO_INFORMADO}`)}
       ${(e.avisos || []).map(a => `<div class="alerta ${a.tipo === 'atencao' ? 'atencao' : ''}">${icone(a.tipo === 'atencao' ? 'triangle-alert' : 'info')}<div>${htmlSeguro(a.texto)}</div></div>`).join('')}
       ${(e.observacoes || []).map(o => `<div class="alerta portal">${icone('info')}<div><strong>Observação do portal.</strong> ${esc(o)}</div></div>`).join('')}
-      <dl class="fatos"><div><dt>URL-base</dt><dd>${base ? `<code>${esc(base)}</code>` : e.url ? 'Este endpoint usa outro domínio. Veja a URL completa acima.' : NAO_INFORMADO}</dd></div>
-      <div><dt>Autenticação</dt><dd>${autentica ? `<code>${esc(autentica.nome)}: ${esc(autentica.valor)}</code>` : `${NAO_INFORMADO}${d.autenticacao ? ` <a href="${urlDoc(d.id)}">Ver autenticação da API</a>` : ''}`}</dd></div></dl>`),
+      <dl class="fatos"><div><dt>URL-base</dt><dd>${base ? `<code>${esc(base)}</code>` : e.url ? 'Este endpoint usa outro endereço base. Veja a URL completa acima.' : NAO_INFORMADO}</dd></div>
+      <div><dt>Autenticação</dt><dd>${e.autenticacao ? esc(e.autenticacao) : autentica ? `<code>${esc(autentica.nome)}: ${esc(autentica.valor)}</code>` : `${NAO_INFORMADO}${d.autenticacao ? ` <a href="${urlDoc(d.id)}">Ver autenticação da API</a>` : ''}`}</dd></div></dl>`),
     secao('parametros', 'Parâmetros', ps.length ? secaoParametros(ps) : vazio(), ps.length ? botaoCopiar(textoParametros(ps), 'Copiar tabela') : ''),
     secao('headers', 'Headers', hs.length ? tabelaCampos(hs.map(h => ({ ...h, exemplo: h.valor }))).replace('<th>Exemplo</th>', '<th>Valor</th>').replace(/data-t="Exemplo"/g, 'data-t="Valor"').replace(/<p class="nota-tabela">[\s\S]*?<\/p>$/, '') : vazio(), hs.length ? botaoCopiar(hs.map(h => `${h.nome}: ${h.valor ?? ''}`).join('\n'), 'Copiar headers') : ''),
-    ...(e.tabelas || []).length ? [secao('referencias', 'Tabelas de referência', e.tabelas.map(t => `<details class="dobra" open><summary>${icone('chevron-right')}${esc(t.titulo)}</summary><div class="tabela"><table><thead><tr>${t.colunas.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.linhas.map(l => `<tr>${l.map((c, i) => `<td data-t="${esc(t.colunas[i])}"><div>${esc(c) || '–'}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`).join(''))] : [],
+    ...(e.tabelas || []).length ? [secao('referencias', 'Tabelas de referência', e.tabelas.map(t => `<details class="dobra" open><summary>${icone('chevron-right')}${esc(t.titulo)}</summary>${tabelaTexto(t, d)}</details>`).join(''))] : [],
     secao('codigos', 'Códigos de retorno e erros', `${codigos.length ? tabelaCodigos(codigos) : vazio()}
       ${!codigos.length && vistos.length ? `<p class="nota-tabela">Códigos vistos nos exemplos de resposta da fonte: ${vistos.map(selo).join(' ')}</p>` : ''}
-      <p class="nota-tabela">Possíveis causas: ${NAO_INFORMADO}</p>
+      ${codigos.some(c => c.causa) ? '' : `<p class="nota-tabela">Possíveis causas: ${NAO_INFORMADO}</p>`}
       ${d.erros ? `<p class="nota-tabela"><a href="${urlDoc(d.id)}/erros">Ver os erros gerais desta API</a></p>` : ''}`),
   ];
   const direita = [

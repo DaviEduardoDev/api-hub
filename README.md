@@ -12,6 +12,7 @@ O portal só exibe documentação. Ele não executa requisições nem guarda tok
 | TOTVS | Appointment API | 5 | `data/totvs/appointment.json` |
 | DataSIGH | API de Integração | 76 | `data/datasigh/integracao.json` |
 | DataSIGH | Web API | 56 | `data/datasigh/web-api.json` |
+| Clinux | Clinux API | 34 | `data/clinux/api.json` |
 
 ## Abrir no computador
 
@@ -62,9 +63,9 @@ Inclua um item na lista `sistemas` de `data/systems.json`:
 
 ```json
 {
-  "id": "clinux",
-  "nome": "Clinux",
-  "sigla": "CX",
+  "id": "netpacs",
+  "nome": "NetPacs",
+  "sigla": "NP",
   "descricao": "Descrição curta do sistema.",
   "documentacoes": []
 }
@@ -78,10 +79,10 @@ O sistema já aparece no menu, com o aviso de que ainda não há documentação.
 
 ```json
 {
-  "id": "clinux-api",
-  "nome": "Clinux API",
+  "id": "netpacs-api",
+  "nome": "NetPacs API",
   "nomeCurto": "API",
-  "arquivo": "clinux/api.json",
+  "arquivo": "netpacs/api.json",
   "resumo": "Frase sobre o que a documentação cobre.",
   "fonte": "https://endereco-da-fonte-oficial",
   "formato": "Coleção Postman",
@@ -91,13 +92,15 @@ O sistema já aparece no menu, com o aviso de que ainda não há documentação.
 
 Sem data conhecida, remova `atualizacao`; o portal mostra "Não informado na documentação."
 
-2. Crie `data/clinux/api.json`:
+Se a fonte não tiver link público (um PDF, por exemplo), use `"fonte": null` e descreva-a em `"fonteDescricao"`. O botão da fonte original deixa de aparecer.
+
+2. Crie `data/netpacs/api.json`:
 
 ```json
 {
-  "id": "clinux-api",
+  "id": "netpacs-api",
   "urlBase": "https://servidor/api",
-  "nome": "Clinux API",
+  "nome": "NetPacs API",
   "versao": null,
   "extraidoEm": "2026-12-28",
   "descricao": "<p>Descrição geral.</p>",
@@ -108,6 +111,8 @@ Sem data conhecida, remova `atualizacao`; o portal mostra "Não informado na doc
   ]
 }
 ```
+
+Para fluxos e regras gerais, a documentação aceita também `guias`: lista de `{ "titulo", "texto", "tabelas": [{ "titulo", "colunas", "linhas" }] }`. Nas células, `[nome](id-do-endpoint)` vira link. Há um exemplo em `data/clinux/api.json`.
 
 3. Registre a mudança na lista `atualizacoes`, no fim de `data/systems.json`.
 
@@ -144,6 +149,8 @@ Inclua um item em `endpoints`, dentro do módulo. Só `id`, `nome` e `metodo` s�
 | `urlExemplo` | Opcional. URL com query string, usada no cURL. |
 | `conteudo` | Texto. Dentro do JSON, escreva aspas como `\"` e quebras de linha como `\n`. |
 | `linguagem` | `json`, `xml`, `html`, `http` ou `texto`. |
+| `autenticacao` | Opcional. Texto para rotas que fogem da regra geral, como as públicas. |
+| `causa` | Opcional, em `codigos`. O que provoca aquele erro. |
 | `curl` | Opcional. Sem ele, o portal monta o cURL com método, URL, headers e corpo. |
 | `observacoes` | Lista de textos exibidos como "Observação do portal". |
 | `tabelas` | Tabelas de apoio: `{ "titulo", "colunas": [], "linhas": [[]] }`. |
@@ -152,7 +159,7 @@ Inclua um item em `endpoints`, dentro do módulo. Só `id`, `nome` e `metodo` s�
 
 **À mão:** edite o arquivo da documentação, ajuste `extraidoEm` e a `atualizacao` em `systems.json`, e registre em `atualizacoes`.
 
-**Pela fonte oficial:** as seis documentações iniciais podem ser extraídas de novo:
+**Pela fonte oficial:** as seis documentações iniciais podem ser extraídas de novo (a do Clinux veio de um PDF e é editada à mão):
 
 ```
 node ferramentas/extrair.mjs                    todas
@@ -205,6 +212,7 @@ Todos os caminhos são relativos e a navegação usa `#/`, então o portal funci
 - **TOTVS:** o link oficial abre um site que lê o JSON do repositório público da TOTVS no GitHub; os dados vêm de lá. A fonte traz schemas, sem exemplos.
 - **DataSIGH API de Integração:** a fonte não publica data de atualização.
 - **DataSIGH Web API:** não descreve tipos, e parte dos endpoints não tem exemplo de resposta. A fonte não tem módulos; o agrupamento foi feito pelo caminho da URL.
+- **Clinux API:** a fonte é um PDF sem link público. Não informa tipos, e só as rotas de login e de versão têm exemplo de resposta. A rota `getToken` não tem seção própria no guia; os dados vêm do exemplo da `doJsonDownload`.
 
 ## Licenças de terceiros
 

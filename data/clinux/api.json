@@ -1,0 +1,2689 @@
+{
+  "id": "clinux-api",
+  "sistema": "clinux",
+  "nome": "Clinux API",
+  "versao": "30982c",
+  "fonte": null,
+  "origemDosDados": "PDF “API Clinux: guia de integração (30982c)”, de 24/12/2026",
+  "extraidoEm": "2026-12-29",
+  "urlBase": "https://<endereco>/app/dwserver.fcgi/se1",
+  "descricao": "<p>Este guia é para quem vai integrar um sistema externo ao Clinux: consulta de pacientes, agendamento, confirmação, laudos e imagens. Ele também mostra o que muda para quem já usava a integração antiga (<code>dwserver.cgi</code>).</p>",
+  "autenticacao": {
+    "descricao": "<p>Header <code>Authorization</code> com o token da <code>doFuncionarioLogin</code>. <code>doListaVersao</code> e <code>doPacienteLogin</code> são públicas.</p><p>Quando o token vencer, a API responde 401: faça o login de novo. Não deixe usuário, senha ou token em páginas ou aplicativos do lado do cliente.</p>",
+    "exemplo": "Authorization: Bearer <TOKEN>"
+  },
+  "limitacoes": [
+    "A fonte não informa o tipo de dado dos parâmetros. A obrigatoriedade só aparece em parte deles.",
+    "Só as rotas de login e de versão têm exemplo de resposta. Nas demais, a fonte lista os campos de retorno, às vezes de forma parcial (“e outros”).",
+    "Os valores entre < > são marcadores da própria fonte."
+  ],
+  "guias": [
+    {
+      "titulo": "Antes de começar",
+      "texto": "<p>Peça à clínica:</p><ul><li>O endereço da API, que substitui <code>&lt;endereco&gt;</code> nos exemplos.</li><li>Usuário e senha de um funcionário do Clinux, com permissão para as operações que a integração vai usar.</li><li>Dados de teste: um paciente e um horário que possam ser usados sem afetar a agenda real.</li></ul><p>Para conferir a versão, chame a <code>doListaVersao</code>. Este guia vale para a resposta 30982c; versões anteriores podem não ter todas as rotas.</p>"
+    },
+    {
+      "titulo": "Regras gerais",
+      "tabelas": [
+        {
+          "colunas": [
+            "Item",
+            "Regra"
+          ],
+          "linhas": [
+            [
+              "Endereço",
+              "https://<endereco>/app/dwserver.fcgi/se1/<rota>"
+            ],
+            [
+              "Método",
+              "POST. [doFuncionarioLogin](do-funcionario-login), [doListaVersao](do-lista-versao) e [doPacienteLogin](do-paciente-login) também aceitam GET. [doLaudoDownload](do-laudo-download) e [doJsonDownload](do-json-download) respondem em GET. Em outras rotas, GET responde 405."
+            ],
+            [
+              "Dados enviados",
+              "Formulário (--data-urlencode) ou JSON, com os nomes indicados em cada rota."
+            ],
+            [
+              "Token de paciente",
+              "Não abre as rotas /se1/ de funcionário: responde 403."
+            ],
+            [
+              "Datas",
+              "dd/mm/aaaa ou aaaa-mm-dd. Exceções: [getAppointments](get-appointments) usa aaaammdd e [getAvailabilities](get-availabilities) usa aaaa-mm-dd hh:mm:ss."
+            ],
+            [
+              "Unidades",
+              "As consultas só trazem dados das unidades do usuário do token."
+            ],
+            [
+              "Lista vazia",
+              "Lista vazia com 200 é resposta válida: não há dados para o filtro ou o usuário não tem acesso àquela unidade."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Fluxos de integração",
+      "tabelas": [
+        {
+          "titulo": "Agendamento",
+          "colunas": [
+            "Passo",
+            "Rota"
+          ],
+          "linhas": [
+            [
+              "1. Entrar",
+              "[doFuncionarioLogin](do-funcionario-login)"
+            ],
+            [
+              "2. Localizar o paciente, ou cadastrar",
+              "[doListaPaciente](do-lista-paciente); [doPacienteTabela](do-paciente-tabela) com cd_operacao=0"
+            ],
+            [
+              "3. Escolher unidade, plano e procedimento",
+              "[doListaEmpresa](do-lista-empresa), [doListaPlano](do-lista-plano), [doListaSubPlano](do-lista-sub-plano), [doListaProcedimento](do-lista-procedimento)"
+            ],
+            [
+              "4. Mostrar preparo e avisos",
+              "[doProcedimentoPreparo](do-procedimento-preparo), [doPlanoAviso](do-plano-aviso)"
+            ],
+            [
+              "5. Consultar horários livres",
+              "[doAgendaSemanal](do-agenda-semanal) ou [getAvailabilities](get-availabilities)"
+            ],
+            [
+              "6. Reservar o horário por 15 minutos",
+              "[doAgendaHorario](do-agenda-horario)"
+            ],
+            [
+              "7. Gravar o agendamento",
+              "[doAgendaPost](do-agenda-post)"
+            ]
+          ]
+        },
+        {
+          "titulo": "Confirmação e cancelamento",
+          "colunas": [
+            "Passo",
+            "Rota"
+          ],
+          "linhas": [
+            [
+              "1. Listar os agendamentos a confirmar",
+              "[doListaConfirmacao](do-lista-confirmacao) ou [getAppointments](get-appointments)"
+            ],
+            [
+              "2. Confirmar",
+              "[doAgendaConfirmar](do-agenda-confirmar)"
+            ],
+            [
+              "3. Ou cancelar, com o motivo",
+              "[doListaCancelamento](do-lista-cancelamento) e [doAgendaCancelar](do-agenda-cancelar)"
+            ]
+          ]
+        },
+        {
+          "titulo": "Laudos e imagens",
+          "colunas": [
+            "Passo",
+            "Rota"
+          ],
+          "linhas": [
+            [
+              "1. Listar os exames do paciente",
+              "[doListaAtendimento](do-lista-atendimento) ou [doLaudoLista](do-laudo-lista)"
+            ],
+            [
+              "2. Baixar o laudo assinado",
+              "[doLaudoAssinado](do-laudo-assinado); ou [doLaudoDownload](do-laudo-download), que também pode marcar a entrega"
+            ],
+            [
+              "3. Obter as imagens",
+              "[getToken](get-token) e depois [doJsonDownload](do-json-download)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "O que mudou em relação à integração antiga",
+      "tabelas": [
+        {
+          "colunas": [
+            "Assunto",
+            "Antes (dwserver.cgi)",
+            "Agora"
+          ],
+          "linhas": [
+            [
+              "Endereço",
+              "/cgi-bin/dwserver.cgi",
+              "/app/dwserver.fcgi"
+            ],
+            [
+              "Token",
+              "Parâmetro token na URL ou no corpo",
+              "Cabeçalho Authorization: Bearer"
+            ],
+            [
+              "Unidades",
+              "doListaAtendimento trazia atendimentos de qualquer unidade",
+              "Só das unidades do usuário"
+            ],
+            [
+              "[doPacienteLogin](do-paciente-login)",
+              "Devolvia cd_paciente, ds_paciente, ds_email, ds_token e cd_funcionario",
+              "Devolve bearer e refreshtoken"
+            ],
+            [
+              "[doLaudoDownload](do-laudo-download)",
+              "Em /www/, com cd_paciente e cd_funcionario",
+              "Em /se1/. Basta o cd_exame; os outros dois são ignorados. Em /www/ responde 404"
+            ],
+            [
+              "Token da imagem",
+              "doGetToken",
+              "POST /laudo/laudo/find/[getToken](get-token)"
+            ],
+            [
+              "[doPacienteTabela](do-paciente-tabela)",
+              "cd_operacao 0 para cadastrar",
+              "Numérico: 0 inclui, 1 altera, 2 exclui, 3 consulta. Texto como QRY responde 400"
+            ],
+            [
+              "[doAgendaSemanal](do-agenda-semanal)",
+              "dia, semana, nome, hora, final, cod",
+              "cd_horario, dt_data, dt_hora, dt_hora_fim, cd_sala, cd_medico e outros"
+            ],
+            [
+              "[getAppointments](get-appointments)",
+              "Sem limite documentado",
+              "Máximo de 93 dias por consulta"
+            ],
+            [
+              "[getAvailabilities](get-availabilities)",
+              "Sem limite documentado",
+              "Máximo de 31 dias; a hora é ignorada"
+            ],
+            [
+              "[doListaPlano](do-lista-plano)",
+              "cd_empresa obrigatório",
+              "Todos os filtros são opcionais"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "erros": {
+    "codigos": [
+      {
+        "codigo": "400",
+        "descricao": "Parâmetro ausente ou inválido, login recusado ou regra não atendida. A mensagem vem em <code>error</code>."
+      },
+      {
+        "codigo": "401",
+        "descricao": "Token ausente, vencido ou enviado fora do cabeçalho. Sem token, uma rota inexistente também responde 401."
+      },
+      {
+        "codigo": "403",
+        "descricao": "Token de paciente em rota de funcionário."
+      },
+      {
+        "codigo": "404",
+        "descricao": "Rota inexistente. Confira o nome e o endereço; se estiverem certos, fale com a clínica."
+      },
+      {
+        "codigo": "405",
+        "descricao": "Método errado (por exemplo, GET em rota só de POST)."
+      },
+      {
+        "codigo": "500",
+        "descricao": "Erro interno. Envie à clínica a referência (<code>ref</code>) que vem na resposta, com data e hora."
+      }
+    ]
+  },
+  "modulos": [
+    {
+      "id": "login-e-versao",
+      "nome": "Login e versão",
+      "endpoints": [
+        {
+          "id": "do-funcionario-login",
+          "nome": "Login de funcionário",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doFuncionarioLogin",
+          "descricao": "<p><code>doFuncionarioLogin</code>: Gera o token usado nas outras rotas. Aceita GET ou POST.</p>",
+          "autenticacao": "Não usa token: esta rota gera o token das demais.",
+          "avisos": [
+            {
+              "tipo": "nota",
+              "texto": "Aceita GET ou POST."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "id",
+              "local": "body",
+              "descricao": "Usuário de um funcionário do Clinux."
+            },
+            {
+              "nome": "pw",
+              "local": "body",
+              "descricao": "Senha de um funcionário do Clinux."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "id=<USUARIO>\npw=<SENHA>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "[{\"bearer\":\"<token>\",\"refreshtoken\":\"<validade>\"}]. Apesar do nome, refreshtoken é a data de vencimento.",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "[{\"bearer\":\"<token>\",\"refreshtoken\":\"<validade>\"}]"
+              },
+              "campos": [
+                {
+                  "nome": "bearer"
+                },
+                {
+                  "nome": "refreshtoken",
+                  "descricao": "Data de vencimento do token, apesar do nome."
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doFuncionarioLogin' \\\n  --data-urlencode 'id=<USUARIO>' \\\n  --data-urlencode 'pw=<SENHA>'"
+        },
+        {
+          "id": "do-paciente-login",
+          "nome": "Login de paciente",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doPacienteLogin",
+          "descricao": "<p><code>doPacienteLogin</code>: Login do paciente. Rota pública, GET ou POST.</p>",
+          "autenticacao": "Rota pública, não exige token.",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Login inválido responde 400 \"Acesso Negado !\"."
+            },
+            {
+              "tipo": "nota",
+              "texto": "Aceita GET ou POST."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "id",
+              "local": "body",
+              "descricao": "CPF, e-mail ou celular."
+            },
+            {
+              "nome": "pw",
+              "local": "body",
+              "descricao": "Senha."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "id=<CPF, e-mail ou celular>\npw=<SENHA>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "bearer e refreshtoken. O token de paciente não abre as rotas de funcionário (403).",
+              "campos": [
+                {
+                  "nome": "bearer"
+                },
+                {
+                  "nome": "refreshtoken",
+                  "descricao": "Data de vencimento do token, apesar do nome."
+                }
+              ]
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "Mensagem “Acesso Negado !”.",
+              "causa": "Login inválido."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doPacienteLogin' \\\n  --data-urlencode 'id=<CPF, e-mail ou celular>' \\\n  --data-urlencode 'pw=<SENHA>'"
+        },
+        {
+          "id": "do-lista-versao",
+          "nome": "Versão da API",
+          "metodo": "GET",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaVersao",
+          "descricao": "<p><code>doListaVersao</code>: Informa a versão da API. Rota pública, sem parâmetros.</p>",
+          "autenticacao": "Rota pública, não exige token.",
+          "avisos": [
+            {
+              "tipo": "nota",
+              "texto": "Aceita GET ou POST."
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "[{\"CLINUX\": \"30982c\"}]",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "[{\"CLINUX\": \"30982c\"}]"
+              },
+              "campos": [
+                {
+                  "nome": "CLINUX"
+                }
+              ]
+            }
+          ],
+          "curl": "curl 'https://<endereco>/app/dwserver.fcgi/se1/doListaVersao'"
+        }
+      ]
+    },
+    {
+      "id": "paciente-e-atendimento",
+      "nome": "Paciente e atendimento",
+      "endpoints": [
+        {
+          "id": "do-lista-paciente",
+          "nome": "Busca pacientes",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaPaciente",
+          "descricao": "<p><code>doListaPaciente</code>: Busca pacientes no cadastro.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Sem filtro, responde 400."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_cpf",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_paciente",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_telefone",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "dt_nascimento",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros. dd/mm/aaaa ou aaaa-mm-dd."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_paciente=<cd_paciente>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Lista com cd_paciente, nr_prontuario, ds_paciente, dt_nascimento, ds_cpf, ds_telefone, ds_celular, ds_email e outros.",
+              "campos": [
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "nr_prontuario"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "dt_nascimento"
+                },
+                {
+                  "nome": "ds_cpf"
+                },
+                {
+                  "nome": "ds_telefone"
+                },
+                {
+                  "nome": "ds_celular"
+                },
+                {
+                  "nome": "ds_email"
+                }
+              ]
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "causa": "Requisição sem filtro."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaPaciente' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>'"
+        },
+        {
+          "id": "do-laudo-filtro-paciente",
+          "nome": "Busca pacientes (nome, telefone, data)",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doLaudoFiltroPaciente",
+          "descricao": "<p><code>doLaudoFiltroPaciente</code>: Mesma busca, com outros nomes de filtro.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Sem filtro, responde 400."
+            }
+          ],
+          "observacoes": [
+            "A fonte indica os mesmos campos de retorno da doListaPaciente; eles estão repetidos aqui."
+          ],
+          "parametros": [
+            {
+              "nome": "id",
+              "local": "body",
+              "descricao": "Código do paciente (cd_paciente). Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_nome",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_fone",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            },
+            {
+              "nome": "ds_data",
+              "local": "body",
+              "descricao": "Informe pelo menos um dos filtros."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "id=<cd_paciente>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Mesmos campos da doListaPaciente.",
+              "campos": [
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "nr_prontuario"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "dt_nascimento"
+                },
+                {
+                  "nome": "ds_cpf"
+                },
+                {
+                  "nome": "ds_telefone"
+                },
+                {
+                  "nome": "ds_celular"
+                },
+                {
+                  "nome": "ds_email"
+                }
+              ]
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "causa": "Requisição sem filtro."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doLaudoFiltroPaciente' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'id=<cd_paciente>'"
+        },
+        {
+          "id": "do-paciente-tabela",
+          "nome": "Consulta ou grava paciente",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doPacienteTabela",
+          "descricao": "<p><code>doPacienteTabela</code>: Consulta, inclui, altera ou exclui um paciente, conforme cd_operacao.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "As operações 0, 1 e 2 gravam no Clinux, e a 2 exclui o paciente. Paciente inexistente responde 400 \"Id Not Found\"."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_operacao",
+              "local": "body",
+              "descricao": "0 inclui, 1 altera, 2 exclui, 3 consulta.",
+              "exemplo": "3"
+            },
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "descricao": "0 na inclusão."
+            },
+            {
+              "nome": "js_paciente",
+              "local": "body",
+              "obrigatorio": true,
+              "descricao": "JSON em base64, obrigatório também na consulta."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_operacao=3\ncd_paciente=<cd_paciente>\njs_paciente=<JSON em base64>"
+              }
+            },
+            {
+              "titulo": "js_paciente na consulta, antes de codificar em base64",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "{\"cd_paciente\":123}"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Dados completos do paciente."
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "Mensagem “Id Not Found”.",
+              "causa": "Paciente inexistente."
+            }
+          ],
+          "tabelas": [
+            {
+              "titulo": "Campos do js_paciente na inclusão",
+              "colunas": [
+                "Campo",
+                "Valor"
+              ],
+              "linhas": [
+                [
+                  "cd_paciente",
+                  "0"
+                ],
+                [
+                  "ds_paciente",
+                  ""
+                ],
+                [
+                  "dt_nascimento",
+                  "dd/mm/aaaa"
+                ],
+                [
+                  "ds_cpf",
+                  ""
+                ],
+                [
+                  "ds_sexo",
+                  "M ou F"
+                ],
+                [
+                  "ds_celular",
+                  ""
+                ],
+                [
+                  "ds_telefone",
+                  ""
+                ],
+                [
+                  "ds_email",
+                  ""
+                ],
+                [
+                  "ds_cep",
+                  ""
+                ],
+                [
+                  "ds_logradouro",
+                  ""
+                ],
+                [
+                  "ds_numero",
+                  ""
+                ],
+                [
+                  "ds_bairro",
+                  ""
+                ],
+                [
+                  "ds_cidade",
+                  ""
+                ],
+                [
+                  "ds_estado",
+                  ""
+                ],
+                [
+                  "cd_plano",
+                  ""
+                ],
+                [
+                  "ds_matricula",
+                  ""
+                ],
+                [
+                  "ds_mae",
+                  ""
+                ],
+                [
+                  "nr_peso",
+                  ""
+                ],
+                [
+                  "nr_altura",
+                  ""
+                ],
+                [
+                  "cd_titular",
+                  ""
+                ],
+                [
+                  "sn_ativo",
+                  ""
+                ],
+                [
+                  "sn_web",
+                  ""
+                ],
+                [
+                  "cd_funcionario",
+                  "0"
+                ]
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doPacienteTabela' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_operacao=3' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>' \\\n  --data-urlencode 'js_paciente=<JSON em base64>'"
+        },
+        {
+          "id": "do-lista-atendimento",
+          "nome": "Atendimentos do paciente",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaAtendimento",
+          "descricao": "<p><code>doListaAtendimento</code>: Atendimentos e exames do paciente e de seus dependentes, dos mais recentes para os mais antigos.</p>",
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "obrigatorio": true
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_paciente=<cd_paciente>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_atendimento, cd_exame, nr_controle, ds_paciente, nr_laudo, sn_assinado, sn_imagem, dt_data, ds_modalidade, ds_medico, ds_procedimento e outros.",
+              "campos": [
+                {
+                  "nome": "cd_atendimento"
+                },
+                {
+                  "nome": "cd_exame"
+                },
+                {
+                  "nome": "nr_controle"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "nr_laudo"
+                },
+                {
+                  "nome": "sn_assinado"
+                },
+                {
+                  "nome": "sn_imagem"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "ds_modalidade"
+                },
+                {
+                  "nome": "ds_medico"
+                },
+                {
+                  "nome": "ds_procedimento"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaAtendimento' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>'"
+        },
+        {
+          "id": "do-lista-agendamento",
+          "nome": "Agendamentos futuros do paciente",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaAgendamento",
+          "descricao": "<p><code>doListaAgendamento</code>: Agendamentos de hoje em diante, do paciente e de seus dependentes.</p>",
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "obrigatorio": true
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_paciente=<cd_paciente>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_atendimento, ds_status, cd_paciente, ds_paciente, dt_data, dt_hora_chegada, dt_hora, ds_empresa, cd_procedimento, cd_modalidade, ds_modalidade.",
+              "campos": [
+                {
+                  "nome": "cd_atendimento"
+                },
+                {
+                  "nome": "ds_status"
+                },
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "dt_hora_chegada"
+                },
+                {
+                  "nome": "dt_hora"
+                },
+                {
+                  "nome": "ds_empresa"
+                },
+                {
+                  "nome": "cd_procedimento"
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "ds_modalidade"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaAgendamento' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>'"
+        }
+      ]
+    },
+    {
+      "id": "cadastros-para-agendamento",
+      "nome": "Cadastros para agendamento",
+      "descricao": "<p>Nos filtros, 0 significa \"sem filtro\". A doListaEmpresa e a doListaPlano só trazem o que a clínica liberou para a web, nas unidades do usuário do token. Se vierem vazias, fale com a clínica.</p>",
+      "endpoints": [
+        {
+          "id": "do-lista-empresa",
+          "nome": "Unidades",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaEmpresa",
+          "descricao": "<p><code>doListaEmpresa</code>: Unidades web do usuário, matriz primeiro.</p>",
+          "avisos": [
+            {
+              "tipo": "nota",
+              "texto": "Só traz o que a clínica liberou para a web, nas unidades do usuário do token. Se vier vazia, fale com a clínica."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_empresa=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_empresa, ds_empresa, ds_endereco, cd_plano_particular, sn_matriz, ds_site, ds_web.",
+              "campos": [
+                {
+                  "nome": "cd_empresa"
+                },
+                {
+                  "nome": "ds_empresa"
+                },
+                {
+                  "nome": "ds_endereco"
+                },
+                {
+                  "nome": "cd_plano_particular"
+                },
+                {
+                  "nome": "sn_matriz"
+                },
+                {
+                  "nome": "ds_site"
+                },
+                {
+                  "nome": "ds_web"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaEmpresa' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_empresa=0'"
+        },
+        {
+          "id": "do-lista-plano",
+          "nome": "Planos",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaPlano",
+          "descricao": "<p><code>doListaPlano</code>: Planos web das unidades do usuário.</p>",
+          "avisos": [
+            {
+              "tipo": "nota",
+              "texto": "Só traz o que a clínica liberou para a web, nas unidades do usuário do token. Se vier vazia, fale com a clínica."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_empresa=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_plano, ds_plano, cd_fornecedor, ds_fornecedor.",
+              "campos": [
+                {
+                  "nome": "cd_plano"
+                },
+                {
+                  "nome": "ds_plano"
+                },
+                {
+                  "nome": "cd_fornecedor"
+                },
+                {
+                  "nome": "ds_fornecedor"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaPlano' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_empresa=0'"
+        },
+        {
+          "id": "do-lista-sub-plano",
+          "nome": "Subplanos",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaSubPlano",
+          "descricao": "<p><code>doListaSubPlano</code>: Subplanos de um plano.</p>",
+          "parametros": [
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_plano=<cd_plano>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Subplanos. Confira os campos na resposta."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaSubPlano' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_plano=<cd_plano>'"
+        },
+        {
+          "id": "do-lista-procedimento",
+          "nome": "Procedimentos",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaProcedimento",
+          "descricao": "<p><code>doListaProcedimento</code>: Procedimentos. Com cd_plano, só os que têm preço no plano na data.</p>",
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "dt_data",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "Vazio = hoje. dd/mm/aaaa ou aaaa-mm-dd."
+            },
+            {
+              "nome": "sn_laudo",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "true = só os que laudam."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_empresa=1\ncd_plano=<cd_plano>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_procedimento, ds_procedimento, nr_tempo, cd_modalidade, ds_modalidade, sn_medico, sn_preparo, sn_especial.",
+              "campos": [
+                {
+                  "nome": "cd_procedimento"
+                },
+                {
+                  "nome": "ds_procedimento"
+                },
+                {
+                  "nome": "nr_tempo"
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "ds_modalidade"
+                },
+                {
+                  "nome": "sn_medico"
+                },
+                {
+                  "nome": "sn_preparo"
+                },
+                {
+                  "nome": "sn_especial"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaProcedimento' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=<cd_plano>'"
+        },
+        {
+          "id": "do-lista-modalidade",
+          "nome": "Modalidades",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaModalidade",
+          "descricao": "<p><code>doListaModalidade</code>: Modalidades disponíveis.</p>",
+          "parametros": [
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body",
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "0"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_empresa=1\ncd_plano=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Modalidades. Confira os campos na resposta."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaModalidade' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=0'"
+        },
+        {
+          "id": "do-lista-medico",
+          "nome": "Médicos",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaMedico",
+          "descricao": "<p><code>doListaMedico</code>: Médicos disponíveis.</p>",
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body",
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "cd_laudo",
+              "local": "body",
+              "descricao": "0 significa sem filtro."
+            },
+            {
+              "nome": "cd_procedimento",
+              "local": "body",
+              "descricao": "0 significa sem filtro.",
+              "exemplo": "0"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_empresa=1\ncd_plano=0\ncd_procedimento=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Médicos. Confira os campos na resposta."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaMedico' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=0' \\\n  --data-urlencode 'cd_procedimento=0'"
+        },
+        {
+          "id": "do-procedimento-preparo",
+          "nome": "Preparo do procedimento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doProcedimentoPreparo",
+          "descricao": "<p><code>doProcedimentoPreparo</code>: Preparo de um procedimento.</p>",
+          "parametros": [
+            {
+              "nome": "cd_procedimento",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_procedimento=<cd_procedimento>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_procedimento e bb_preparo (texto em base64).",
+              "campos": [
+                {
+                  "nome": "cd_procedimento"
+                },
+                {
+                  "nome": "bb_preparo",
+                  "descricao": "Texto em base64."
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doProcedimentoPreparo' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_procedimento=<cd_procedimento>'"
+        },
+        {
+          "id": "do-procedimento-valor",
+          "nome": "Valor do procedimento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doProcedimentoValor",
+          "descricao": "<p><code>doProcedimentoValor</code>: Valor do procedimento no plano.</p>",
+          "parametros": [
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            },
+            {
+              "nome": "cd_procedimento",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_plano=<cd_plano>\ncd_procedimento=<cd_procedimento>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "nr_vl_particular.",
+              "campos": [
+                {
+                  "nome": "nr_vl_particular"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doProcedimentoValor' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_plano=<cd_plano>' \\\n  --data-urlencode 'cd_procedimento=<cd_procedimento>'"
+        },
+        {
+          "id": "do-plano-aviso",
+          "nome": "Aviso do plano",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doPlanoAviso",
+          "descricao": "<p><code>doPlanoAviso</code>: Aviso do plano para o paciente.</p>",
+          "parametros": [
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            },
+            {
+              "nome": "cd_medico",
+              "local": "body",
+              "obrigatorio": false
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_plano=<cd_plano>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_plano, ds_infoweb, sn_infoweb.",
+              "campos": [
+                {
+                  "nome": "cd_plano"
+                },
+                {
+                  "nome": "ds_infoweb"
+                },
+                {
+                  "nome": "sn_infoweb"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doPlanoAviso' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_plano=<cd_plano>'"
+        }
+      ]
+    },
+    {
+      "id": "agenda",
+      "nome": "Agenda",
+      "endpoints": [
+        {
+          "id": "get-availabilities",
+          "nome": "Horários livres",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/getAvailabilities",
+          "descricao": "<p><code>getAvailabilities</code>: Horários livres. Só consulta, não reserva.</p>",
+          "parametros": [
+            {
+              "nome": "procedure",
+              "local": "body",
+              "descricao": "Procedimento."
+            },
+            {
+              "nome": "covenant",
+              "local": "body",
+              "descricao": "Plano."
+            },
+            {
+              "nome": "startTime",
+              "local": "body",
+              "descricao": "Início do período, em aaaa-mm-dd hh:mm:ss. A hora é ignorada.",
+              "exemplo": "2026-12-28 00:00:00"
+            },
+            {
+              "nome": "endTime",
+              "local": "body",
+              "descricao": "Fim do período, até 31 dias, em aaaa-mm-dd hh:mm:ss. A hora é ignorada.",
+              "exemplo": "2026-12-30 23:59:00"
+            },
+            {
+              "nome": "site",
+              "local": "body",
+              "descricao": "Unidade.",
+              "exemplo": "1"
+            },
+            {
+              "nome": "provider",
+              "local": "body",
+              "descricao": "Médico. 0 = qualquer.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "patient",
+              "local": "body",
+              "obrigatorio": false,
+              "exemplo": "0"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "procedure=<cd_procedimento>\ncovenant=<cd_plano>\nstartTime=2026-12-28 00:00:00\nendTime=2026-12-30 23:59:00\nsite=1\nprovider=0\npatient=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_horario, dt_data, dt_hora, dt_hora_fim, cd_modalidade, cd_medico, ds_guerra, cd_sala, ds_sala e outros.",
+              "campos": [
+                {
+                  "nome": "cd_horario"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "dt_hora"
+                },
+                {
+                  "nome": "dt_hora_fim"
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "cd_medico"
+                },
+                {
+                  "nome": "ds_guerra"
+                },
+                {
+                  "nome": "cd_sala"
+                },
+                {
+                  "nome": "ds_sala"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/getAvailabilities' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'procedure=<cd_procedimento>' \\\n  --data-urlencode 'covenant=<cd_plano>' \\\n  --data-urlencode 'startTime=2026-12-28 00:00:00' \\\n  --data-urlencode 'endTime=2026-12-30 23:59:00' \\\n  --data-urlencode 'site=1' \\\n  --data-urlencode 'provider=0' \\\n  --data-urlencode 'patient=0'"
+        },
+        {
+          "id": "do-agenda-semanal",
+          "nome": "Horários livres (formato do agendamento)",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaSemanal",
+          "descricao": "<p><code>doAgendaSemanal</code>: Horários livres para os procedimentos informados.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "O formato é diferente da integração antiga (veja a seção 3)."
+            }
+          ],
+          "observacoes": [
+            "A fonte indica os mesmos campos de retorno da getAvailabilities; eles estão repetidos aqui."
+          ],
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body"
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            },
+            {
+              "nome": "cd_subplano",
+              "local": "body",
+              "descricao": "0 = nenhum.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "dt_data",
+              "local": "body",
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "15/03/2027"
+            },
+            {
+              "nome": "dt_hora",
+              "local": "body",
+              "exemplo": "07:00"
+            },
+            {
+              "nome": "dt_hora_fim",
+              "local": "body",
+              "exemplo": "18:00"
+            },
+            {
+              "nome": "sn_consulta",
+              "local": "body",
+              "descricao": "false para exame.",
+              "exemplo": "false"
+            },
+            {
+              "nome": "js_exame",
+              "local": "body",
+              "descricao": "Lista de procedimentos, em JSON codificado em base64."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_paciente=<cd_paciente>\ncd_empresa=1\ncd_plano=<cd_plano>\ncd_subplano=0\ndt_data=15/03/2027\ndt_hora=07:00\ndt_hora_fim=18:00\nsn_consulta=false\njs_exame=<JSON em base64>"
+              }
+            },
+            {
+              "titulo": "js_exame, antes de codificar em base64",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "[{\"cd_procedimento\":79,\"cd_plano\":5,\"cd_medico\":0,\"nr_quantidade\":1}]"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Mesmos campos da getAvailabilities.",
+              "campos": [
+                {
+                  "nome": "cd_horario"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "dt_hora"
+                },
+                {
+                  "nome": "dt_hora_fim"
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "cd_medico"
+                },
+                {
+                  "nome": "ds_guerra"
+                },
+                {
+                  "nome": "cd_sala"
+                },
+                {
+                  "nome": "ds_sala"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaSemanal' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=<cd_plano>' \\\n  --data-urlencode 'cd_subplano=0' \\\n  --data-urlencode 'dt_data=15/03/2027' \\\n  --data-urlencode 'dt_hora=07:00' \\\n  --data-urlencode 'dt_hora_fim=18:00' \\\n  --data-urlencode 'sn_consulta=false' \\\n  --data-urlencode 'js_exame=<JSON em base64>'"
+        },
+        {
+          "id": "do-agenda-horario",
+          "nome": "Reserva o horário",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaHorario",
+          "descricao": "<p><code>doAgendaHorario</code>: Segura o horário escolhido por 15 minutos, antes de gravar o agendamento.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Reserva o horário. Sem a data, responde 400 \"Informe dt_data !\"."
+            }
+          ],
+          "observacoes": [
+            "A fonte indica “os mesmos parâmetros da doAgendaSemanal”; eles estão repetidos aqui."
+          ],
+          "parametros": [
+            {
+              "nome": "cd_horario",
+              "local": "body"
+            },
+            {
+              "nome": "cd_paciente",
+              "local": "body"
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            },
+            {
+              "nome": "cd_subplano",
+              "local": "body",
+              "descricao": "0 = nenhum.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "dt_data",
+              "local": "body",
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "15/03/2027"
+            },
+            {
+              "nome": "dt_hora",
+              "local": "body",
+              "exemplo": "07:00"
+            },
+            {
+              "nome": "dt_hora_fim",
+              "local": "body",
+              "exemplo": "18:00"
+            },
+            {
+              "nome": "sn_consulta",
+              "local": "body",
+              "descricao": "false para exame.",
+              "exemplo": "false"
+            },
+            {
+              "nome": "js_exame",
+              "local": "body",
+              "descricao": "Lista de procedimentos, em JSON codificado em base64."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_horario=<cd_horario>\ncd_paciente=<cd_paciente>\ncd_empresa=1\ncd_plano=<cd_plano>\ncd_subplano=0\ndt_data=15/03/2027\ndt_hora=07:00\ndt_hora_fim=18:00\nsn_consulta=false\njs_exame=<JSON em base64>"
+              }
+            },
+            {
+              "titulo": "js_exame, antes de codificar em base64",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "[{\"cd_procedimento\":79,\"cd_plano\":5,\"cd_medico\":0,\"nr_quantidade\":1}]"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_horario a usar na doAgendaPost.",
+              "campos": [
+                {
+                  "nome": "cd_horario"
+                }
+              ]
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "Mensagem “Informe dt_data !”.",
+              "causa": "Requisição sem a data."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaHorario' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_horario=<cd_horario>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=<cd_plano>' \\\n  --data-urlencode 'cd_subplano=0' \\\n  --data-urlencode 'dt_data=15/03/2027' \\\n  --data-urlencode 'dt_hora=07:00' \\\n  --data-urlencode 'dt_hora_fim=18:00' \\\n  --data-urlencode 'sn_consulta=false' \\\n  --data-urlencode 'js_exame=<JSON em base64>'"
+        },
+        {
+          "id": "do-agenda-post",
+          "nome": "Grava o agendamento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaPost",
+          "descricao": "<p><code>doAgendaPost</code>: Grava o agendamento.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Grava no Clinux."
+            }
+          ],
+          "observacoes": [
+            "A fonte indica “os mesmos parâmetros da doAgendaSemanal”; eles estão repetidos aqui."
+          ],
+          "parametros": [
+            {
+              "nome": "cd_horario",
+              "local": "body",
+              "descricao": "Devolvido pela doAgendaHorario."
+            },
+            {
+              "nome": "cd_atendimento",
+              "local": "body",
+              "descricao": "Envie 0.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "cd_paciente",
+              "local": "body"
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "exemplo": "1"
+            },
+            {
+              "nome": "cd_plano",
+              "local": "body"
+            },
+            {
+              "nome": "cd_subplano",
+              "local": "body",
+              "descricao": "0 = nenhum.",
+              "exemplo": "0"
+            },
+            {
+              "nome": "dt_data",
+              "local": "body",
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "15/03/2027"
+            },
+            {
+              "nome": "dt_hora",
+              "local": "body",
+              "exemplo": "07:00"
+            },
+            {
+              "nome": "dt_hora_fim",
+              "local": "body",
+              "exemplo": "18:00"
+            },
+            {
+              "nome": "sn_consulta",
+              "local": "body",
+              "descricao": "false para exame.",
+              "exemplo": "false"
+            },
+            {
+              "nome": "js_exame",
+              "local": "body",
+              "descricao": "Lista de procedimentos, em JSON codificado em base64."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_horario=<cd_horario>\ncd_atendimento=0\ncd_paciente=<cd_paciente>\ncd_empresa=1\ncd_plano=<cd_plano>\ncd_subplano=0\ndt_data=15/03/2027\ndt_hora=07:00\ndt_hora_fim=18:00\nsn_consulta=false\njs_exame=<JSON em base64>"
+              }
+            },
+            {
+              "titulo": "js_exame, antes de codificar em base64",
+              "exemplo": {
+                "linguagem": "json",
+                "conteudo": "[{\"cd_procedimento\":79,\"cd_plano\":5,\"cd_medico\":0,\"nr_quantidade\":1}]"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Resultado da gravação. Campos não especificados."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaPost' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_horario=<cd_horario>' \\\n  --data-urlencode 'cd_atendimento=0' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>' \\\n  --data-urlencode 'cd_empresa=1' \\\n  --data-urlencode 'cd_plano=<cd_plano>' \\\n  --data-urlencode 'cd_subplano=0' \\\n  --data-urlencode 'dt_data=15/03/2027' \\\n  --data-urlencode 'dt_hora=07:00' \\\n  --data-urlencode 'dt_hora_fim=18:00' \\\n  --data-urlencode 'sn_consulta=false' \\\n  --data-urlencode 'js_exame=<JSON em base64>'"
+        },
+        {
+          "id": "get-appointments",
+          "nome": "Agendamentos por período",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/getAppointments",
+          "descricao": "<p><code>getAppointments</code>: Agendamentos marcados ou confirmados que ainda não chegaram.</p>",
+          "parametros": [
+            {
+              "nome": "from",
+              "local": "body",
+              "descricao": "Início do período, em aaaammdd. O período vai até 93 dias.",
+              "exemplo": "20261201"
+            },
+            {
+              "nome": "to",
+              "local": "body",
+              "descricao": "Fim do período, em aaaammdd. O período vai até 93 dias.",
+              "exemplo": "20261231"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "from=20261201\nto=20261231"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_atendimento, ds_status (2 = marcado, 3 = confirmado), cd_modalidade, cd_sala, cd_empresa, cd_paciente, ds_paciente, dt_data, cd_procedimento, ds_procedimento e outros.",
+              "campos": [
+                {
+                  "nome": "cd_atendimento"
+                },
+                {
+                  "nome": "ds_status",
+                  "descricao": "2 = marcado, 3 = confirmado."
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "cd_sala"
+                },
+                {
+                  "nome": "cd_empresa"
+                },
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "cd_procedimento"
+                },
+                {
+                  "nome": "ds_procedimento"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/getAppointments' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'from=20261201' \\\n  --data-urlencode 'to=20261231'"
+        },
+        {
+          "id": "do-lista-confirmacao",
+          "nome": "Agendamentos a confirmar",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaConfirmacao",
+          "descricao": "<p><code>doListaConfirmacao</code>: Agendamentos a confirmar no período.</p>",
+          "parametros": [
+            {
+              "nome": "dt_de",
+              "local": "body",
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "01/01/2027"
+            },
+            {
+              "nome": "dt_ate",
+              "local": "body",
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "31/03/2027"
+            },
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "obrigatorio": false
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "dt_de=01/01/2027\ndt_ate=31/03/2027"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_atendimento, ds_modalidade, ds_sala, ds_procedimento, dt_data, dt_hora, cd_paciente, ds_paciente, ds_telefone e outros.",
+              "campos": [
+                {
+                  "nome": "cd_atendimento"
+                },
+                {
+                  "nome": "ds_modalidade"
+                },
+                {
+                  "nome": "ds_sala"
+                },
+                {
+                  "nome": "ds_procedimento"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "dt_hora"
+                },
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "ds_telefone"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaConfirmacao' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'dt_de=01/01/2027' \\\n  --data-urlencode 'dt_ate=31/03/2027'"
+        },
+        {
+          "id": "do-agenda-confirmar",
+          "nome": "Confirma agendamento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaConfirmar",
+          "descricao": "<p><code>doAgendaConfirmar</code>: Confirma um agendamento.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Grava no Clinux."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_atendimento",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_atendimento=<cd_atendimento>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Resultado da confirmação."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaConfirmar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>'"
+        },
+        {
+          "id": "do-lista-cancelamento",
+          "nome": "Motivos de cancelamento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doListaCancelamento",
+          "descricao": "<p><code>doListaCancelamento</code>: Motivos de cancelamento, para usar na doAgendaCancelar.</p>",
+          "observacoes": [
+            "A fonte não cita parâmetros; o exemplo dela envia o corpo vazio (-d '')."
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Lista de motivos. Confira os campos na resposta."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doListaCancelamento' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  -d ''"
+        },
+        {
+          "id": "do-agenda-cancelar",
+          "nome": "Cancela agendamento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaCancelar",
+          "descricao": "<p><code>doAgendaCancelar</code>: Cancela um agendamento.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Grava no Clinux."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_atendimento",
+              "local": "body"
+            },
+            {
+              "nome": "cd_motivo",
+              "local": "body",
+              "descricao": "Devolvido pela doListaCancelamento."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_atendimento=<cd_atendimento>\ncd_motivo=<cd_motivo>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Resultado do cancelamento."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaCancelar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'cd_motivo=<cd_motivo>'"
+        },
+        {
+          "id": "do-agenda-exame",
+          "nome": "Exames do atendimento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaExame",
+          "descricao": "<p><code>doAgendaExame</code>: Exames de um atendimento da própria empresa.</p>",
+          "parametros": [
+            {
+              "nome": "cd_atendimento",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_atendimento=<cd_atendimento>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_exame, cd_procedimento, cd_plano, cd_modalidade, dt_data, ds_paciente, ds_medico, ds_procedimento, nr_laudo, sn_assinado e outros.",
+              "campos": [
+                {
+                  "nome": "cd_exame"
+                },
+                {
+                  "nome": "cd_procedimento"
+                },
+                {
+                  "nome": "cd_plano"
+                },
+                {
+                  "nome": "cd_modalidade"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "ds_medico"
+                },
+                {
+                  "nome": "ds_procedimento"
+                },
+                {
+                  "nome": "nr_laudo"
+                },
+                {
+                  "nome": "sn_assinado"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaExame' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>'"
+        },
+        {
+          "id": "do-agenda-local",
+          "nome": "Local do atendimento",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAgendaLocal",
+          "descricao": "<p><code>doAgendaLocal</code>: Local, sala e médico do atendimento.</p>",
+          "parametros": [
+            {
+              "nome": "cd_atendimento",
+              "local": "body"
+            },
+            {
+              "nome": "cd_horario",
+              "local": "body",
+              "descricao": "Envie 0.",
+              "exemplo": "0"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_atendimento=<cd_atendimento>\ncd_horario=0"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "ds_modalidade, ds_medico, ds_sala, ds_empresa, ds_endereco, ds_web.",
+              "campos": [
+                {
+                  "nome": "ds_modalidade"
+                },
+                {
+                  "nome": "ds_medico"
+                },
+                {
+                  "nome": "ds_sala"
+                },
+                {
+                  "nome": "ds_empresa"
+                },
+                {
+                  "nome": "ds_endereco"
+                },
+                {
+                  "nome": "ds_web"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaLocal' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'cd_horario=0'"
+        },
+        {
+          "id": "do-anexo-salvar",
+          "nome": "Anexa arquivo",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doAnexoSalvar",
+          "descricao": "<p><code>doAnexoSalvar</code>: Anexa um arquivo ao atendimento. Só atendimento da própria empresa.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Grava no Clinux."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_atendimento",
+              "local": "body"
+            },
+            {
+              "nome": "ds_arquivo",
+              "local": "body",
+              "descricao": "Nome do arquivo."
+            },
+            {
+              "nome": "bb_arquivo",
+              "local": "body",
+              "descricao": "Conteúdo do arquivo em base64."
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_atendimento=<cd_atendimento>\nds_arquivo=<nome.pdf>\nbb_arquivo=<arquivo em base64>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Resultado da gravação. Campos não especificados."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAnexoSalvar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'ds_arquivo=<nome.pdf>' \\\n  --data-urlencode 'bb_arquivo=<arquivo em base64>'"
+        }
+      ]
+    },
+    {
+      "id": "laudo-e-imagens",
+      "nome": "Laudo e imagens",
+      "endpoints": [
+        {
+          "id": "do-laudo-lista",
+          "nome": "Lista de laudos",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doLaudoLista",
+          "descricao": "<p><code>doLaudoLista</code>: Lista de laudos com a situação de cada exame.</p>",
+          "parametros": [
+            {
+              "nome": "cd_paciente",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "nr_controle",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "Use nr_controle ou cd_atendimento."
+            },
+            {
+              "nome": "cd_atendimento",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "Use nr_controle ou cd_atendimento."
+            },
+            {
+              "nome": "cd_empresa",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "cd_modalidade",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "cd_executante",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "cd_fila",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "cd_data",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "sn_assinado",
+              "local": "body",
+              "obrigatorio": false
+            },
+            {
+              "nome": "dt_de",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "20/12/2026"
+            },
+            {
+              "nome": "dt_ate",
+              "local": "body",
+              "obrigatorio": false,
+              "descricao": "dd/mm/aaaa ou aaaa-mm-dd.",
+              "exemplo": "23/12/2026"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "dt_de=20/12/2026\ndt_ate=23/12/2026"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "cd_exame, cd_atendimento, cd_paciente, ds_paciente, ds_status, dt_data, dt_laudo, dt_assinado, ds_procedimento, ds_modalidade, ds_empresa e mais de 100 campos.",
+              "campos": [
+                {
+                  "nome": "cd_exame"
+                },
+                {
+                  "nome": "cd_atendimento"
+                },
+                {
+                  "nome": "cd_paciente"
+                },
+                {
+                  "nome": "ds_paciente"
+                },
+                {
+                  "nome": "ds_status"
+                },
+                {
+                  "nome": "dt_data"
+                },
+                {
+                  "nome": "dt_laudo"
+                },
+                {
+                  "nome": "dt_assinado"
+                },
+                {
+                  "nome": "ds_procedimento"
+                },
+                {
+                  "nome": "ds_modalidade"
+                },
+                {
+                  "nome": "ds_empresa"
+                }
+              ]
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doLaudoLista' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'dt_de=20/12/2026' \\\n  --data-urlencode 'dt_ate=23/12/2026'"
+        },
+        {
+          "id": "do-laudo-assinado",
+          "nome": "PDF do laudo assinado",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doLaudoAssinado",
+          "descricao": "<p><code>doLaudoAssinado</code>: PDF do laudo assinado, sem marcar entrega.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Exame sem laudo assinado responde 400 \"Laudo não assinado !\"."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_exame",
+              "local": "body"
+            },
+            {
+              "nome": "cd_paciente",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Campos do formulário, como no exemplo da fonte",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "cd_exame=<cd_exame>\ncd_paciente=<cd_paciente>"
+              }
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Arquivo PDF."
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "Mensagem “Laudo não assinado !”.",
+              "causa": "Exame sem laudo assinado."
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doLaudoAssinado' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_exame=<cd_exame>' \\\n  --data-urlencode 'cd_paciente=<cd_paciente>'"
+        },
+        {
+          "id": "do-laudo-download",
+          "nome": "PDF do laudo e entrega",
+          "metodo": "GET",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doLaudoDownload",
+          "descricao": "<p><code>doLaudoDownload</code>: PDF do laudo assinado, com opção de marcar a entrega.</p>",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Exame sem laudo assinado responde 400 \"Laudo não assinado !\"."
+            },
+            {
+              "tipo": "nota",
+              "texto": "Só altera dados no Clinux com <code>sn_entrega=true</code>."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "cd_exame",
+              "local": "query"
+            },
+            {
+              "nome": "sn_entrega",
+              "local": "query",
+              "descricao": "true marca o laudo como entregue. Exige permissão de edição na recepção e atendimento em Recepção ou Atendido. Se já foi entregue, só devolve o PDF.",
+              "exemplo": "false"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "Arquivo PDF."
+            }
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "Mensagem “Laudo não assinado !”.",
+              "causa": "Exame sem laudo assinado."
+            }
+          ],
+          "curl": "curl 'https://<endereco>/app/dwserver.fcgi/se1/doLaudoDownload?cd_exame=<cd_exame>&sn_entrega=false' \\\n  -H 'Authorization: Bearer <TOKEN>'"
+        },
+        {
+          "id": "get-token",
+          "nome": "Token da imagem",
+          "metodo": "POST",
+          "url": "https://<endereco>/app/dwserver.fcgi/laudo/laudo/find/getToken",
+          "descricao": "<p><code>getToken</code>: gera o token usado na <code>doJsonDownload</code>, válido por 60 segundos.</p>",
+          "avisos": [
+            {
+              "tipo": "nota",
+              "texto": "Substitui a <code>doGetToken</code> da integração antiga."
+            }
+          ],
+          "observacoes": [
+            "A fonte não tem uma seção própria para esta rota. Os dados vêm do exemplo da doJsonDownload e da comparação com a integração antiga."
+          ],
+          "parametros": [
+            {
+              "nome": "cd_exame",
+              "local": "body"
+            }
+          ],
+          "headers": [
+            {
+              "nome": "Authorization",
+              "valor": "Bearer <TOKEN>",
+              "descricao": "Token da doFuncionarioLogin."
+            },
+            {
+              "nome": "Content-Type",
+              "valor": "application/json"
+            }
+          ],
+          "corpo": [
+            {
+              "titulo": "Corpo da requisição",
+              "exemplo": {
+                "linguagem": "texto",
+                "conteudo": "{\"cd_exame\":<cd_exame>}"
+              }
+            }
+          ],
+          "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/laudo/laudo/find/getToken' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"cd_exame\":<cd_exame>}'"
+        },
+        {
+          "id": "do-json-download",
+          "nome": "Dados das imagens para o visualizador",
+          "metodo": "GET",
+          "url": "https://<endereco>/app/dwserver.fcgi/se1/doJsonDownload",
+          "descricao": "<p><code>doJsonDownload</code>: Dados das imagens do exame para o visualizador. Usa um token próprio, válido por 60 segundos.</p>",
+          "autenticacao": "Usa um token próprio, enviado no parâmetro token e válido por 60 segundos.",
+          "avisos": [
+            {
+              "tipo": "atencao",
+              "texto": "Se responder 500, envie à clínica a referência (ref) da resposta."
+            }
+          ],
+          "parametros": [
+            {
+              "nome": "token",
+              "local": "query",
+              "descricao": "Token da imagem, devolvido pela rota /laudo/laudo/find/getToken. Vale 60 segundos."
+            }
+          ],
+          "respostas": [
+            {
+              "titulo": "Retorno",
+              "descricao": "JSON para o visualizador."
+            }
+          ],
+          "curl": "curl 'https://<endereco>/app/dwserver.fcgi/se1/doJsonDownload?token=<TOKEN_IMAGEM>'"
+        }
+      ]
+    }
+  ]
+}

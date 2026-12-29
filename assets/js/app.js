@@ -20,7 +20,7 @@ function paginaInicio() {
   return `<div class="inicio">
     <section class="abertura">
       <div><h1 tabindex="-1">Central de Documentação de APIs</h1>
-      <p>As documentações técnicas das integrações utilizadas pela Escallo, reunidas em um só lugar: endpoints, parâmetros, exemplos de requisição e respostas.</p>
+      <p>As documentações técnicas API: endpoints, parâmetros, exemplos de requisição e respostas.</p>
       <form id="busca-inicio"><label class="campo">${icone('search')}<input type="search" id="campo-inicio" placeholder="Ex.: cancelar agendamento, paciente_id, REL003" aria-label="Pesquisar em todas as documentações" autocomplete="off"></label><button class="botao cheio" type="submit">Pesquisar</button></form></div>
       <dl class="numeros"><div><dt>Sistemas</dt><dd>${catalogo.sistemas.length}</dd></div><div><dt>Documentações</dt><dd>${todas.length}</dd></div><div><dt>Endpoints</dt><dd>${total ?? '…'}</dd></div></dl>
     </section>

@@ -132,9 +132,29 @@
           "atualizacao": { "data": "2024-08-02", "tipo": "Data de publicação informada pelo Postman. A coleção pode ter recebido alterações depois disso." }
         }
       ]
+    },
+    {
+      "id": "clinux",
+      "nome": "Clinux",
+      "sigla": "CX",
+      "descricao": "Pacientes, agendamento, confirmação, laudos e imagens do Clinux.",
+      "documentacoes": [
+        {
+          "id": "clinux-api",
+          "nome": "Clinux API",
+          "nomeCurto": "Clinux API",
+          "arquivo": "clinux/api.json",
+          "resumo": "Guia de integração com login, pacientes, cadastros, agenda, laudos e imagens. Mostra também o que mudou em relação à integração antiga.",
+          "fonte": null,
+          "fonteDescricao": "“API Clinux: guia de integração (30982c)”, sem link público.",
+          "formato": "Guia em PDF",
+          "atualizacao": { "data": "2026-12-24", "tipo": "Data impressa no documento." }
+        }
+      ]
     }
   ],
   "atualizacoes": [
+    { "data": "2026-12-29", "titulo": "Inclusão do Clinux", "descricao": "Nova documentação, a partir do guia de integração em PDF da versão 30982c.", "documentacoes": ["clinux-api"] },
     { "data": "2026-12-28", "titulo": "Primeira carga do portal", "descricao": "Importação das seis documentações a partir das fontes oficiais.", "documentacoes": ["escallo-api", "feegow-api-oficial", "feegow-rest-api", "totvs-appointment", "datasigh-integracao", "datasigh-web-api"] }
   ]
 }

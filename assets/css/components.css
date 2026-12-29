@@ -91,6 +91,10 @@ input::placeholder { color: var(--suave); opacity: 1; }
 .filtro { display: flex; gap: 10px; }
 .filtro .botao { height: 44px; }
 .filtro-conta { margin: 12px 0 8px; font-size: 14px; color: var(--suave); }
+.guias { margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--borda); }
+.guias h2 { font-size: 18px; margin-bottom: 2px; }
+.guias h3 { font-size: 15px; margin: 14px 0 8px; }
+.guias .prosa { padding-left: 26px; }
 .modulo { margin-bottom: 14px; }
 .modulo summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
 .modulo h2 { font-size: 18px; }

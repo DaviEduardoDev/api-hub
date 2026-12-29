@@ -27,7 +27,8 @@ let total = 0;
 for (const s of cat?.sistemas || []) {
   for (const c of ['id', 'nome', 'descricao', 'documentacoes']) if (!s[c]) erros.push(`systems.json: sistema "${s.id || '?'}" sem "${c}"`);
   for (const f of s.documentacoes || []) {
-    for (const c of ['id', 'nome', 'arquivo', 'fonte']) if (!f[c]) erros.push(`systems.json: documentação "${f.id || '?'}" sem "${c}"`);
+    for (const c of ['id', 'nome', 'arquivo']) if (!f[c]) erros.push(`systems.json: documentação "${f.id || '?'}" sem "${c}"`);
+    if (!f.fonte && !f.fonteDescricao) erros.push(`systems.json: documentação "${f.id || '?'}" precisa de "fonte" (link) ou "fonteDescricao" (texto)`);
     if (ids.has(f.id)) erros.push(`systems.json: id de documentação repetido: ${f.id}`);
     ids.add(f.id);
     const d = f.arquivo && await ler(f.arquivo); if (!d) continue;
@@ -46,6 +47,7 @@ for (const s of cat?.sistemas || []) {
         for (const [nome, re] of SENSIVEL) for (const v of new Set(texto.match(re) || [])) if (!FICTICIOS.has(v)) avisos.push(`${f.arquivo}: ${e.id}: possível ${nome}: ${v.slice(0, 24)}`);
       }
     }
+    for (const g of d.guias || []) for (const t of g.tabelas || []) for (const [, nome, id] of JSON.stringify(t.linhas).matchAll(/\[([^\][]+)\]\(([a-z0-9-]+)\)/g)) if (!eps.has(id)) erros.push(`${f.arquivo}: guia "${g.titulo}": o link ${nome} aponta para um endpoint inexistente: ${id}`);
     total += n;
     console.log(`${f.id.padEnd(22)} ${String(n).padStart(4)} endpoints  ${String(d.modulos.length).padStart(3)} módulos`);
   }
