@@ -2194,7 +2194,14 @@
           ],
           "curl": "curl -X POST 'https://<endereco>/app/dwserver.fcgi/se1/doAgendaCancelar' \\\n  -H 'Authorization: Bearer <TOKEN>' \\\n  --data-urlencode 'cd_atendimento=<cd_atendimento>' \\\n  --data-urlencode 'cd_motivo=<cd_motivo>'",
           "observacoes": [
-            "O cd_motivo é obrigatório quando a clínica tem motivos de cancelamento cadastrados. O guia do Clinux não informa essa regra; ela foi validada na prática. Consulte a doListaCancelamento antes de cancelar."
+            "O cd_motivo é obrigatório quando a clínica tem motivos de cancelamento cadastrados. Sem ele, a API responde 400 “Informe o motivo do cancelamento !”. O guia do Clinux não informa essa regra; ela foi validada na prática. Consulte a doListaCancelamento antes de cancelar."
+          ],
+          "codigos": [
+            {
+              "codigo": "400",
+              "descricao": "<code>\"error\": \"Informe o motivo do cancelamento !\"</code>",
+              "causa": "Requisição sem cd_motivo em clínica com motivos cadastrados. Erro visto na prática; não consta no guia do Clinux."
+            }
           ]
         },
         {
