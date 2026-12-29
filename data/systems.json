@@ -135,8 +135,8 @@
     },
     {
       "id": "clinux",
-      "nome": "Clinux",
-      "sigla": "CX",
+      "nome": "Genesis",
+      "sigla": "GE",
       "descricao": "Pacientes, agendamento, confirmação, laudos e imagens do Clinux.",
       "documentacoes": [
         {

@@ -12,7 +12,7 @@ O portal só exibe documentação. Ele não executa requisições nem guarda tok
 | TOTVS | Appointment API | 5 | `data/totvs/appointment.json` |
 | DataSIGH | API de Integração | 76 | `data/datasigh/integracao.json` |
 | DataSIGH | Web API | 56 | `data/datasigh/web-api.json` |
-| Clinux | Clinux API | 34 | `data/clinux/api.json` |
+| Genesis | Clinux API | 34 | `data/clinux/api.json` |
 | Animati | NETPACS API Gateway | 153 | `data/animati/netpacs.json` |
 
 ## Abrir no computador
